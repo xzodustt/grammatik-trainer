@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Grammatik-Trainer</title>
-<meta name="description" content="ฝึกไวยากรณ์ภาษาเยอรมัน A1–B1 สำหรับผู้เรียนชาวไทย">
+<meta name="description" content="ฝึกไวยากรณ์ภาษาเยอรมัน A1–C1 สำหรับผู้เรียนชาวไทย">
 <meta name="theme-color" content="#24315e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -250,7 +250,8 @@ table.t .de{font-weight:600}
 .langsw button{background:var(--surface);border:0;padding:7px 10px;font-size:.82rem;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap}
 .langsw button+button{border-left:1px solid var(--line)}
 .langsw button[aria-pressed="true"]{background:var(--primary);color:var(--on-primary)}
-.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.levels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.lvl small i{font-style:normal}
 .lvl{display:grid;gap:2px;text-align:left;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:var(--surface);cursor:pointer}
 .lvl b{font-family:var(--font-display);font-size:1.6rem;font-weight:800;line-height:1}
 .lvl span{font-size:.82rem;color:var(--muted);line-height:1.35}
@@ -272,8 +273,10 @@ h3 .x-th{font-family:var(--font-body)}
 .books{font-size:.85rem;color:var(--muted)}
 @media (max-width:620px){
   .brand b{white-space:nowrap;font-size:1.05rem}
-  .levels{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-  .lvl{padding:10px}
+  .levels{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+  .lvl{padding:10px 8px}
+  .lvl b{font-size:1.3rem}
+  .lvl-word{display:none}
   .lvl span{display:none}
   .langsw button{padding:6px 7px;font-size:.75rem}
   .brand small{display:none}
@@ -301,7 +304,7 @@ h3 .x-th{font-family:var(--font-body)}
     <div class="flag" aria-hidden="true"><i></i><i></i><i></i></div>
     <button class="brand" data-act="go" data-h="" type="button" aria-label="กลับหน้าหลัก">
       <b>Grammatik-Trainer</b>
-      <small>ไวยากรณ์เยอรมัน A1–B1 สำหรับผู้เรียนชาวไทย</small>
+      <small>ไวยากรณ์เยอรมัน A1–C1 สำหรับผู้เรียนชาวไทย</small>
     </button>
     <span class="spacer"></span>
     <div class="langsw" role="group" aria-label="ภาษาของคำอธิบาย">
@@ -1302,12 +1305,442 @@ pool:[
 ]});
 
 /* =====================================================================
+   B2  (Sicher! B2 · Grammatik aktiv B2/C1)
+   ===================================================================== */
+
+/* ---- 1. Passiv mit Modalverben, Zustandspassiv ---- */
+topic({id:'passivb2', level:'B2', de:'Passiv: Modalverben und Zustand', th:'Passiv กับ Modalverb และ Passiv บอกสภาพ', desc:'muss bezahlt werden · ist geschlossen',
+learn:()=>`
+${LEAD('Passiv mit Modalverb: <b>Modalverb + Partizip II + werden</b>. Das Modalverb trägt die Zeit: Die Rechnung <b>muss</b> bezahlt <b>werden</b> / <b>musste</b> bezahlt <b>werden</b>.',
+'Passiv ที่มี Modalverb: <b>Modalverb + Partizip II + werden</b> โดย Modalverb บอกกาล: ต้องจ่ายบิล = muss bezahlt werden, (อดีต) musste bezahlt werden')}
+${TBL(['','Beispiel','ภาษาไทย'],[
+ ['_Präsens','Das Formular <b>muss</b> ausgefüllt <b>werden</b>.','_ต้องกรอกแบบฟอร์ม'],
+ ['_Präteritum','Das Problem <b>konnte</b> gelöst <b>werden</b>.','_ปัญหาแก้ได้ (อดีต)'],
+ ['_Nebensatz','…, dass das Formular ausgefüllt werden <b>muss</b>.','_Modalverb อยู่ท้ายสุด'],
+ ['_Passiv Perfekt','Das Paket <b>ist</b> geliefert <b>worden</b>.','_worden ไม่ใช่ geworden']])}
+${H('Vorgangspassiv oder Zustandspassiv?','Passiv แบบกระบวนการ หรือ แบบสภาพ')}
+${TBL(['','Form','Beispiel','ภาษาไทย'],[
+ ['_Vorgang · กระบวนการ','werden + Partizip II','Die Tür <b>wird</b> geschlossen.','_ประตูกำลังถูกปิด'],
+ ['_Zustand · สภาพ / ผลลัพธ์','!sein + Partizip II','!Die Tür <b>ist</b> geschlossen.','_ประตูปิดอยู่']])}
+${TIP('Das Zustandspassiv beschreibt das <b>Resultat</b> einer Handlung. Typische Signale: seit, schon, bereits.','Zustandspassiv บอก<b>ผลลัพธ์</b>ที่เป็นอยู่ คำที่มักพบ: seit, schon, bereits')}`,
+pool:[
+ M('Der Antrag muss bis Freitag ___.','abgeben · Passiv + müssen','ต้องยื่นคำร้องภายในวันศุกร์',['abgegeben werden','abgeben werden','abgegeben worden','abgegeben sein'],['Modalverb + Partizip II + werden.','Modalverb + Partizip II + werden']),
+ M('Das Problem konnte nicht gelöst ___.','Passiv + können (Präteritum)','แก้ปัญหานี้ไม่ได้',['werden','worden','wurden','sein'],['Das Modalverb trägt die Zeit; am Ende: werden.','Modalverb บอกกาล ท้ายประโยคใช้ werden']),
+ M('Das Museum ___ seit 2010 geschlossen.','Zustand · seit','พิพิธภัณฑ์ปิดมาตั้งแต่ปี 2010',['ist','wird','wurde','hat'],['seit + Resultat → Zustandspassiv: ist geschlossen.','seit + ผลลัพธ์ → Zustandspassiv: ist geschlossen']),
+ M('Bitte warten Sie, Ihr Zimmer ___ noch geputzt.','Vorgang · jetzt','กรุณารอสักครู่ ห้องของคุณยังทำความสะอาดอยู่',['wird','ist','wurde','hat'],['Die Handlung läuft noch → Vorgangspassiv: wird geputzt.','การกระทำยังดำเนินอยู่ → wird geputzt']),
+ M('Die Rechnung ___ bereits seit Montag bezahlt.','Zustand · bereits seit','บิลจ่ายไปแล้วตั้งแต่วันจันทร์',['ist','wird','hat','werden'],['Resultat → ist bezahlt.','ผลลัพธ์ → ist bezahlt']),
+ M('Das Paket ist gestern geliefert ___.','Passiv Perfekt','พัสดุถูกส่งมาเมื่อวาน',['worden','geworden','werden','wurde'],['Passiv Perfekt: ist + Partizip II + worden (nicht geworden).','Passiv Perfekt: ist + Partizip II + worden']),
+ M('Ich weiß nicht, ob das Problem schnell gelöst werden ___.','können · Nebensatz','ฉันไม่รู้ว่าปัญหานี้จะแก้ได้เร็วหรือไม่',['kann','können','kannst','könnt'],['Nebensatz: Modalverb ganz am Ende, das Problem → kann.','อนุประโยค: Modalverb อยู่ท้ายสุด → kann']),
+ M('Das Formular darf nicht mit Bleistift ausgefüllt ___.','Passiv + dürfen','ห้ามกรอกแบบฟอร์มด้วยดินสอ',['werden','worden','sein','wird'],['Modalverb + Partizip II + werden.','Modalverb + Partizip II + werden']),
+ M('Die Ergebnisse sollten noch einmal überprüft ___.','Passiv + sollen','ควรตรวจสอบผลลัพธ์อีกครั้ง',['werden','worden','wurden','sind'],['Modalverb + Partizip II + werden.','Modalverb + Partizip II + werden']),
+ M('Welcher Satz beschreibt einen Zustand?','Zustandspassiv','ประตูล็อกอยู่',['Die Tür ist abgeschlossen.','Die Tür wird abgeschlossen.','Die Tür wurde abgeschlossen.','Man schließt die Tür ab.'],['sein + Partizip II = Zustand (Resultat).','sein + Partizip II = สภาพ / ผลลัพธ์']),
+ O(['Die Wohnung|muss|bis Montag|renoviert|werden','Bis Montag|muss|die Wohnung|renoviert|werden'],'ต้องปรับปรุงอพาร์ตเมนต์ให้เสร็จภายในวันจันทร์',['muss auf Position 2, renoviert werden am Ende.','muss ตำแหน่ง 2 และ renoviert werden ท้ายประโยค'],['muss','werden'])
+]});
+
+/* ---- 2. Passiversatz ---- */
+topic({id:'passiversatz', level:'B2', de:'Passiversatzformen', th:'รูปแบบที่ใช้แทน Passiv', desc:'lässt sich lösen · ist lösbar · ist zu lösen',
+learn:()=>`
+${LEAD('Statt <i>kann/muss … werden</i> benutzt man oft andere Formen. Sie sind kürzer und typisch für Texte und Prüfungen.','แทนที่จะใช้ <i>kann/muss … werden</i> ภาษาเยอรมันมักใช้รูปแบบอื่นที่สั้นกว่า พบบ่อยในบทความและข้อสอบ')}
+${TBL(['Form','Bedeutung','Beispiel'],[
+ ['man + Aktiv','_Passiv allgemein · ทั่วไป','Man repariert das Auto.'],
+ ['sich lassen + Infinitiv','!kann … werden','Das Auto lässt sich reparieren.'],
+ ['Adjektiv auf -bar / -lich','!kann … werden','Das Auto ist reparierbar. Das ist verständlich.'],
+ ['sein + zu + Infinitiv','!kann / muss … werden','Das Auto ist nicht mehr zu reparieren. Der Antrag ist bis Freitag abzugeben.']])}
+${EXS(ex('Das Problem lässt sich leicht lösen.','ปัญหานี้แก้ได้ง่าย'), ex('Die Regeln sind unbedingt zu beachten.','ต้องปฏิบัติตามกฎอย่างเคร่งครัด'))}
+${TIP('sein + zu + Infinitiv kann „können“ <b>oder</b> „müssen“ bedeuten. Der Kontext entscheidet. Trennbare Verben: ab<b>zu</b>geben.','sein + zu + Infinitiv แปลได้ทั้ง „ทำได้“ และ „ต้องทำ“ ขึ้นกับบริบท กริยาแยกได้: ab<b>zu</b>geben')}`,
+pool:[
+ M('Das Problem lässt sich leicht ___.','sich lassen','ปัญหานี้แก้ได้ง่าย',['lösen','gelöst','zu lösen','lösbar'],['sich lassen + Infinitiv = kann … werden.','sich lassen + กริยารูปเต็ม = ทำได้']),
+ M('Diese Aufgabe ist ___.','kann gelöst werden','โจทย์นี้แก้ได้',['lösbar','gelöst','lösend','zu lösbar'],['-bar = kann … werden.','-bar = ทำได้']),
+ M('Der Antrag ist bis Freitag ___.','muss abgegeben werden','ต้องยื่นคำร้องภายในวันศุกร์',['abzugeben','abgegeben','abgeben','zu abgeben'],['sein + zu + Infinitiv; trennbar: abzugeben.','sein + zu + กริยา; กริยาแยกได้: abzugeben']),
+ M('Seine Handschrift ist kaum ___.','kann gelesen werden','ลายมือของเขาแทบอ่านไม่ออก',['lesbar','gelesen','zu lesbar','lesend'],['-bar = kann … werden: lesbar.','-bar = อ่านได้']),
+ M('Das Wasser ist nicht ___.','kann nicht getrunken werden','น้ำนี้ดื่มไม่ได้',['trinkbar','getrunken','trinkend','zu trinkbar'],['-bar = kann … werden.','-bar = ดื่มได้']),
+ M('Welcher Satz bedeutet: „Das Fahrrad kann repariert werden.“?','Passiversatz','จักรยานคันนี้ซ่อมได้',['Das Fahrrad lässt sich reparieren.','Das Fahrrad lässt reparieren.','Das Fahrrad lässt sich repariert.','Das Fahrrad ist reparieren.'],['sich lassen + Infinitiv.','sich lassen + กริยารูปเต็ม']),
+ M('Die Regeln sind unbedingt ___ beachten.','muss beachtet werden','ต้องปฏิบัติตามกฎอย่างเคร่งครัด',['zu','um','sich','werden'],['sein + zu + Infinitiv (Notwendigkeit).','sein + zu + กริยา (ความจำเป็น)']),
+ M('In diesem Restaurant ___ man nur bar bezahlen.','man + Aktiv','ร้านนี้จ่ายได้เฉพาะเงินสด',['kann','lässt','ist','wird'],['man + Modalverb + Infinitiv.','man + Modalverb + กริยารูปเต็ม']),
+ M('Seine Reaktion ist gut ___.','kann gut verstanden werden','ปฏิกิริยาของเขาเข้าใจได้',['verständlich','verstanden','verstehend','zu verständlich'],['-lich = kann … werden: verständlich.','-lich = เข้าใจได้']),
+ M('Der Fehler ___ sich nicht mehr korrigieren.','sich lassen','ข้อผิดพลาดนี้แก้ไขไม่ได้แล้ว',['lässt','ist','kann','wird'],['sich lassen: der Fehler lässt sich …','sich lassen: der Fehler lässt sich …']),
+ M('Diese Tabletten sind nur nach dem Essen ___ nehmen.','muss genommen werden','ยานี้ต้องกินหลังอาหารเท่านั้น',['zu','um zu','sich','werden'],['sein + zu + Infinitiv.','sein + zu + กริยารูปเต็ม'])
+]});
+
+/* ---- 3. Konjunktiv II Vergangenheit ---- */
+topic({id:'konj2vgh', level:'B2', de:'Konjunktiv II der Vergangenheit', th:'สิ่งที่ไม่ได้เกิดขึ้นในอดีต', desc:'hätte gelernt · wäre gekommen · hätte … sollen',
+learn:()=>`
+${LEAD('Für irreale Situationen in der Vergangenheit: <b>hätte / wäre + Partizip II</b>. Das ist <b>nicht</b> passiert: Wenn ich mehr gelernt <b>hätte</b>, <b>hätte</b> ich die Prüfung bestanden.',
+'ใช้พูดถึงสิ่งที่<b>ไม่ได้เกิดขึ้นจริง</b>ในอดีต: <b>hätte / wäre + Partizip II</b> เทียบได้กับ „ถ้า … ก็คง … ไปแล้ว“ หรือ „น่าจะ … “')}
+${TBL(['','Beispiel','ภาษาไทย'],[
+ ['_mit haben','Ich <b>hätte</b> dir geholfen.','_ฉันคงช่วยเธอไปแล้ว'],
+ ['_mit sein','Wir <b>wären</b> mitgekommen.','_พวกเราคงไปด้วยแล้ว'],
+ ['_mit Modalverb','Du <b>hättest</b> mich anrufen <b>können</b>.','_เธอน่าจะโทรหาฉันได้นะ'],
+ ['_Reue · เสียใจ','Ich <b>hätte</b> das nicht sagen <b>sollen</b>.','_ฉันไม่ควรพูดแบบนั้นเลย']])}
+${TIP('Mit Modalverb: <b>hätte + Infinitiv + Modalverb im Infinitiv</b> (nicht Partizip): hätte kommen müssen, nicht <s>hätte kommen gemusst</s>.','เมื่อมี Modalverb: <b>hätte + กริยารูปเต็ม + Modalverb รูปเต็ม</b> (ไม่ใช่ Partizip)')}
+${TIP('„Fast“ oder „beinahe“ + Konjunktiv II: Es ist <b>nicht</b> passiert. Fast hätte ich den Bus verpasst.','fast / beinahe + Konjunktiv II = เกือบ (แต่ไม่ได้เกิดขึ้น)')}`,
+pool:[
+ M('Wenn ich mehr gelernt ___, hätte ich die Prüfung bestanden.','lernen · haben','ถ้าฉันเรียนมากกว่านี้ ฉันคงสอบผ่านไปแล้ว',['hätte','wäre','habe','würde'],['lernen mit haben → hätte gelernt.','lernen ใช้ haben → hätte gelernt']),
+ M('Wenn wir früher losgefahren ___, hätten wir den Zug erreicht.','losfahren · sein','ถ้าพวกเราออกเดินทางเร็วกว่านี้ คงทันรถไฟ',['wären','hätten','sind','würden'],['losfahren mit sein → wären losgefahren.','losfahren ใช้ sein → wären losgefahren']),
+ M('Du ___ mich anrufen können!','Vorwurf','เธอน่าจะโทรหาฉันนะ',['hättest','wärst','hast','würdest'],['Vorwurf: hätte + Infinitiv + Modalverb.','ตำหนิ: hätte + กริยารูปเต็ม + Modalverb']),
+ M('Ich hätte das nicht sagen ___.','Reue · sollen','ฉันไม่ควรพูดแบบนั้นเลย',['sollen','gesollt','sollte','soll'],['Doppelinfinitiv: Modalverb im Infinitiv.','Modalverb ใช้รูปเต็ม ไม่ใช่ Partizip']),
+ M('Fast ___ ich den Bus verpasst.','fast · nicht passiert','ฉันเกือบพลาดรถเมล์',['hätte','wäre','habe','würde'],['fast + Konjunktiv II Vergangenheit = ist nicht passiert.','fast + Konjunktiv II = เกือบ (แต่ไม่ได้เกิดขึ้น)']),
+ M('Wenn du mir Bescheid gesagt hättest, ___ ich dir geholfen.','helfen · haben','ถ้าเธอบอกฉัน ฉันคงช่วยเธอแล้ว',['hätte','wäre','würde','habe'],['helfen mit haben → hätte geholfen.','helfen ใช้ haben → hätte geholfen']),
+ M('Ohne deine Hilfe ___ ich das nie geschafft.','schaffen · haben','ถ้าไม่มีเธอช่วย ฉันคงทำไม่สำเร็จ',['hätte','wäre','würde','habe'],['schaffen mit haben → hätte geschafft.','schaffen ใช้ haben']),
+ M('Wenn er pünktlich gewesen ___, hätten wir nicht warten müssen.','sein','ถ้าเขามาตรงเวลา พวกเราคงไม่ต้องรอ',['wäre','hätte','war','würde'],['sein → wäre … gewesen.','sein → wäre … gewesen']),
+ M('Hätte ich das bloß früher ___!','wissen · Wunsch','ถ้ารู้เร็วกว่านี้ก็ดีสิ',['gewusst','wissen','gewisst','wusste'],['wissen → Partizip II: gewusst.','wissen → gewusst']),
+ M('Ich ___ gern Medizin studiert.','Wunsch · nicht passiert','ฉันอยากเรียนแพทย์ (แต่ไม่ได้เรียน)',['hätte','wäre','würde','habe'],['studieren mit haben → hätte studiert.','studieren ใช้ haben']),
+ O(['Wenn|ich|Zeit|gehabt|hätte|,|wäre|ich|mitgekommen','Ich|wäre|mitgekommen|,|wenn|ich|Zeit|gehabt|hätte'],'ถ้าฉันมีเวลา ฉันคงไปด้วยแล้ว',['Nebensatz: gehabt hätte am Ende; Hauptsatz: wäre … mitgekommen.','อนุประโยค: gehabt hätte ท้ายสุด; ประโยคหลัก: wäre … mitgekommen'],['hätte','wäre'])
+]});
+
+/* ---- 4. Konjunktiv I ---- */
+topic({id:'konj1', level:'B2', de:'Konjunktiv I: indirekte Rede', th:'การรายงานคำพูดของผู้อื่น', desc:'Er sagte, er sei krank.',
+learn:()=>`
+${LEAD('In Nachrichten und Berichten gibt man fremde Aussagen mit dem <b>Konjunktiv I</b> wieder. Der Sprecher zeigt: Das hat jemand anderes gesagt.',
+'ข่าวและรายงานใช้ <b>Konjunktiv I</b> เพื่อรายงานคำพูดของผู้อื่น เทียบได้กับ „เขากล่าวว่า …“ ผู้เขียนไม่ได้ยืนยันเองว่าจริง')}
+${TBL(['','sein','haben','kommen','können'],[
+ ['ich','sei','habe','komme','könne'],['du','seist','habest','kommest','könnest'],['er/sie/es','!sei','!habe','!komme','!könne'],
+ ['wir','seien','!(haben) → hätten','!(kommen) → kämen','!(können) → könnten'],['sie/Sie','seien','!(haben) → hätten','!(kommen) → kämen','!(können) → könnten']])}
+${UL([['Konjunktiv I: Stamm + -e (er komme, er habe). <b>sein</b> ist besonders: er sei, sie seien.','Konjunktiv I: ราก + -e (er komme) ส่วน <b>sein</b> พิเศษ: er sei'],
+ ['Ist Konjunktiv I gleich wie der Indikativ (wir haben, sie kommen), nimmt man den <b>Konjunktiv II</b> (hätten, kämen) oder würde + Infinitiv.','ถ้า Konjunktiv I เหมือนรูปปกติ (wir haben) ให้ใช้ <b>Konjunktiv II</b> แทน (hätten)'],
+ ['Vergangenheit: sei / habe + Partizip II: Er sagte, er <b>sei</b> in Berlin gewesen.','อดีต: sei / habe + Partizip II'],
+ ['Pronomen anpassen: „Ich bin krank.“ → Er sagt, <b>er</b> sei krank.','เปลี่ยนสรรพนามให้ตรงกับผู้พูด']])}`,
+pool:[
+ M('Der Minister sagte, er ___ mit dem Ergebnis zufrieden.','sein','รัฐมนตรีกล่าวว่าเขาพอใจกับผลลัพธ์',['sei','seie','seien','sein'],['sein, Konjunktiv I: er sei.','sein ใน Konjunktiv I: er sei']),
+ M('Sie erklärte, sie ___ keine Zeit.','haben','เธออธิบายว่าเธอไม่มีเวลา',['habe','hab','haben','habest'],['haben, Konjunktiv I: sie habe.','haben ใน Konjunktiv I: sie habe']),
+ M('Laut Polizei ___ der Täter geflohen.','sein · Vergangenheit','ตำรวจระบุว่าคนร้ายหลบหนีไปแล้ว',['sei','seien','seist','sein'],['Vergangenheit: sei + Partizip II.','อดีต: sei + Partizip II']),
+ M('Die Studenten sagten, sie ___ keine Zeit.','haben · Plural','นักศึกษาบอกว่าพวกเขาไม่มีเวลา',['hätten','haben','habe','habten'],['Konjunktiv I (sie haben) = Indikativ → Konjunktiv II: hätten.','Konjunktiv I (sie haben) เหมือนรูปปกติ → ใช้ hätten']),
+ M('Er behauptet, er ___ das nicht gewusst.','haben · Vergangenheit','เขาอ้างว่าเขาไม่รู้เรื่องนั้น',['habe','hätte gehabt','hat','habt'],['Vergangenheit: habe + Partizip II.','อดีต: habe + Partizip II']),
+ M('Die Firma teilte mit, sie ___ 200 neue Mitarbeiter einstellen.','wollen','บริษัทแจ้งว่าจะรับพนักงานใหม่ 200 คน',['wolle','will','wollen','wollest'],['wollen, Konjunktiv I: sie (Firma) wolle.','wollen ใน Konjunktiv I: wolle']),
+ M('Der Arzt meinte, ich ___ mehr schlafen.','sollen','หมอบอกว่าฉันควรนอนให้มากขึ้น',['solle','soll','sollen','sollest'],['sollen, Konjunktiv I: ich solle.','sollen ใน Konjunktiv I: ich solle']),
+ M('Sie sagte, sie ___ morgen.','kommen','เธอบอกว่าพรุ่งนี้เธอจะมา',['komme','kommt','kämen','kommen'],['kommen, Konjunktiv I: sie komme.','kommen ใน Konjunktiv I: sie komme']),
+ M('Er sagt: „Ich bin krank.“ – Welche indirekte Rede ist richtig?','Pronomen + Konjunktiv I','เขาบอกว่าเขาป่วย',['Er sagt, er sei krank.','Er sagt, er seie krank.','Er sagt, ich sei krank.','Er sagt, er sein krank.'],['Pronomen anpassen (ich → er) + sei.','เปลี่ยน ich → er และใช้ sei']),
+ M('In dem Bericht heißt es, die Preise ___ weiter steigen.','werden · Plural','รายงานระบุว่าราคาจะสูงขึ้นอีก',['würden','werden','wird','werde'],['Konjunktiv I (sie werden) = Indikativ → würden.','Konjunktiv I (sie werden) เหมือนรูปปกติ → würden']),
+ M('Er sagte, er ___ gestern in Berlin gewesen.','sein · Vergangenheit','เขาบอกว่าเมื่อวานเขาอยู่ที่เบอร์ลิน',['sei','habe','ist','wäre gewesen'],['sein → sei gewesen.','sein → sei gewesen'])
+]});
+
+/* ---- 5. Partizip I und II als Adjektiv ---- */
+topic({id:'partizipien', level:'B2', de:'Partizip I und II als Adjektiv', th:'กริยารูป Partizip ที่ใช้เป็นคำคุณศัพท์', desc:'das schlafende Kind · das gekochte Ei',
+learn:()=>`
+${LEAD('Partizipien können wie Adjektive vor einem Nomen stehen und bekommen dann Adjektivendungen.','Partizip ใช้เป็นคำคุณศัพท์หน้าคำนามได้ และต้องเติมคำลงท้ายแบบคำคุณศัพท์')}
+${TBL(['','Form','Bedeutung','Beispiel'],[
+ ['Partizip I','Infinitiv + d','_aktiv, gleichzeitig · กำลัง … อยู่','das schlafend<b>e</b> Kind = das Kind, das schläft'],
+ ['Partizip II','ge- … -t / -en','_passiv oder abgeschlossen · ถูก … / … แล้ว','das gekocht<b>e</b> Ei = das Ei, das gekocht wurde']])}
+${EXS(ex('Vorsicht, kochendes Wasser!','ระวัง น้ำเดือด (น้ำที่กำลังเดือด)'), ex('Das gestohlene Fahrrad wurde gefunden.','พบจักรยานที่ถูกขโมยแล้ว'))}
+${TIP('Thai: Man sagt „ที่กำลัง …“ (Partizip I) oder „ที่ถูก …“ (Partizip II) <b>nach</b> dem Nomen. Auf Deutsch steht das Partizip <b>vor</b> dem Nomen.','ภาษาไทยวาง „ที่กำลัง …“ หรือ „ที่ถูก …“ <b>หลัง</b>คำนาม แต่ภาษาเยอรมันวาง Partizip <b>หน้า</b>คำนาม')}`,
+pool:[
+ M('Das ___ Kind lag im Bett.','schlafen · das Kind schläft','เด็กที่กำลังหลับนอนอยู่บนเตียง',['schlafende','geschlafene','schlafend','schlafenden'],['gleichzeitig/aktiv → Partizip I; das + Nom.: -e.','กำลังทำอยู่ → Partizip I; หลัง das: -e']),
+ M('Ich esse gern ___ Eier.','kochen · die Eier wurden gekocht','ฉันชอบกินไข่ต้ม',['gekochte','kochende','gekochten','gekocht'],['passiv → Partizip II; Plural ohne Artikel: -e.','ถูกกระทำ → Partizip II; พหูพจน์ไม่มีคำนำหน้านาม: -e']),
+ M('Vorsicht, ___ Wasser!','kochen · das Wasser kocht','ระวัง น้ำเดือด',['kochendes','gekochtes','kochende','kochend'],['Partizip I; neutral ohne Artikel: -es.','Partizip I; เพศกลางไม่มีคำนำหน้านาม: -es']),
+ M('Die ___ Preise ärgern viele Menschen.','steigen · die Preise steigen (jetzt)','ราคาที่สูงขึ้นเรื่อย ๆ ทำให้หลายคนไม่พอใจ',['steigenden','gestiegenen','steigende','steigend'],['jetzt → Partizip I; die + Plural: -en.','กำลังเกิดขึ้น → Partizip I; หลัง die พหูพจน์: -en']),
+ M('Er hat den ___ Brief nie gelesen.','schicken · der Brief wurde geschickt','เขาไม่เคยอ่านจดหมายที่ถูกส่งมา',['geschickten','schickenden','geschickte','geschickter'],['passiv → Partizip II; den: -en.','ถูกกระทำ → Partizip II; หลัง den: -en']),
+ M('Mit ___ Augen hörte sie zu.','leuchten · die Augen leuchten','เธอฟังด้วยดวงตาเป็นประกาย',['leuchtenden','geleuchteten','leuchtende','leuchtend'],['Partizip I; Dativ Plural ohne Artikel: -en.','Partizip I; Dativ พหูพจน์: -en']),
+ M('Was bedeutet „die reparierte Maschine“?','Partizip II','เครื่องจักรที่ซ่อมแล้ว',['die Maschine, die repariert worden ist','die Maschine, die etwas repariert','die Maschine, die man reparieren muss'],['Partizip II = passiv / abgeschlossen.','Partizip II = ถูกกระทำ / เสร็จแล้ว']),
+ M('Was bedeutet „die lachenden Kinder“?','Partizip I','เด็ก ๆ ที่กำลังหัวเราะ',['die Kinder, die lachen','die Kinder, die gelacht wurden','die Kinder, über die man lacht'],['Partizip I = aktiv, gleichzeitig.','Partizip I = ทำเอง และเกิดขึ้นพร้อมกัน']),
+ M('Ein ___ Hund beißt nicht.','bellen','สุนัขที่เห่าไม่กัด',['bellender','gebellter','bellende','bellend'],['Partizip I; ein + maskulin Nom.: -er.','Partizip I; ein + der (ประธาน): -er']),
+ M('Das ___ Fahrrad wurde gefunden.','stehlen · das Fahrrad wurde gestohlen','พบจักรยานที่ถูกขโมยแล้ว',['gestohlene','stehlende','gestohlenes','gestohlen'],['passiv → Partizip II; das + Nom.: -e.','ถูกกระทำ → Partizip II; หลัง das: -e'])
+]});
+
+/* ---- 6. Konnektoren B2 ---- */
+topic({id:'konnektorenb2', level:'B2', de:'Konnektoren B2', th:'คำเชื่อมระดับ B2', desc:'je … desto · indem · sodass · ohne dass · statt zu',
+learn:()=>`
+${LEAD('Diese Konnektoren leiten Nebensätze oder Infinitivsätze ein. Achten Sie auf das Subjekt und die Verbposition.','คำเชื่อมเหล่านี้นำหน้าอนุประโยคหรือประโยค zu + Infinitiv ให้สังเกตประธานและตำแหน่งกริยา')}
+${TBL(['Konnektor','Bedeutung','ภาษาไทย','Beispiel'],[
+ ['je … desto / umso','_Proportion','_ยิ่ง … ยิ่ง','Je mehr ich übe, <b>desto</b> besser spreche ich.'],
+ ['indem','_Mittel (Wie?)','_โดยการ …','Man lernt, indem man viel spricht.'],
+ ['sodass / so … dass','_Folge','_จน … / จึง …','Es regnete, sodass das Spiel ausfiel.'],
+ ['ohne … zu / ohne dass','_etwas passiert nicht','_โดยไม่ …','Er ging, ohne sich zu verabschieden.'],
+ ['(an)statt … zu / statt dass','_Alternative','_แทนที่จะ …','Statt zu lernen, spielt er.']])}
+${TIP('Gleiches Subjekt → <b>ohne … zu / statt … zu</b>. Verschiedene Subjekte → <b>ohne dass / statt dass</b>.','ประธานเดียวกัน → <b>ohne … zu</b> ประธานต่างกัน → <b>ohne dass</b>')}
+${TIP('je + Nebensatz (Verb am Ende), desto + Komparativ + <b>Verb</b> + Subjekt.','je + อนุประโยค (กริยาท้าย) แล้ว desto + Komparativ + <b>กริยา</b> + ประธาน')}`,
+pool:[
+ M('Je mehr du übst, ___ besser sprichst du.','Proportion','ยิ่งฝึกมาก ยิ่งพูดเก่ง',['desto','als','sodass','umso mehr'],['je … desto (umso) + Komparativ.','je … desto + Komparativ']),
+ M('Je länger ich warte, desto ___ werde ich.','nervös','ยิ่งรอนาน ยิ่งกระวนกระวาย',['nervöser','nervös','nervösesten','mehr nervös'],['desto + Komparativ: nervöser.','desto + Komparativ: nervöser']),
+ M('Man lernt eine Sprache am besten, ___ man viel spricht.','Mittel · Wie?','วิธีเรียนภาษาที่ดีที่สุดคือการพูดเยอะ ๆ',['indem','sodass','ohne dass','damit'],['Mittel / Art und Weise: indem.','วิธีการ: indem = โดยการ']),
+ M('Es regnete stark, ___ das Spiel abgesagt wurde.','Folge','ฝนตกหนักจนต้องยกเลิกการแข่งขัน',['sodass','indem','damit','ohne dass'],['Folge: sodass.','ผลลัพธ์: sodass']),
+ M('Er war ___ müde, dass er sofort einschlief.','so … dass','เขาเหนื่อยมากจนหลับทันที',['so','zu','sehr','als'],['so + Adjektiv + dass = Folge.','so + คำคุณศัพท์ + dass = มากจน …']),
+ M('Sie ging, ___ sich zu verabschieden.','nicht verabschieden','เธอเดินจากไปโดยไม่บอกลา',['ohne','statt','indem','um'],['gleiches Subjekt: ohne … zu.','ประธานเดียวกัน: ohne … zu']),
+ M('Er hat das Auto genommen, ___ ich es wusste.','ich wusste es nicht','เขาเอารถไปโดยที่ฉันไม่รู้',['ohne dass','ohne','statt','sodass'],['verschiedene Subjekte: ohne dass.','ประธานต่างกัน: ohne dass']),
+ M('___ zu lernen, spielt er Computerspiele.','Alternative · แทนที่','แทนที่จะเรียน เขากลับเล่นเกม',['Statt','Ohne','Indem','Um'],['(an)statt … zu = Alternative.','(an)statt … zu = แทนที่จะ']),
+ M('Er hat sein Deutsch verbessert, ___ er jeden Tag Podcasts gehört hat.','Mittel','เขาพัฒนาภาษาเยอรมันด้วยการฟังพ็อดแคสต์ทุกวัน',['indem','sodass','ohne dass','damit'],['Mittel: indem.','วิธีการ: indem']),
+ O('Je|mehr|ich|lese|,|desto|besser|verstehe|ich','ยิ่งอ่านมาก ยิ่งเข้าใจมากขึ้น',['je …: Verb am Ende; desto + Komparativ + Verb + Subjekt.','je …: กริยาท้าย; desto + Komparativ + กริยา + ประธาน'],['lese','verstehe'])
+]});
+
+/* ---- 7. Futur I und II ---- */
+topic({id:'futur', level:'B2', de:'Futur I und Futur II', th:'อนาคตกาลและการคาดเดา', desc:'wird kommen · wird gekommen sein',
+learn:()=>`
+${LEAD('<b>Futur I</b>: werden + Infinitiv. <b>Futur II</b>: werden + Partizip II + haben/sein. Beide drücken oft eine <b>Vermutung</b> aus.','<b>Futur I</b>: werden + กริยารูปเต็ม <b>Futur II</b>: werden + Partizip II + haben/sein ทั้งสองแบบมักใช้<b>คาดเดา</b>')}
+${TBL(['','Funktion','Beispiel','ภาษาไทย'],[
+ ['Futur I','_Plan, Versprechen','Ich <b>werde</b> dir helfen.','_ฉันจะช่วยเธอ'],
+ ['Futur I','!Vermutung (jetzt)','!Er <b>wird</b> krank <b>sein</b>.','_เขาคงจะป่วย'],
+ ['Futur II','_abgeschlossen in der Zukunft','Bis Freitag <b>werde</b> ich es geschafft <b>haben</b>.','_ภายในวันศุกร์ ฉันจะทำเสร็จแล้ว'],
+ ['Futur II','!Vermutung (Vergangenheit)','!Sie <b>wird</b> den Zug verpasst <b>haben</b>.','_เธอคงพลาดรถไฟ']])}
+${TIP('Für die Zukunft benutzt man im Alltag meistens Präsens + Zeitangabe: Morgen fahre ich nach Hamburg. Futur hört man oft mit <b>wohl</b> oder <b>bestimmt</b> als Vermutung.','ในชีวิตประจำวันมักใช้ปัจจุบันกาล + คำบอกเวลาแทนอนาคต ส่วน Futur มักใช้คาดเดา โดยเฉพาะกับ wohl หรือ bestimmt')}`,
+pool:[
+ M('Ich ___ dir morgen helfen, versprochen!','Versprechen','พรุ่งนี้ฉันจะช่วยเธอ สัญญา',['werde','wird','würde','wurde'],['Futur I: ich werde + Infinitiv.','Futur I: ich werde + กริยารูปเต็ม']),
+ M('Er ist nicht da. Er ___ wohl krank sein.','Vermutung · jetzt','เขาไม่อยู่ คงจะป่วย',['wird','würde','wurde','werde'],['Vermutung über jetzt: Futur I.','คาดเดาปัจจุบัน: Futur I']),
+ M('Sie ist noch nicht hier. Sie ___ den Zug verpasst haben.','Vermutung · Vergangenheit','เธอยังไม่มา คงพลาดรถไฟ',['wird','hat','würde','ist'],['Futur II: wird + Partizip II + haben.','Futur II: wird + Partizip II + haben']),
+ M('Bis Freitag ___ ich das Projekt abgeschlossen haben.','abgeschlossen in der Zukunft','ภายในวันศุกร์ ฉันจะทำโปรเจกต์เสร็จแล้ว',['werde','wird','habe','würde'],['Futur II: ich werde … abgeschlossen haben.','Futur II: ich werde … haben']),
+ M('Er wird gestern zu spät ___ sein.','kommen · Vermutung','เมื่อวานเขาคงมาสาย',['gekommen','kommen','gekommt','kam'],['Futur II mit sein: gekommen sein.','Futur II กับ sein: gekommen sein']),
+ M('Wo ist Tom? – Er wird noch ___.','schlafen · Vermutung jetzt','ทอมอยู่ไหน – คงยังหลับอยู่',['schlafen','geschlafen','schläft','geschlafen haben'],['Futur I: wird + Infinitiv.','Futur I: wird + กริยารูปเต็ม']),
+ M('___ wir in zehn Jahren auf dem Mars leben?','Zukunft · Frage','อีกสิบปีพวกเราจะอาศัยอยู่บนดาวอังคารไหม',['Werden','Wird','Werdet','Wurden'],['wir → werden.','wir → werden']),
+ M('Die Gäste werden schon ___ sein.','gehen · Vermutung Vergangenheit','แขกคงกลับไปแล้ว',['gegangen','gehen','gegangen haben','ging'],['gehen mit sein: werden … gegangen sein.','gehen ใช้ sein: gegangen sein']),
+ M('Welcher Satz ist Futur II?','Futur II','ฉันจะทำการบ้านเสร็จแล้ว',['Ich werde die Hausaufgaben gemacht haben.','Ich werde die Hausaufgaben machen.','Ich würde die Hausaufgaben machen.','Ich habe die Hausaufgaben gemacht.'],['werden + Partizip II + haben.','werden + Partizip II + haben']),
+ O('Er|wird|den Termin|vergessen|haben','เขาคงลืมนัด',['Futur II: wird auf Position 2, vergessen haben am Ende.','Futur II: wird ตำแหน่ง 2, vergessen haben ท้ายประโยค'],['wird','haben'])
+]});
+
+/* ---- 8. n-Deklination ---- */
+topic({id:'ndekl', level:'B2', de:'n-Deklination', th:'คำนามเพศชายที่เติม -n', desc:'der Student → den Studenten',
+learn:()=>`
+${LEAD('Einige maskuline Nomen bekommen in <b>allen Kasus außer Nominativ Singular</b> die Endung <b>-n</b> oder <b>-en</b>.','คำนามเพศชายบางคำต้องเติม <b>-n / -en</b> ใน<b>ทุกการก ยกเว้นประธานเอกพจน์</b>')}
+${TBL(['','Singular','Plural'],[['_Nominativ','der Student','die Studenten'],['_Akkusativ','!den Studenten','die Studenten'],['_Dativ','!dem Studenten','den Studenten'],['_Genitiv','!des Studenten','der Studenten']])}
+${H('Welche Nomen?','คำนามกลุ่มไหนบ้าง')}
+${UL([['Maskuline Nomen auf <b>-e</b> (Personen, Tiere): der Kollege, der Kunde, der Junge, der Zeuge, der Löwe','คำนามเพศชายที่ลงท้าย <b>-e</b> (คน สัตว์)'],
+ ['Fremdwörter auf <b>-ent, -ant, -ist, -at</b>: der Student, der Präsident, der Praktikant, der Journalist, der Soldat','คำยืมลงท้าย <b>-ent, -ant, -ist, -at</b>'],
+ ['Einige andere: der Mensch, der Herr (den Herr<b>n</b>), der Nachbar, der Bauer','คำอื่น ๆ บางคำ: der Mensch, der Herr (Herrn)']])}
+${TIP('In Briefen: Sehr geehrter <b>Herr</b> Müller (Nominativ), aber: ein Brief an <b>Herrn</b> Müller.','ในจดหมาย: Sehr geehrter <b>Herr</b> Müller แต่ ein Brief an <b>Herrn</b> Müller')}`,
+pool:[
+ M('Ich habe ___ gefragt.','der Kollege · Akk.','ฉันถามเพื่อนร่วมงาน',['den Kollegen','den Kollege','dem Kollegen','der Kollege'],['n-Deklination, Akkusativ: den Kollegen.','n-Deklination: den Kollegen']),
+ M('Kennst du ___?','der Student · Akk.','เธอรู้จักนักศึกษาคนนั้นไหม',['den Studenten','den Student','dem Studenten','der Student'],['-ent → n-Deklination: den Studenten.','-ent → den Studenten']),
+ M('Sehr geehrter ___ Müller,','der Herr · Nominativ','เรียน คุณมึลเลอร์',['Herr','Herrn','Herren','Herrens'],['Anrede = Nominativ: Herr.','คำขึ้นต้นจดหมายเป็นประธาน: Herr']),
+ M('Ein Brief an ___ Schmidt','der Herr · Akk.','จดหมายถึงคุณชมิดท์',['Herrn','Herr','Herren','Herrens'],['an + Akkusativ Singular: Herrn.','an + Akkusativ: Herrn']),
+ M('Die Polizei hat ___ befragt.','der Zeuge · Akk.','ตำรวจสอบปากคำพยาน',['den Zeugen','den Zeuge','dem Zeugen','der Zeuge'],['-e → n-Deklination: den Zeugen.','-e → den Zeugen']),
+ M('Ich gebe ___ das Wechselgeld.','der Kunde · Dat.','ฉันให้เงินทอนแก่ลูกค้า',['dem Kunden','dem Kunde','den Kunde','der Kunden'],['Dativ: dem Kunden.','Dativ: dem Kunden']),
+ M('Das ist das Büro ___.','der Präsident · Gen.','นี่คือห้องทำงานของประธานาธิบดี',['des Präsidenten','des Präsidents','dem Präsidenten','der Präsident'],['Genitiv: des Präsidenten (kein -s).','Genitiv: des Präsidenten (ไม่เติม -s)']),
+ M('Jeder Arzt muss ___ helfen.','der Patient · Dat.','แพทย์ทุกคนต้องช่วยคนไข้',['dem Patienten','dem Patient','den Patient','der Patienten'],['helfen + Dativ: dem Patienten.','helfen + Dativ: dem Patienten']),
+ M('Der Name ___ ist mir entfallen.','der Journalist · Gen.','ฉันลืมชื่อของนักข่าวคนนั้น',['des Journalisten','des Journalists','dem Journalisten','der Journalist'],['-ist → des Journalisten.','-ist → des Journalisten']),
+ M('Welches Nomen gehört NICHT zur n-Deklination?','n-Deklination','คำนามใดไม่อยู่ในกลุ่มนี้',['der Lehrer','der Student','der Kollege','der Mensch'],['der Lehrer → den Lehrer (normal).','der Lehrer → den Lehrer (ปกติ)']),
+ M('Die Kinder haben ___ im Zoo gesehen.','der Löwe · Akk. Singular','เด็ก ๆ เห็นสิงโตในสวนสัตว์',['den Löwen','den Löwe','dem Löwen','der Löwe'],['-e (Tier) → den Löwen.','-e (สัตว์) → den Löwen'])
+]});
+
+/* ---- 9. Präpositionen mit Genitiv ---- */
+topic({id:'praepgen', level:'B2', de:'Präpositionen mit Genitiv', th:'บุพบทที่ตามด้วย Genitiv (ระดับ B2)', desc:'aufgrund, infolge, angesichts, bezüglich …',
+learn:()=>`
+${LEAD('In formellen Texten benutzt man viele Präpositionen mit <b>Genitiv</b>.','ในภาษาเขียนแบบทางการ มีบุพบทจำนวนมากที่ตามด้วย <b>Genitiv</b>')}
+${TBL(['Präposition','Bedeutung','ภาษาไทย','Beispiel'],[
+ ['aufgrund','_Grund','_เนื่องจาก','aufgrund des Streiks'],['infolge','_Folge, Ursache','_อันเป็นผลจาก','infolge eines Unfalls'],
+ ['angesichts','_in Anbetracht','_เมื่อพิจารณาถึง','angesichts der hohen Kosten'],['anlässlich','_Anlass','_เนื่องในโอกาส','anlässlich seines Geburtstags'],
+ ['bezüglich / hinsichtlich','_Thema','_เกี่ยวกับ','bezüglich des Vertrags'],['mithilfe','_Mittel','_ด้วยความช่วยเหลือของ','mithilfe eines Wörterbuchs'],
+ ['innerhalb / außerhalb','_Zeit, Ort','_ภายใน / ภายนอก','innerhalb eines Monats'],['zugunsten','_für','_เพื่อประโยชน์ของ','zugunsten eines Kinderheims'],['(an)statt','_Alternative','_แทนที่','statt eines Briefes']])}
+${TIP('Achten Sie auf die Genitivendungen: des schlecht<b>en</b> Wetter<b>s</b>, eines Monat<b>s</b>, der hoh<b>en</b> Kosten.','ระวังคำลงท้าย Genitiv: des schlechten Wetters, eines Monats')}`,
+pool:[
+ M('___ des Streiks fielen viele Flüge aus.','Grund','เนื่องจากการนัดหยุดงาน เที่ยวบินจำนวนมากถูกยกเลิก',['Aufgrund','Trotz','Anlässlich','Hinsichtlich'],['Grund: aufgrund.','เหตุผล: aufgrund']),
+ M('___ seines 60. Geburtstags gab es eine große Feier.','Anlass · โอกาส','เนื่องในวันเกิดอายุ 60 ปี มีงานฉลองใหญ่',['Anlässlich','Infolge','Angesichts','Außerhalb'],['Anlass: anlässlich.','โอกาส: anlässlich']),
+ M('Die Wohnung liegt ___ der Stadt.','nicht in der Stadt','อพาร์ตเมนต์อยู่นอกเมือง',['außerhalb','innerhalb','angesichts','mithilfe'],['außerhalb = nicht in.','außerhalb = ภายนอก']),
+ M('___ eines Wörterbuchs konnte ich den Text verstehen.','Mittel','ฉันเข้าใจบทความได้ด้วยความช่วยเหลือของพจนานุกรม',['Mithilfe','Anlässlich','Anstelle','Infolge'],['Mittel: mithilfe.','เครื่องมือ: mithilfe']),
+ M('Haben Sie noch Fragen ___ des Vertrags?','Thema','คุณมีคำถามเกี่ยวกับสัญญาอีกไหม',['bezüglich','aufgrund','außerhalb','anlässlich'],['Thema: bezüglich.','หัวข้อ: bezüglich']),
+ M('___ der hohen Kosten wurde das Projekt gestoppt.','in Anbetracht','เมื่อพิจารณาถึงค่าใช้จ่ายที่สูง โครงการจึงถูกระงับ',['Angesichts','Anlässlich','Innerhalb','Mithilfe'],['angesichts = in Anbetracht.','angesichts = เมื่อพิจารณาถึง']),
+ M('Der Erlös geht ___ eines Kinderheims.','für · เพื่อประโยชน์ของ','รายได้มอบให้แก่บ้านเด็กกำพร้า',['zugunsten','anstelle','infolge','außerhalb'],['zugunsten = für.','zugunsten = เพื่อประโยชน์ของ']),
+ M('Aufgrund ___ Wetters wurde das Konzert abgesagt.','das schlechte Wetter · Gen.','คอนเสิร์ตถูกยกเลิกเพราะอากาศไม่ดี',['des schlechten','dem schlechten','das schlechte','der schlechten'],['Genitiv neutral: des schlechten Wetters.','Genitiv เพศกลาง: des schlechten Wetters']),
+ M('Innerhalb ___ Monats muss ich umziehen.','ein Monat · Gen.','ฉันต้องย้ายบ้านภายในหนึ่งเดือน',['eines','einem','einen','ein'],['Genitiv maskulin: eines Monats.','Genitiv เพศชาย: eines Monats']),
+ M('___ eines Unfalls ist die Autobahn gesperrt.','Ursache','ทางด่วนปิดเนื่องจากอุบัติเหตุ',['Infolge','Anlässlich','Zugunsten','Bezüglich'],['Ursache / Folge: infolge.','สาเหตุ: infolge']),
+ M('Statt ___ Briefes schrieb er eine E-Mail.','ein Brief · Gen.','แทนที่จะเขียนจดหมาย เขาเขียนอีเมล',['eines','einem','einen','ein'],['statt + Genitiv: eines Briefes.','statt + Genitiv: eines Briefes'])
+]});
+
+/* =====================================================================
+   C1  (Sicher! C1 · Grammatik aktiv B2/C1)
+   ===================================================================== */
+
+/* ---- 1. Nominalstil ---- */
+topic({id:'nominalstil', level:'C1', de:'Nominalstil und Verbalstil', th:'การเขียนแบบใช้คำนาม (ภาษาทางการ)', desc:'weil es regnete → wegen des Regens',
+learn:()=>`
+${LEAD('In wissenschaftlichen und offiziellen Texten macht man aus Nebensätzen oft <b>Präposition + Nomen</b>. Das nennt man <b>Nominalstil</b>.','ในบทความวิชาการและเอกสารทางการ มักเปลี่ยนอนุประโยคเป็น <b>บุพบท + คำนาม</b> เรียกว่า <b>Nominalstil</b> ทำให้ประโยคกระชับและเป็นทางการ')}
+${TBL(['Verbalstil (Nebensatz)','Nominalstil','ภาษาไทย'],[
+ ['weil es stark regnete','!wegen / aufgrund des starken Regens','_เพราะฝนตกหนัก'],['obwohl sie krank war','!trotz ihrer Krankheit','_แม้จะป่วย'],
+ ['wenn / als man das Gerät benutzt','!bei der Benutzung des Geräts','_เมื่อใช้อุปกรณ์'],['nachdem er angekommen war','!nach seiner Ankunft','_หลังจากเขามาถึง'],
+ ['bevor die Prüfung beginnt','!vor Beginn der Prüfung','_ก่อนเริ่มสอบ'],['während er studierte','!während seines Studiums','_ระหว่างเรียนมหาวิทยาลัย'],
+ ['um die Qualität zu verbessern','!zur Verbesserung der Qualität','_เพื่อปรับปรุงคุณภาพ'],['indem man Sport treibt','!durch Sport','_ด้วยการออกกำลังกาย']])}
+${UL([['Verb → Nomen: ankommen → die Ankunft, entscheiden → die Entscheidung, benutzen → die Benutzung.','กริยา → คำนาม'],
+ ['Subjekt → Genitiv oder Possessivartikel: der Zug kommt an → die Ankunft des Zuges / seine Ankunft.','ประธาน → Genitiv หรือ Possessivartikel'],
+ ['Adverb → Adjektiv: Er reagiert schnell → seine schnelle Reaktion.','คำวิเศษณ์ → คำคุณศัพท์']])}`,
+pool:[
+ M('Weil es stark regnete → ___ wurde das Spiel abgesagt.','Grund','การแข่งขันถูกยกเลิกเพราะฝนตกหนัก',['Wegen des starken Regens','Wegen dem starken Regen','Trotz des starken Regens','Bei starkem Regnen'],['weil → wegen + Genitiv (schriftlich).','weil → wegen + Genitiv (ภาษาเขียน)']),
+ M('Nachdem er angekommen war → ___ rief er sofort an.','nachdem','หลังจากมาถึง เขาก็โทรมาทันที',['Nach seiner Ankunft','Nach seinem Ankommen','Vor seiner Ankunft','Wegen seiner Ankunft'],['nachdem → nach + Dativ; ankommen → die Ankunft.','nachdem → nach + Dativ; ankommen → die Ankunft']),
+ M('Obwohl sie krank war → ___ ging sie zur Arbeit.','Gegengrund','แม้จะป่วย เธอก็ไปทำงาน',['Trotz ihrer Krankheit','Wegen ihrer Krankheit','Trotz ihrem Kranksein','Bei ihrer Krankheit'],['obwohl → trotz + Genitiv.','obwohl → trotz + Genitiv']),
+ M('Wenn man das Gerät benutzt → ___ ist Vorsicht geboten.','wenn','ต้องระวังเมื่อใช้อุปกรณ์นี้',['Bei der Benutzung des Geräts','Bei dem Benutzen dem Gerät','Nach der Benutzung des Geräts','Wegen der Benutzung des Geräts'],['wenn / als → bei + Dativ.','wenn / als → bei + Dativ']),
+ M('Bevor die Prüfung beginnt → ___ müssen alle Handys ausgeschaltet werden.','bevor','ก่อนเริ่มสอบ ต้องปิดโทรศัพท์ทุกเครื่อง',['Vor Beginn der Prüfung','Nach Beginn der Prüfung','Vor dem Beginnen von der Prüfung','Bei Beginn die Prüfung'],['bevor → vor + Dativ.','bevor → vor + Dativ']),
+ M('Um die Qualität zu verbessern → ___ wurden neue Maschinen gekauft.','Ziel','เพื่อปรับปรุงคุณภาพ จึงซื้อเครื่องจักรใหม่',['Zur Verbesserung der Qualität','Zum Verbessern die Qualität','Für Verbesserung der Qualität','Wegen der Verbesserung der Qualität'],['um … zu → zu (zur/zum) + Dativ.','um … zu → zur / zum + Dativ']),
+ M('Indem man regelmäßig Sport treibt → ___ kann man Krankheiten vorbeugen.','Mittel','การออกกำลังกายสม่ำเสมอช่วยป้องกันโรคได้',['Durch regelmäßigen Sport','Mit regelmäßig Sport','Bei regelmäßigem Sport','Trotz regelmäßigen Sports'],['indem → durch + Akkusativ.','indem → durch + Akkusativ']),
+ M('Welches Nomen gehört zu „ankommen“?','Verb → Nomen','คำนามของ ankommen',['die Ankunft','die Ankommung','das Ankommnis','der Ankunft'],['ankommen → die Ankunft.','ankommen → die Ankunft']),
+ M('Als das Feuer ausbrach → ___ waren alle im Haus.','als','ตอนที่ไฟไหม้ ทุกคนอยู่ในบ้าน',['Beim Ausbruch des Feuers','Nach dem Ausbruch des Feuers','Wegen dem Ausbruch das Feuer','Während des Ausbrechens dem Feuer'],['als → bei + Dativ: beim Ausbruch.','als → bei + Dativ: beim Ausbruch']),
+ M('Während er studierte → ___ arbeitete er in einem Café.','während','ระหว่างเรียนมหาวิทยาลัย เขาทำงานในร้านกาแฟ',['Während seines Studiums','Während seinem Studieren','Nach seinem Studium','Vor seinem Studium'],['während → während + Genitiv.','während → während + Genitiv']),
+ M('Weil die Nachfrage steigt → ___ erhöhen sich die Preise.','Grund · steigt (jetzt)','ราคาสูงขึ้นเพราะความต้องการที่เพิ่มขึ้น',['Aufgrund der steigenden Nachfrage','Trotz der steigenden Nachfrage','Aufgrund die steigende Nachfrage','Aufgrund dem steigenden Nachfrage'],['weil → aufgrund + Genitiv; steigt → steigende (Partizip I).','weil → aufgrund + Genitiv; steigt → steigende'])
+]});
+
+/* ---- 2. Erweiterte Partizipialattribute ---- */
+topic({id:'partattrib', level:'C1', de:'Erweiterte Partizipialattribute', th:'ส่วนขยายคำนามด้วย Partizip แบบยาว', desc:'die 2020 veröffentlichte Studie',
+learn:()=>`
+${LEAD('Statt eines Relativsatzes steht in Fachtexten oft ein langes Attribut <b>vor</b> dem Nomen: Artikel + Erweiterung + Partizip (mit Endung) + Nomen.','ในบทความวิชาการ มักใช้ส่วนขยายยาว ๆ <b>หน้า</b>คำนามแทนอนุประโยค: คำนำหน้านาม + ส่วนขยาย + Partizip (มีคำลงท้าย) + คำนาม')}
+${TBL(['Relativsatz','Partizipialattribut'],[
+ ['das Buch, das im Regal steht','!das im Regal stehende Buch'],['die Brücke, die 1900 gebaut wurde','!die 1900 gebaute Brücke'],['das Problem, das gelöst werden muss','!das zu lösende Problem']])}
+${UL([['Aktiv / gleichzeitig → <b>Partizip I</b>: die im Garten spielenden Kinder.','ทำเอง / พร้อมกัน → <b>Partizip I</b>'],
+ ['Passiv / abgeschlossen → <b>Partizip II</b>: die 2020 veröffentlichte Studie.','ถูกกระทำ / เสร็จแล้ว → <b>Partizip II</b>'],
+ ['muss / kann … werden → <b>zu + Partizip I</b>: die noch zu erledigenden Aufgaben.','ต้อง / สามารถ … ได้ → <b>zu + Partizip I</b>']])}
+${TIP('Lesestrategie: Suchen Sie zuerst Artikel und Nomen (die … Studie), dann lesen Sie die Mitte von hinten nach vorn.','เทคนิคการอ่าน: หาคำนำหน้านามและคำนามก่อน (die … Studie) แล้วอ่านส่วนตรงกลางย้อนจากหลังมาหน้า คล้ายการแปลเป็นภาษาไทย „…ที่…“')}`,
+pool:[
+ M('die Studie, die im Jahr 2020 veröffentlicht wurde = die im Jahr 2020 ___ Studie','Partizip II','งานวิจัยที่ตีพิมพ์ในปี 2020',['veröffentlichte','veröffentlichende','veröffentlicht','veröffentlichten'],['passiv → Partizip II; die + Nom.: -e.','ถูกกระทำ → Partizip II; หลัง die: -e']),
+ M('die Kinder, die im Garten spielen = die im Garten ___ Kinder','Partizip I · Plural','เด็ก ๆ ที่กำลังเล่นอยู่ในสวน',['spielenden','gespielten','spielende','spielend'],['aktiv → Partizip I; die + Plural: -en.','ทำเอง → Partizip I; พหูพจน์: -en']),
+ M('ein Problem, das schnell gelöst werden muss = ein schnell ___ Problem','zu + Partizip I','ปัญหาที่ต้องแก้ไขอย่างเร่งด่วน',['zu lösendes','gelöstes','lösendes','zu lösende'],['muss … werden → zu + Partizip I; ein + neutral: -es.','ต้อง … → zu + Partizip I; ein + das: -es']),
+ M('Welcher Relativsatz entspricht „der seit Jahren leer stehende Laden“?','Partizip I','ร้านที่ว่างมาหลายปี',['der Laden, der seit Jahren leer steht','der Laden, der seit Jahren leer gestellt wurde','der Laden, den man seit Jahren leer stellen muss'],['Partizip I = aktiv: der Laden steht leer.','Partizip I = ร้านว่างอยู่เอง']),
+ M('Welcher Relativsatz entspricht „die von der Regierung geplante Reform“?','Partizip II','การปฏิรูปที่รัฐบาลวางแผนไว้',['die Reform, die von der Regierung geplant wurde','die Reform, die die Regierung plant zu ändern','die Reform, die gegen die Regierung plant'],['Partizip II = passiv: die Reform wurde geplant.','Partizip II = ถูกวางแผน']),
+ M('der Zug, der aus München kommt = der aus München ___ Zug','Partizip I','รถไฟที่มาจากมิวนิก',['kommende','gekommene','kommender','kommenden'],['kommt (jetzt) → Partizip I; der + Nom.: -e.','กำลังมา → Partizip I; หลัง der: -e']),
+ M('Die Zahl der in Deutschland ___ Studierenden steigt.','Studierende, die in Deutschland leben','จำนวนนักศึกษาที่อาศัยอยู่ในเยอรมนีเพิ่มขึ้น',['lebenden','gelebten','lebende','lebend'],['Partizip I; Genitiv Plural nach der: -en.','Partizip I; Genitiv พหูพจน์: -en']),
+ M('Bitte beachten Sie die unten ___ Hinweise.','die Hinweise, die unten aufgeführt sind','โปรดอ่านคำแนะนำที่ระบุไว้ด้านล่าง',['aufgeführten','aufführenden','aufgeführte','aufgeführt'],['Partizip II; die + Plural: -en.','Partizip II; พหูพจน์: -en']),
+ M('die Aufgaben, die noch erledigt werden müssen = die noch ___ Aufgaben','zu + Partizip I','งานที่ยังต้องทำให้เสร็จ',['zu erledigenden','erledigten','zu erledigende','erledigenden'],['müssen … werden → zu + Partizip I; Plural: -en.','ต้อง … → zu + Partizip I; พหูพจน์: -en']),
+ O('Wir|besuchen|das|vor kurzem|eröffnete|Museum','พวกเราไปชมพิพิธภัณฑ์ที่เพิ่งเปิดไม่นาน',['Artikel + Erweiterung + Partizip + Nomen: das vor kurzem eröffnete Museum.','คำนำหน้านาม + ส่วนขยาย + Partizip + คำนาม'],['besuchen','eröffnete'])
+]});
+
+/* ---- 3. Subjektive Modalverben ---- */
+topic({id:'modalsubj', level:'C1', de:'Modalverben: subjektive Bedeutung', th:'Modalverb แสดงการคาดเดาและข่าวลือ', desc:'Er soll reich sein. · Sie muss zu Hause sein.',
+learn:()=>`
+${LEAD('Modalverben können auch zeigen, <b>wie sicher</b> der Sprecher ist oder <b>woher</b> er die Information hat.','Modalverb ยังใช้บอกได้ว่าผู้พูด<b>มั่นใจแค่ไหน</b> หรือได้ข้อมูล<b>มาจากไหน</b>')}
+${TBL(['Modalverb','Bedeutung','ภาษาไทย','Beispiel'],[
+ ['muss','_fast sicher (ca. 90 %)','_ต้อง … แน่ ๆ','Er <b>muss</b> zu Hause sein.'],['dürfte','_wahrscheinlich','_คงจะ','Sie <b>dürfte</b> schon da sein.'],
+ ['kann / könnte','_möglich','_อาจจะ','Das <b>kann</b> stimmen.'],['soll','!andere sagen es (Gerücht)','_ได้ยินมาว่า / มีรายงานว่า','Er <b>soll</b> sehr reich sein.'],
+ ['will','!er/sie selbst behauptet es','_อ้างว่า','Er <b>will</b> nichts gesehen haben.'],['mag','_Zugeständnis','_อาจจะ … ก็จริง (แต่)','Das <b>mag</b> sein, aber …']])}
+${P('Vergangenheit: Modalverb + <b>Partizip II + haben/sein</b>: Sie soll in Japan gelebt haben. Der Täter muss durch das Fenster geflohen sein.','อดีต: Modalverb + <b>Partizip II + haben/sein</b>')}
+${TIP('Achtung: <b>soll</b> = die Information kommt von anderen. <b>will</b> = die Person sagt es über sich selbst, und der Sprecher zweifelt.','ระวัง: <b>soll</b> = คนอื่นพูด, <b>will</b> = เจ้าตัวอ้างเอง และผู้พูดไม่ค่อยเชื่อ')}`,
+pool:[
+ M('Das Licht ist an. Er ___ zu Hause sein.','Ich bin mir sicher.','ไฟเปิดอยู่ เขาต้องอยู่บ้านแน่ ๆ',['muss','soll','will','darf'],['fast sicher: muss.','มั่นใจมาก: muss']),
+ M('Der Schauspieler ___ sehr reich sein.','Man sagt es.','ได้ยินมาว่านักแสดงคนนั้นรวยมาก',['soll','will','muss','darf'],['Gerücht / Hörensagen: soll.','ข่าวลือ: soll']),
+ M('Er ___ das Geld nicht genommen haben.','Er behauptet es selbst.','เขาอ้างว่าเขาไม่ได้เอาเงินไป',['will','soll','muss','dürfte'],['eigene Behauptung: will.','เจ้าตัวอ้าง: will']),
+ M('Es ist schon 20 Uhr. Sie ___ jetzt zu Hause sein.','wahrscheinlich','สองทุ่มแล้ว ตอนนี้เธอคงอยู่บ้านแล้ว',['dürfte','soll','will','muss'],['wahrscheinlich: dürfte.','น่าจะ: dürfte']),
+ M('Das ___ stimmen, aber ich bin nicht sicher.','möglich','อาจจะจริง แต่ฉันไม่แน่ใจ',['kann','muss','will','soll'],['möglich: kann / könnte.','เป็นไปได้: kann']),
+ M('Was bedeutet: „Sie soll in Japan gelebt haben.“?','soll','ได้ยินมาว่าเธอเคยอาศัยอยู่ญี่ปุ่น',['Man sagt, dass sie in Japan gelebt hat.','Sie behauptet, dass sie in Japan gelebt hat.','Sie musste in Japan leben.','Es ist sicher, dass sie in Japan gelebt hat.'],['soll = andere sagen es.','soll = คนอื่นบอกมา']),
+ M('Was bedeutet: „Er will den Unfall gesehen haben.“?','will','เขาอ้างว่าเห็นอุบัติเหตุ',['Er behauptet, dass er den Unfall gesehen hat.','Man sagt, dass er den Unfall gesehen hat.','Er möchte den Unfall sehen.','Er hat den Unfall sicher gesehen.'],['will = er behauptet es selbst.','will = เจ้าตัวอ้างเอง']),
+ M('Der Täter ___ durch das Fenster geflohen sein.','Die Polizei ist sich fast sicher.','คนร้ายต้องหนีออกทางหน้าต่างแน่ ๆ',['muss','will','soll','mag'],['fast sicher: muss + Partizip II + sein.','มั่นใจมาก: muss … geflohen sein']),
+ M('Er ___ zwar Recht haben, aber sein Ton war unhöflich.','Zugeständnis','เขาอาจจะพูดถูก แต่ท่าทีของเขาไม่สุภาพ',['mag','muss','will','soll'],['Zugeständnis: mag … zwar, aber.','ยอมรับบางส่วน: mag … zwar, aber']),
+ M('Sie ist nicht ans Telefon gegangen. Sie ___ schon geschlafen haben.','wahrscheinlich','เธอไม่รับโทรศัพท์ คงจะหลับไปแล้ว',['dürfte','will','soll','mag'],['wahrscheinlich: dürfte + Partizip II + haben.','น่าจะ: dürfte … geschlafen haben']),
+ O(['Der Minister|soll|von dem Plan|gewusst|haben','Von dem Plan|soll|der Minister|gewusst|haben'],'มีรายงานว่ารัฐมนตรีรู้เรื่องแผนนี้',['soll auf Position 2, gewusst haben am Ende.','soll ตำแหน่ง 2, gewusst haben ท้ายประโยค'],['soll','haben'])
+]});
+
+/* ---- 4. Funktionsverbgefüge ---- */
+topic({id:'fvg', level:'C1', de:'Nomen-Verb-Verbindungen', th:'สำนวนคำนาม + กริยา (Funktionsverbgefüge)', desc:'eine Entscheidung treffen · zur Verfügung stehen',
+learn:()=>`
+${LEAD('In Nomen-Verb-Verbindungen trägt das <b>Nomen</b> die Bedeutung, das Verb hat wenig eigene Bedeutung. Sie sind typisch für formelle Sprache und müssen als feste Ausdrücke gelernt werden.','ในสำนวนแบบนี้ <b>คำนาม</b>เป็นตัวบอกความหมาย ส่วนกริยาแทบไม่มีความหมายของตัวเอง พบมากในภาษาทางการ ต้องจำเป็นชุด')}
+${TBL(['Ausdruck','Bedeutung','ภาษาไทย'],[
+ ['eine Entscheidung treffen','entscheiden','_ตัดสินใจ'],['in Kraft treten','gültig werden','_มีผลบังคับใช้'],['zur Verfügung stehen / stellen','verfügbar sein / bereitstellen','_พร้อมให้ใช้ / จัดให้'],
+ ['Rücksicht nehmen auf','berücksichtigen','_เกรงใจ / คำนึงถึง'],['zum Ausdruck bringen','ausdrücken','_แสดงออก'],['in Frage kommen','möglich sein','_เป็นไปได้ / เข้าข่าย'],
+ ['Kritik üben an','kritisieren','_วิจารณ์'],['einen Antrag stellen','beantragen','_ยื่นคำร้อง'],['Maßnahmen ergreifen','handeln','_ดำเนินมาตรการ'],['eine Rolle spielen','wichtig sein','_มีบทบาท / สำคัญ']])}
+${TIP('Lernen Sie immer den ganzen Ausdruck mit Präposition und Artikel: <b>zur</b> Verfügung, <b>zum</b> Ausdruck, <b>in</b> Kraft.','ให้จำทั้งชุดพร้อมบุพบทและคำนำหน้านาม: <b>zur</b> Verfügung, <b>zum</b> Ausdruck, <b>in</b> Kraft')}`,
+pool:[
+ M('Wir müssen bis morgen eine Entscheidung ___.','entscheiden','พวกเราต้องตัดสินใจภายในพรุ่งนี้',['treffen','machen','nehmen','geben'],['eine Entscheidung treffen.','eine Entscheidung treffen']),
+ M('Das neue Gesetz tritt im Januar in ___.','gültig werden','กฎหมายใหม่มีผลบังคับใช้ในเดือนมกราคม',['Kraft','Geltung','Wirkung','Macht'],['in Kraft treten.','in Kraft treten']),
+ M('Der Raum steht allen Studierenden zur ___.','verfügbar sein','ห้องนี้เปิดให้นักศึกษาทุกคนใช้',['Verfügung','Benutzung','Hilfe','Nutzung'],['zur Verfügung stehen.','zur Verfügung stehen']),
+ M('Bitte nehmen Sie ___ auf die anderen Gäste.','berücksichtigen','กรุณาเกรงใจแขกคนอื่นด้วย',['Rücksicht','Achtung','Vorsicht','Sorge'],['Rücksicht nehmen auf + Akkusativ.','Rücksicht nehmen auf + Akk.']),
+ M('Er hat seine Dankbarkeit zum ___ gebracht.','ausdrücken','เขาแสดงความขอบคุณออกมา',['Ausdruck','Sprache','Wort','Kenntnis'],['zum Ausdruck bringen.','zum Ausdruck bringen']),
+ M('Diese Lösung kommt für uns nicht in ___.','nicht möglich sein','วิธีนี้ไม่ใช่ทางเลือกสำหรับพวกเรา',['Frage','Antwort','Rede','Ordnung'],['in Frage kommen.','in Frage kommen']),
+ M('Die Opposition übt scharfe ___ an der Regierung.','kritisieren','ฝ่ายค้านวิจารณ์รัฐบาลอย่างรุนแรง',['Kritik','Meinung','Klage','Kontrolle'],['Kritik üben an + Dativ.','Kritik üben an + Dat.']),
+ M('Sie hat einen Antrag auf ein Stipendium ___.','beantragen','เธอยื่นคำร้องขอทุนการศึกษา',['gestellt','gemacht','gegeben','gelegt'],['einen Antrag stellen.','einen Antrag stellen']),
+ M('Welches Verb entspricht „zur Verfügung stellen“?','Bedeutung','จัดหาให้',['bereitstellen','verfügen','stellen','verstellen'],['zur Verfügung stellen = bereitstellen.','zur Verfügung stellen = จัดหาให้']),
+ M('Die Regierung hat neue Maßnahmen ___.','handeln','รัฐบาลดำเนินมาตรการใหม่',['ergriffen','gemacht','genommen','gezogen'],['Maßnahmen ergreifen.','Maßnahmen ergreifen']),
+ M('Geld spielt für ihn keine ___.','nicht wichtig sein','สำหรับเขาเงินไม่สำคัญ',['Rolle','Bedeutung','Frage','Sache'],['eine Rolle spielen.','eine Rolle spielen'])
+]});
+
+/* ---- 5. Modalpartikeln ---- */
+topic({id:'modalpartikeln', level:'C1', de:'Modalpartikeln', th:'คำเสริมอารมณ์ในภาษาพูด', desc:'doch, ja, mal, denn, halt, wohl …',
+learn:()=>`
+${LEAD('Modalpartikeln ändern nicht den Inhalt, sondern den <b>Ton</b>: freundlich, überrascht, ungeduldig, resigniert. Sie stehen meist im Mittelfeld und sind unbetont.','Modalpartikeln ไม่เปลี่ยนเนื้อหา แต่เปลี่ยน<b>น้ำเสียงและอารมณ์</b> คล้ายคำลงท้ายภาษาไทย เช่น นะ สิ ล่ะ นี่ หรอก')}
+${TBL(['Partikel','Funktion','ภาษาไทย (ประมาณ)','Beispiel'],[
+ ['doch','_freundliche Aufforderung; Erinnerung','_สิ / ก็ … อยู่แล้วนี่','Komm doch mit! Du weißt doch …'],
+ ['ja','_Bekanntes; Überraschung','_นี่ / … จริง ๆ','Das ist ja toll!'],
+ ['mal','_Bitte weniger direkt','_หน่อย','Komm mal her!'],
+ ['denn','_interessierte Frage','_ล่ะ','Wie heißt du denn?'],
+ ['halt / eben','_nicht zu ändern','_ก็ … นั่นแหละ','Das ist halt so.'],
+ ['wohl','_Vermutung','_คงจะ','Er ist wohl krank.'],
+ ['schon','_beruhigen','_หรอก / แน่','Das wird schon klappen.'],
+ ['etwa','_überraschte Frage','_หรือ … เหรอ','Hast du etwa keine Zeit?'],
+ ['bloß / nur','_Warnung; Wunsch','_เด็ดขาด / ก็ดีสิ','Mach das bloß nicht!']])}
+${TIP('denn und etwa stehen nur in Fragen, ja nicht in Fragen. mal und doch stehen oft in Aufforderungen.','denn และ etwa ใช้ในคำถามเท่านั้น ja ไม่ใช้ในคำถาม ส่วน mal และ doch มักใช้ในประโยคขอร้อง')}`,
+pool:[
+ M('Wie heißt du ___?','freundliche Frage','เธอชื่ออะไรล่ะ',['denn','ja','eben','mal'],['denn macht Fragen freundlich / interessiert.','denn ทำให้คำถามฟังเป็นกันเอง']),
+ M('Komm ___ her!','Bitte, weniger direkt','มานี่หน่อย',['mal','denn','wohl','etwa'],['mal schwächt Aufforderungen ab.','mal ทำให้คำสั่งนุ่มลง']),
+ M('Das Wetter ist heute ___ schön!','Überraschung','วันนี้อากาศดีจริง ๆ เลย',['ja','denn','mal','etwa'],['ja drückt Überraschung aus (Aussagesatz).','ja แสดงความประหลาดใจ']),
+ M('Er ist nicht gekommen. Er ist ___ krank.','Vermutung','เขาไม่มา คงจะป่วย',['wohl','denn','mal','etwa'],['wohl = Vermutung.','wohl = คงจะ']),
+ M('Welche Funktion hat „doch“ in: „Du weißt doch, dass ich keine Zeit habe!“?','doch','เธอก็รู้อยู่แล้วนี่ว่าฉันไม่มีเวลา',['an etwas Bekanntes erinnern (mit leichtem Vorwurf)','eine Frage freundlicher machen','eine Vermutung ausdrücken','Überraschung über etwas Neues'],['doch: Der Hörer sollte es schon wissen.','doch: ผู้ฟังน่าจะรู้อยู่แล้ว']),
+ M('Welche Funktion hat „halt“ in: „Das ist halt so.“?','halt','มันก็เป็นอย่างนี้แหละ',['Man kann es nicht ändern.','Eine Bitte höflicher machen.','Eine Frage interessierter machen.','Eine starke Warnung.'],['halt / eben = Resignation.','halt / eben = เปลี่ยนแปลงไม่ได้']),
+ M('Welche Funktion hat „bloß“ in: „Vergiss bloß nicht den Schlüssel!“?','bloß','อย่าลืมกุญแจเด็ดขาดนะ',['Warnung','Vermutung','Überraschung','freundliche Frage'],['bloß / nur in Aufforderungen = Warnung.','bloß ในประโยคคำสั่ง = เตือน']),
+ M('Das wird ___ klappen, keine Sorge.','beruhigen','ต้องสำเร็จแน่ ไม่ต้องห่วง',['schon','denn','etwa','mal'],['schon = beruhigen.','schon = ปลอบใจ']),
+ M('Hast du ___ keine Zeit?','überraschte Frage','นี่เธอไม่มีเวลาหรอกเหรอ',['etwa','ja','eben','schon'],['etwa = überraschte (oft negative) Frage.','etwa = คำถามด้วยความแปลกใจ']),
+ M('Welche Funktion hat „ja“ in: „Sie wissen ja, wie das ist.“?','ja','คุณก็รู้อยู่แล้วว่ามันเป็นยังไง',['Der Sprecher erwartet, dass der Hörer es schon weiß.','Der Sprecher stellt eine Frage.','Der Sprecher warnt.','Der Sprecher ist unsicher.'],['ja = gemeinsames Wissen.','ja = เรื่องที่ทั้งสองฝ่ายรู้อยู่แล้ว']),
+ M('Wenn ich ___ mehr Zeit hätte!','Wunsch','ถ้าฉันมีเวลามากกว่านี้ก็ดีสิ',['nur','denn','mal','wohl'],['nur / bloß im Wunschsatz.','nur / bloß ในประโยคแสดงความปรารถนา'])
+]});
+
+/* ---- 6. Konnektoren C1 ---- */
+topic({id:'konnektorenc1', level:'C1', de:'Konnektoren C1', th:'คำเชื่อมระดับ C1', desc:'zumal, wohingegen, es sei denn, geschweige denn …',
+learn:()=>`
+${LEAD('Auf C1-Niveau braucht man präzise Konnektoren für Argumentation und Textzusammenhang.','ระดับ C1 ต้องใช้คำเชื่อมที่แม่นยำ สำหรับการให้เหตุผลและเชื่อมโยงเนื้อหา')}
+${TBL(['Konnektor','Bedeutung','ภาษาไทย','Verb'],[
+ ['zumal','_zusätzlicher Grund','_ยิ่งไปกว่านั้น เพราะ','!Nebensatz · am Ende'],['wohingegen / während','_Gegensatz','_ในขณะที่ / ส่วน','!Nebensatz · am Ende'],
+ ['sofern / falls','_Bedingung','_หาก','!Nebensatz · am Ende'],['dadurch, dass','_Mittel / Grund','_ด้วยการที่ / เพราะ','!Nebensatz · am Ende'],
+ ['es sei denn','_Ausnahme','_เว้นแต่','_Hauptsatz (Position 2)'],['geschweige denn','_noch weniger','_ไม่ต้องพูดถึง','_ohne Verb · ไม่ต้องมีกริยา'],
+ ['infolgedessen / folglich','_Folge','_ด้วยเหตุนี้ / ดังนั้น','_Position 1 → Verb Position 2'],['dennoch / nichtsdestotrotz','_Gegengrund','_ถึงกระนั้น','_Position 1 → Verb Position 2']])}
+${EXS(ex('Ich komme mit, es sei denn, es regnet.','ฉันจะไปด้วย เว้นแต่ฝนจะตก'), ex('Er spricht kaum Englisch, geschweige denn Chinesisch.','เขาแทบพูดภาษาอังกฤษไม่ได้ ไม่ต้องพูดถึงภาษาจีน'))}`,
+pool:[
+ M('Ich komme morgen, ___ es regnet.','Ausnahme','พรุ่งนี้ฉันจะมา เว้นแต่ฝนจะตก',['es sei denn','zumal','sofern','folglich'],['Ausnahme: es sei denn.','ข้อยกเว้น: es sei denn']),
+ M('Er spricht kaum Englisch, ___ Chinesisch.','noch weniger','เขาแทบพูดภาษาอังกฤษไม่ได้ ไม่ต้องพูดถึงภาษาจีน',['geschweige denn','es sei denn','zumal','wohingegen'],['geschweige denn = noch weniger.','geschweige denn = ไม่ต้องพูดถึง']),
+ M('Ich nehme das Angebot nicht an, ___ es sehr schlecht bezahlt ist.','zusätzlicher Grund','ฉันไม่รับข้อเสนอ ยิ่งไปกว่านั้นค่าตอบแทนก็ต่ำมาก',['zumal','geschweige denn','es sei denn','wohingegen'],['zusätzlicher Grund: zumal.','เหตุผลเพิ่มเติม: zumal']),
+ M('Mein Bruder ist sehr ordentlich, ___ ich eher chaotisch bin.','Gegensatz','พี่ชายฉันเป็นคนเป็นระเบียบ ส่วนฉันค่อนข้างยุ่งเหยิง',['wohingegen','zumal','sofern','folglich'],['Gegensatz: wohingegen.','ตรงกันข้าม: wohingegen']),
+ M('Die Firma machte Verluste. ___ wurden 200 Stellen gestrichen.','Folge','บริษัทขาดทุน ด้วยเหตุนี้จึงตัดตำแหน่งงาน 200 ตำแหน่ง',['Infolgedessen','Zumal','Wohingegen','Sofern'],['Folge: infolgedessen + Verb auf Position 2.','ผลลัพธ์: infolgedessen + กริยาตำแหน่ง 2']),
+ M('Die Kritik war berechtigt. ___ hat er sich nicht entschuldigt.','Gegengrund','คำวิจารณ์สมเหตุสมผล ถึงกระนั้นเขาก็ไม่ขอโทษ',['Dennoch','Folglich','Zumal','Sofern'],['Gegengrund: dennoch.','ถึงกระนั้น: dennoch']),
+ M('___ Sie Fragen haben, wenden Sie sich bitte an uns.','Bedingung','หากคุณมีคำถาม โปรดติดต่อเรา',['Sofern','Zumal','Wohingegen','Geschweige denn'],['Bedingung: sofern.','เงื่อนไข: sofern']),
+ M('Das Projekt war erfolgreich, ___ alle gut zusammengearbeitet haben.','Grund / Mittel','โครงการสำเร็จเพราะทุกคนร่วมมือกันดี',['dadurch dass','geschweige denn','es sei denn','wohingegen'],['dadurch, dass = Mittel / Grund.','dadurch, dass = ด้วยการที่']),
+ M('Welcher Satz ist richtig?','es sei denn','ฉันจะช่วยเธอ เว้นแต่ฉันจะป่วย',['Ich helfe dir, es sei denn, ich bin krank.','Ich helfe dir, es sei denn, ich krank bin.','Ich helfe dir, es sei denn ich bin krank sein.'],['es sei denn + Hauptsatz (Verb auf Position 2).','es sei denn + ประโยคหลัก (กริยาตำแหน่ง 2)']),
+ O(['Es|gab|keinen Zug|,|folglich|kamen|wir|zu spät','Es|gab|keinen Zug|,|wir|kamen|folglich|zu spät'],'ไม่มีรถไฟ ดังนั้นพวกเราจึงมาสาย',['folglich auf Position 1 → Verb auf Position 2 (oder im Mittelfeld).','folglich ตำแหน่ง 1 → กริยาตำแหน่ง 2'],['gab','kamen'])
+]});
+
+/* ---- 7. als ob ---- */
+topic({id:'alsob', level:'C1', de:'Irreale Vergleichssätze: als ob', th:'ประโยคเปรียบเทียบสิ่งที่ไม่จริง', desc:'Er tut so, als ob er nichts wüsste.',
+learn:()=>`
+${LEAD('Mit <b>als ob / als wenn / als</b> vergleicht man mit einer Situation, die <b>nicht</b> real ist. Man benutzt den Konjunktiv II.','<b>als ob / als</b> ใช้เปรียบเทียบกับสถานการณ์ที่<b>ไม่จริง</b> เทียบได้กับ „ราวกับว่า“ ใช้ Konjunktiv II')}
+${TBL(['Form','Verbposition','Beispiel'],[
+ ['als ob / als wenn','!Verb am Ende','Er tut so, als ob er nichts <b>wüsste</b>.'],
+ ['als','!Verb direkt nach als','Er tut so, als <b>wüsste</b> er nichts.'],
+ ['Vergangenheit','_hätte / wäre + Partizip II','Er tut so, als ob er nichts gehört <b>hätte</b>.']])}
+${TIP('Mit „als“ allein steht das Verb sofort danach: als <b>wäre</b> nichts passiert. Mit „als ob“ steht es am Ende: als ob nichts passiert <b>wäre</b>.','ถ้าใช้ als อย่างเดียว กริยาตามมาทันที แต่ถ้าใช้ als ob กริยาอยู่ท้ายสุด')}`,
+pool:[
+ M('Er tut so, als ob er krank ___.','sein','เขาทำเหมือนกับว่าป่วย',['wäre','war','würde','wären'],['als ob + Konjunktiv II am Ende: wäre.','als ob + Konjunktiv II ท้ายประโยค: wäre']),
+ M('Sie tut so, als ___ sie mich nicht kennen.','würde + Infinitiv','เธอทำเหมือนกับว่าไม่รู้จักฉัน',['würde','wird','würden','werde'],['als + Verb sofort: würde … kennen.','als + กริยาตามมาทันที: würde']),
+ M('Er sah aus, als ___ er die ganze Nacht nicht geschlafen.','Vergangenheit','เขาดูเหมือนกับไม่ได้นอนทั้งคืน',['hätte','hatte','hat','wäre'],['schlafen mit haben → hätte … geschlafen.','schlafen ใช้ haben → hätte']),
+ M('Es sieht so aus, als ob es gleich regnen ___.','würde + Infinitiv','ดูเหมือนว่าฝนกำลังจะตก',['würde','würden','wäre','wurde'],['als ob … würde (am Ende).','als ob … würde (ท้ายประโยค)']),
+ M('Welcher Satz ist richtig?','als + Verb','เขาพูดราวกับว่ารู้ทุกอย่าง',['Er redet, als wüsste er alles.','Er redet, als er alles wüsste.','Er redet, als ob wüsste er alles.','Er redet, als wüsste alles er.'],['als + Verb direkt danach.','als + กริยาตามมาทันที']),
+ M('Du benimmst dich, als ob du allein auf der Welt ___.','sein · du','เธอทำตัวราวกับว่าอยู่คนเดียวในโลก',['wärst','wäre','bist','wärt'],['du → wärst.','du → wärst']),
+ M('Sie lachte, als ___ sie den Witz verstanden.','Vergangenheit','เธอหัวเราะราวกับว่าเข้าใจมุก',['hätte','wäre','hat','würde'],['verstehen mit haben → hätte … verstanden.','verstehen ใช้ haben → hätte']),
+ M('Mir ist, als ___ ich ihn schon einmal gesehen.','Vergangenheit','ฉันรู้สึกราวกับว่าเคยเห็นเขามาก่อน',['hätte','hat','wäre','würde'],['sehen mit haben → hätte … gesehen.','sehen ใช้ haben → hätte']),
+ M('Der Hund bellte, als ___ ein Dieb im Haus.','sein','สุนัขเห่าราวกับว่ามีขโมยอยู่ในบ้าน',['wäre','würde','war','ist'],['als + wäre.','als + wäre']),
+ O('Er|tut|so|,|als|ob|er|nichts|gehört|hätte','เขาทำเหมือนกับว่าไม่ได้ยินอะไรเลย',['als ob: hätte ganz am Ende.','als ob: hätte อยู่ท้ายสุด'],['tut','hätte'])
+]});
+
+/* ---- 8. Korrelate ---- */
+topic({id:'korrelate', level:'C1', de:'Korrelate: es, darauf, davon …', th:'คำที่ชี้ไปยังอนุประโยค', desc:'Ich freue mich darauf, dass …',
+learn:()=>`
+${LEAD('Ein <b>Korrelat</b> im Hauptsatz zeigt auf den folgenden dass-Satz oder Infinitivsatz: <b>es</b> oder <b>da(r) + Präposition</b>.','<b>Korrelat</b> คือคำในประโยคหลักที่ชี้ไปยังอนุประโยค dass หรือ zu + Infinitiv ที่ตามมา ได้แก่ <b>es</b> หรือ <b>da(r) + บุพบท</b>')}
+${TBL(['Typ','Beispiel','ภาษาไทย'],[
+ ['es','Es freut mich, dass du kommst.','_ฉันดีใจที่เธอมา'],['es','Ich finde es wichtig, dass alle mitmachen.','_ฉันคิดว่าสำคัญที่ทุกคนจะมีส่วนร่วม'],
+ ['da(r) + Präp.','Ich freue mich <b>darauf</b>, dass du kommst. (sich freuen auf)','_ฉันรอคอยที่เธอจะมา'],
+ ['da(r) + Präp.','Es hängt <b>davon</b> ab, ob wir Zeit haben. (abhängen von)','_ขึ้นอยู่กับว่าพวกเรามีเวลาไหม'],
+ ['da(r) + Präp.','Denk <b>daran</b>, die Tür abzuschließen. (denken an)','_อย่าลืมล็อกประตู']])}
+${TIP('Steht der Nebensatz am Anfang, fällt <b>es</b> weg: Dass du kommst, freut mich.','ถ้าอนุประโยคขึ้นต้นประโยค ให้ตัด <b>es</b> ออก: Dass du kommst, freut mich.')}
+${TIP('Die Präposition kommt vom Verb: warten auf → dar<b>auf</b>, sich beschweren über → dar<b>über</b>, überzeugt sein von → da<b>von</b>.','บุพบทมาจากกริยา: warten auf → darauf, sich beschweren über → darüber')}`,
+pool:[
+ M('Ich freue mich ___, dass du mich besuchst.','sich freuen auf (Zukunft)','ฉันรอคอยที่เธอจะมาเยี่ยม',['darauf','dafür','daran','davon'],['sich freuen auf → darauf.','sich freuen auf → darauf']),
+ M('Er hat sich ___ beschwert, dass das Essen kalt war.','sich beschweren über','เขาบ่นว่าอาหารเย็นชืด',['darüber','darauf','dafür','daran'],['sich beschweren über → darüber.','sich beschweren über → darüber']),
+ M('Es hängt ___ ab, ob wir genug Geld haben.','abhängen von','ขึ้นอยู่กับว่าพวกเรามีเงินพอหรือไม่',['davon','darauf','dafür','daran'],['abhängen von → davon.','abhängen von → davon']),
+ M('Denk bitte ___, die Tür abzuschließen.','denken an','อย่าลืมล็อกประตูนะ',['daran','darauf','davon','dafür'],['denken an → daran.','denken an → daran']),
+ M('Ich finde ___ wichtig, dass alle mitmachen.','Korrelat','ฉันคิดว่าสำคัญที่ทุกคนจะมีส่วนร่วม',['es','ihn','sich','dafür'],['finden + es + Adjektiv + dass-Satz.','finden + es + คำคุณศัพท์ + dass']),
+ M('Dass du kommst, freut ___ sehr.','Nebensatz am Anfang','ฉันดีใจมากที่เธอมา',['mich','es mich','mich es','sich'],['Nebensatz am Anfang → kein es.','อนุประโยคขึ้นต้น → ไม่ใช้ es']),
+ M('Mir ist ___ egal, ob du mitkommst.','Korrelat','ฉันไม่สนว่าเธอจะไปด้วยหรือไม่',['es','sich','ihm','davon'],['Korrelat es vor dem ob-Satz.','Korrelat es ชี้ไปยังอนุประโยค ob']),
+ M('Sie interessiert sich sehr ___, wie Sprachen entstehen.','sich interessieren für','เธอสนใจมากว่าภาษาเกิดขึ้นได้อย่างไร',['dafür','darauf','daran','davon'],['sich interessieren für → dafür.','sich interessieren für → dafür']),
+ M('Wir sind ___ gewöhnt, früh aufzustehen.','gewöhnt sein an','พวกเราชินกับการตื่นเช้า',['daran','darauf','dafür','davon'],['gewöhnt sein an → daran.','gewöhnt sein an → daran']),
+ M('Ich bin ___ überzeugt, dass das richtig ist.','überzeugt sein von','ฉันเชื่อมั่นว่านั่นถูกต้อง',['davon','darauf','daran','dafür'],['überzeugt sein von → davon.','überzeugt sein von → davon']),
+ M('Er bat mich ___, ihm zu helfen.','bitten um','เขาขอให้ฉันช่วยเขา',['darum','darauf','dafür','daran'],['bitten um → darum.','bitten um → darum']),
+ M('Welcher Satz ist richtig?','warten auf','ฉันรอให้เธอโทรมา',['Ich warte darauf, dass du anrufst.','Ich warte auf, dass du anrufst.','Ich warte auf das, dass du anrufst.','Ich warte worauf, dass du anrufst.'],['warten auf + Nebensatz → darauf, dass …','warten auf + อนุประโยค → darauf, dass …'])
+]});
+
+/* =====================================================================
    APP
    ===================================================================== */
 const LEVELS = {
   A1:{h:'a1', th:'ผู้เริ่มต้น', books:'Menschen A1 · Schritte plus Neu 1–2 · Grammatik aktiv A1'},
   A2:{h:'a2', th:'พื้นฐาน', books:'Menschen A2 · Schritte plus Neu 3–4 · Grammatik aktiv A2'},
-  B1:{h:'b1', th:'ระดับกลาง', books:'Menschen B1 · Schritte plus Neu 5–6 · Grammatik aktiv B1'}
+  B1:{h:'b1', th:'ระดับกลาง', books:'Menschen B1 · Schritte plus Neu 5–6 · Grammatik aktiv B1'},
+  B2:{h:'b2', th:'กลางค่อนสูง', books:'Sicher! B2 · Grammatik aktiv B2/C1'},
+  C1:{h:'c1', th:'ระดับสูง', books:'Sicher! C1 · Grammatik aktiv B2/C1'}
 };
 const LVKEYS = Object.keys(LEVELS);
 const T = id => TOPICS.find(t => t.id === id);
@@ -1334,7 +1767,9 @@ try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persis
 /* Fixed order. New topics must be ADDED AT THE END so old codes keep working. */
 const CODE_ORDER = ['verben','satzbau','artikel','negation','possessiv','akkusativ','trennbar','zeitpraep','modalverben','perfekt','imperativ','dativ',
   'praetkurz','wechselpraep','dativverben','nebensaetze','komparativ','reflexiv','adjektiva2','hoeflich','verbpraep',
-  'praeteritum','plusquam','passiv','relativ','adjektivb1','genitiv','konjunktiv','infinitiv','konnektoren'];
+  'praeteritum','plusquam','passiv','relativ','adjektivb1','genitiv','konjunktiv','infinitiv','konnektoren',
+  'passivb2','passiversatz','konj2vgh','konj1','partizipien','konnektorenb2','futur','ndekl','praepgen',
+  'nominalstil','partattrib','modalsubj','fvg','modalpartikeln','konnektorenc1','alsob','korrelate'];
 function makeCode(){
   const body = CODE_ORDER.map(id => { const p = PROG[id]; const n = p ? Math.min(100, p.best) + 1 : 0; return n.toString(36).padStart(2,'0'); }).join('').toUpperCase();
   return 'GT1-' + body.match(/.{1,10}/g).join('-');
@@ -1381,8 +1816,8 @@ function route(){
   window.scrollTo(0,0);
   let m;
   if(!h) return renderHome();
-  if((m = h.match(/^(a1|a2|b1)$/))) { LEVEL = m[1].toUpperCase(); store.set('gt-level', LEVEL); return renderHome(); }
-  if((m = h.match(/^mix-(a1|a2|b1)$/))) { LEVEL = m[1].toUpperCase(); store.set('gt-level', LEVEL); return startQuiz('mix-'+m[1]); }
+  if((m = h.match(/^(a1|a2|b1|b2|c1)$/))) { LEVEL = m[1].toUpperCase(); store.set('gt-level', LEVEL); return renderHome(); }
+  if((m = h.match(/^mix-(a1|a2|b1|b2|c1)$/))) { LEVEL = m[1].toUpperCase(); store.set('gt-level', LEVEL); return startQuiz('mix-'+m[1]); }
   if((m = h.match(/^([a-z0-9]+)(-ueben)?$/)) && T(m[1])) { LEVEL = T(m[1]).level; store.set('gt-level', LEVEL); return m[2] ? startQuiz(m[1]) : renderLearn(m[1]); }
   renderHome();
 }
@@ -1415,12 +1850,12 @@ function renderHome(){
   ${noticeHTML()}
   <section class="hero">
     <h2>ฝึกไวยากรณ์เยอรมันทีละหัวข้อ</h2>
-    <p>เลือกระดับ อ่านคำอธิบายภาษาไทยและภาษาเยอรมัน แล้วลงมือฝึกทันที ทุกข้อมีคำอธิบายว่าทำไมจึงถูกหรือผิด ลำดับหัวข้อเรียงตามหนังสือเรียน Menschen, Schritte plus Neu และ Grammatik aktiv</p>
+    <p>เลือกระดับ อ่านคำอธิบายภาษาไทยและภาษาเยอรมัน แล้วลงมือฝึกทันที ทุกข้อมีคำอธิบายว่าทำไมจึงถูกหรือผิด ลำดับหัวข้อเรียงตามหนังสือเรียน Menschen, Schritte plus Neu, Sicher! และ Grammatik aktiv</p>
   </section>
   <section class="levels" role="tablist" aria-label="ระดับภาษา">
     ${LVKEYS.map(k => { const n = byLevel(k).length, d = byLevel(k).filter(t=>PROG[t.id]).length; return `
     <button class="lvl" role="tab" type="button" aria-selected="${k===LEVEL}" data-act="go" data-h="${LEVELS[k].h}">
-      <b>${k}</b><span>${LEVELS[k].th}</span><small>${d}/${n} หัวข้อ</small>
+      <b>${k}</b><span>${LEVELS[k].th}</span><small>${d}/${n}<i class="lvl-word"> หัวข้อ</i></small>
     </button>`; }).join('')}
   </section>
   <p class="books">${L.books}</p>
@@ -1456,8 +1891,8 @@ function renderHome(){
     <b>สำหรับครู</b>
     <p>ลิงก์สำหรับส่งใน LINE (เปิดใน Safari / Chrome อัตโนมัติ ความคืบหน้าจึงไม่หาย):</p>
     <div class="code-row"><input id="lineurl" type="text" readonly value="${esc(LINE_URL)}" aria-label="ลิงก์สำหรับ LINE"><button class="btn" type="button" data-act="copy-line">คัดลอกลิงก์</button></div>
-    <p>ส่งลิงก์ระดับให้แต่ละชั้นเรียนได้โดยเติมต่อท้ายลิงก์: <code>#a1</code> <code>#a2</code> <code>#b1</code> แบบทดสอบรวม: <code>#mix-a1</code> แต่ละหัวข้อ: <code>#dativ</code> (บทเรียน) หรือ <code>#dativ-ueben</code> (แบบฝึกหัด) เช่น <code>${esc(LINE_URL)}#a2</code></p>
-    <p>ปุ่ม <b>ไทย + DE / DE / ไทย</b> ด้านบนใช้เลือกภาษาของคำอธิบาย เหมาะสำหรับนักเรียน B1 ที่อยากอ่านภาษาเยอรมันอย่างเดียว</p>
+    <p>ส่งลิงก์ระดับให้แต่ละชั้นเรียนได้โดยเติมต่อท้ายลิงก์: <code>#a1</code> <code>#a2</code> <code>#b1</code> <code>#b2</code> <code>#c1</code> แบบทดสอบรวม: <code>#mix-a1</code> แต่ละหัวข้อ: <code>#dativ</code> (บทเรียน) หรือ <code>#dativ-ueben</code> (แบบฝึกหัด) เช่น <code>${esc(LINE_URL)}#a2</code></p>
+    <p>ปุ่ม <b>ไทย + DE / DE / ไทย</b> ด้านบนใช้เลือกภาษาของคำอธิบาย เหมาะสำหรับนักเรียน B1–C1 ที่อยากอ่านภาษาเยอรมันอย่างเดียว</p>
     <p class="muted">ข้อสอบสุ่มใหม่ทุกครั้ง คะแนนบันทึกไว้ในเบราว์เซอร์ของนักเรียนแต่ละคนเท่านั้น ปุ่มลำโพงใช้เสียงภาษาเยอรมันของอุปกรณ์ (ถ้ามี)</p>
   </section>`;
 }

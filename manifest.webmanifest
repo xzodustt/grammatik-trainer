@@ -1,7 +1,7 @@
 {
   "name": "Grammatik-Trainer",
   "short_name": "Grammatik",
-  "description": "ฝึกไวยากรณ์ภาษาเยอรมัน A1–B1 สำหรับผู้เรียนชาวไทย",
+  "description": "ฝึกไวยากรณ์ภาษาเยอรมัน A1–C1 สำหรับผู้เรียนชาวไทย",
   "lang": "th",
   "start_url": "./",
   "scope": "./",
