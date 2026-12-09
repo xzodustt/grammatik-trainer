@@ -68,6 +68,66 @@ function copyText(text, inputEl){
 }
 const APP_URL = location.origin + location.pathname;
 const LINE_URL = APP_URL + '?openExternalBrowser=1';
+
+/* ---- send results to the teacher's Google Sheet ---- */
+/* Web app URL from Google Apps Script (ends with /exec). Empty = feature off. */
+const SHEET_URL = '';
+let ME = store.get('gt-me', null);                       /* {name, cls} */
+let DEVICE = store.get('gt-device', '');
+if(!DEVICE){ DEVICE = Math.random().toString(36).slice(2, 8).toUpperCase(); store.set('gt-device', DEVICE); }
+let OUTBOX = store.get('gt-outbox', []) || [];
+let sending = false;
+function topicInfo(id){
+  if(T(id)) return {level:T(id).level, topic:T(id).de};
+  const m = /^mix-(a1|a2|b1|b2|c1)$/.exec(id); if(m) return {level:m[1].toUpperCase(), topic:'Test ' + m[1].toUpperCase()};
+  return null;
+}
+function queueRow(row){
+  if(!SHEET_URL) return;
+  OUTBOX.push(row); OUTBOX = OUTBOX.slice(-300); store.set('gt-outbox', OUTBOX);
+  flush();
+}
+function flush(){
+  if(!SHEET_URL || !ME || !ME.name || sending || !OUTBOX.length) return;
+  sending = true;
+  const batch = OUTBOX.slice(0, 80);
+  const body = JSON.stringify({name:ME.name, cls:ME.cls || '', device:DEVICE, rows:batch});
+  fetch(SHEET_URL, {method:'POST', mode:'no-cors', keepalive: body.length < 60000,
+    headers:{'Content-Type':'text/plain;charset=utf-8'}, body})
+    .then(() => { OUTBOX = OUTBOX.slice(batch.length); store.set('gt-outbox', OUTBOX); sending = false; if(OUTBOX.length) setTimeout(flush, 500); updateSyncNote(); })
+    .catch(() => { sending = false; updateSyncNote(); });
+}
+/* old progress (before the connection): sent once, the first time a name is saved */
+function importOldProgress(){
+  if(store.get('gt-imported', false)) return;
+  store.set('gt-imported', true);
+  const rows = [];
+  for(const [id, p] of Object.entries(PROG)){
+    const info = topicInfo(id); if(!info || !p) continue;
+    rows.push({type:'ข้อมูลเดิม', level:info.level, topic:info.topic, pct:p.best, score:'', n:'', t:p.t || '',
+      note: p.plays ? `คะแนนสูงสุด · ทำจบ ${p.plays} ครั้ง` : 'ยังทำไม่จบ · คะแนนระหว่างทำ'});
+  }
+  if(rows.length){ OUTBOX = rows.concat(OUTBOX).slice(-300); store.set('gt-outbox', OUTBOX); }
+}
+function saveMe(name, cls){
+  name = String(name || '').trim().slice(0, 40); cls = String(cls || '').trim().slice(0, 20);
+  if(!name){ toast('กรุณาใส่ชื่อเล่นหรือเลขที่'); return false; }
+  ME = {name, cls}; store.set('gt-me', ME);
+  importOldProgress(); flush();
+  toast('บันทึกชื่อแล้ว คะแนนจะส่งให้ครูอัตโนมัติ');
+  return true;
+}
+function updateSyncNote(){ const el = document.getElementById('sync-note'); if(el) el.textContent = syncText(); }
+function syncText(){ return OUTBOX.length ? `รอส่ง ${OUTBOX.length} รายการ (จะส่งเมื่อมีอินเทอร์เน็ต)` : 'ส่งคะแนนครบแล้ว'; }
+function nameFormHTML(compact){
+  return `<section class="notice" aria-labelledby="me-h">
+    <b id="me-h">${compact ? 'ใส่ชื่อเพื่อส่งคะแนนนี้ให้ครู' : 'ใส่ชื่อเพื่อส่งคะแนนให้ครู'}</b>
+    <p class="muted">ใส่ครั้งเดียว ครูจะเห็นชื่อ ห้อง และคะแนนแบบฝึกหัดที่ทำเสร็จ${compact ? '' : ' รวมถึงคะแนนเดิมที่เคยฝึกในเบราว์เซอร์นี้'} ใช้ชื่อเล่นหรือเลขที่ก็ได้</p>
+    <div class="code-row"><input id="me-name" type="text" maxlength="40" autocomplete="nickname" placeholder="ชื่อเล่น หรือ เลขที่" aria-label="ชื่อเล่นหรือเลขที่" value="${esc(ME?.name || '')}">
+    <input id="me-cls" type="text" maxlength="20" placeholder="ห้อง เช่น ม.4/2" aria-label="ห้อง" value="${esc(ME?.cls || '')}" style="max-width:160px;min-width:120px">
+    <button class="btn primary" type="button" data-act="save-me">บันทึกชื่อ</button></div>
+  </section>`;
+}
 function setLang(l){
   LANG = l; store.set('gt-lang', l);
   document.body.classList.remove('lang-both','lang-de','lang-th'); document.body.classList.add('lang-'+l);
@@ -115,6 +175,7 @@ function renderHome(){
   const avg = bests.length ? Math.round(bests.reduce((a,b)=>a+b,0)/bests.length) + '%' : '–';
   app.innerHTML = `
   ${noticeHTML()}
+  ${SHEET_URL && !(ME && ME.name) ? nameFormHTML(false) : ''}
   <section class="hero">
     <h2>ฝึกไวยากรณ์เยอรมันทีละหัวข้อ</h2>
     <p>เลือกระดับ อ่านคำอธิบายภาษาไทยและภาษาเยอรมัน แล้วลงมือฝึกทันที ทุกข้อมีคำอธิบายว่าทำไมจึงถูกหรือผิด ลำดับหัวข้อเรียงตามหนังสือเรียน Menschen, Schritte plus Neu, Sicher! และ Grammatik aktiv</p>
@@ -150,6 +211,7 @@ function renderHome(){
   </section>
   <section class="savebox" aria-labelledby="save-h">
     <b id="save-h">บันทึกและย้ายความคืบหน้า · Fortschritt sichern</b>
+    ${SHEET_URL && ME && ME.name ? `<p>ส่งคะแนนให้ครูในชื่อ <b>${esc(ME.name)}</b>${ME.cls ? ' (ห้อง ' + esc(ME.cls) + ')' : ''} · <span id="sync-note" class="muted">${syncText()}</span> <button class="btn ghost" type="button" data-act="edit-me">แก้ไขชื่อ</button></p>` : ''}
     <p class="muted">ความคืบหน้าบันทึกอัตโนมัติหลังตอบทุกข้อ แต่เก็บไว้ในเบราว์เซอร์นี้เท่านั้น ถ้าจะเปลี่ยนเครื่องหรือเปลี่ยนเบราว์เซอร์ (เช่น จาก LINE ไป Safari) ให้คัดลอกรหัสนี้ไปใส่ในเครื่องใหม่</p>
     <div class="code-row"><input id="mycode" type="text" readonly value="${makeCode()}" aria-label="รหัสความคืบหน้าของฉัน"><button class="btn" type="button" data-act="copy-code">คัดลอกรหัส</button></div>
     <div class="code-row"><input id="incode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="วางรหัส GT1-… ที่นี่" aria-label="ใส่รหัสความคืบหน้า"><button class="btn primary" type="button" data-act="load-code">ใช้รหัสนี้</button></div>
@@ -350,12 +412,18 @@ function next(){
 /* ---- result ---- */
 function renderResult(){
   const n = S.qs.length, pct = Math.round(S.score / n * 100);
-  if(S.id !== 'retry') saveProg(S.id, pct, true);
+  if(S.id !== 'retry'){
+    saveProg(S.id, pct, true);
+    const info = topicInfo(S.id);
+    if(info) queueRow({type: S.id.startsWith('mix-') ? 'ทดสอบรวม' : 'ฝึก', level:info.level, topic:info.topic, pct, score:S.score, n, t:Date.now(),
+      note: S.wrong.length ? 'ผิด: ' + S.wrong.slice(0, 6).map(fullSentence).join(' | ').slice(0, 110) : ''});
+  }
   const stars = pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 40 ? 1 : 0;
   const msg = pct >= 90 ? 'ยอดเยี่ยม! Ausgezeichnet!' : pct >= 70 ? 'ดีมาก! Sehr gut!' : pct >= 40 ? 'พอใช้ · Nicht schlecht! ลองอ่านบทเรียนอีกครั้งแล้วฝึกใหม่' : 'Übung macht den Meister: ฝึกบ่อย ๆ แล้วจะเก่งเอง';
   const back = S.id.startsWith('mix-') || S.id === 'retry' ? '' : S.id;
   app.innerHTML = `
   <div class="crumb"><button class="btn ghost" type="button" data-act="go" data-h="${LEVELS[LEVEL].h}">${IC.back} หัวข้อ ${LEVEL}</button></div>
+  ${SHEET_URL && S.id !== 'retry' && !(ME && ME.name) ? nameFormHTML(true) : ''}
   <section class="result">
     <div class="muted">${esc(quizTitle())}</div>
     <div class="score">${S.score}<small> / ${n} ข้อ · ${pct}%</small></div>
@@ -370,6 +438,8 @@ function renderResult(){
   </section>`;
 }
 
+function renderResultAfterName(){ const f = app.querySelector('.notice'); if(f) f.remove(); }
+
 /* ---------- events ---------- */
 function onClick(e){
   const lb = e.target.closest('[data-lang]'); if(lb) return setLang(lb.dataset.lang);
@@ -380,6 +450,8 @@ function onClick(e){
   if(act === 'copy-code') return copyText($('#mycode').value, $('#mycode'));
   if(act === 'copy-line') return copyText($('#lineurl').value, $('#lineurl'));
   if(act === 'load-code'){ if(applyCode($('#incode').value)) renderHome(); return; }
+  if(act === 'save-me'){ if(saveMe($('#me-name').value, $('#me-cls').value)){ if(S && S.i >= S.qs.length) renderResultAfterName(); else renderHome(); } return; }
+  if(act === 'edit-me'){ const box = el.closest('.savebox'); box.insertAdjacentHTML('beforebegin', nameFormHTML(false)); el.disabled = true; $('#me-name').focus(); return; }
   if(act === 'hide-install'){ store.set('gt-hide-install', true); renderHome(); return; }
   if(!S) return;
   const q = S.qs[S.i];
@@ -417,6 +489,9 @@ document.addEventListener('keydown', e => {
   }
 });
 setLang(LANG);
+if(SHEET_URL) importOldProgress();   /* snapshot of progress made before the connection */
+flush();
+window.addEventListener('online', flush);
 window.addEventListener('hashchange', route);
 route();
 </script>
