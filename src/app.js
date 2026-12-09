@@ -71,7 +71,7 @@ const LINE_URL = APP_URL + '?openExternalBrowser=1';
 
 /* ---- send results to the teacher's Google Sheet ---- */
 /* Web app URL from Google Apps Script (ends with /exec). Empty = feature off. */
-const SHEET_URL = '';
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbzZYavZhRiG0oK7jXLpyA9TNLcZYeIduhyEBPdqTn7Q2Ke6g61151_2QSSfRMxxyLM56g/exec';
 let ME = store.get('gt-me', null);                       /* {name, cls} */
 let DEVICE = store.get('gt-device', '');
 if(!DEVICE){ DEVICE = Math.random().toString(36).slice(2, 8).toUpperCase(); store.set('gt-device', DEVICE); }
@@ -111,7 +111,7 @@ function importOldProgress(){
 }
 function saveMe(name, cls){
   name = String(name || '').trim().slice(0, 40); cls = String(cls || '').trim().slice(0, 20);
-  if(!name){ toast('กรุณาใส่ชื่อเล่นหรือเลขที่'); return false; }
+  if(!name){ toast('กรุณาใส่ชื่อของคุณ'); return false; }
   ME = {name, cls}; store.set('gt-me', ME);
   importOldProgress(); flush();
   toast('บันทึกชื่อแล้ว คะแนนจะส่งให้ครูอัตโนมัติ');
@@ -122,9 +122,9 @@ function syncText(){ return OUTBOX.length ? `รอส่ง ${OUTBOX.length} �
 function nameFormHTML(compact){
   return `<section class="notice" aria-labelledby="me-h">
     <b id="me-h">${compact ? 'ใส่ชื่อเพื่อส่งคะแนนนี้ให้ครู' : 'ใส่ชื่อเพื่อส่งคะแนนให้ครู'}</b>
-    <p class="muted">ใส่ครั้งเดียว ครูจะเห็นชื่อ ห้อง และคะแนนแบบฝึกหัดที่ทำเสร็จ${compact ? '' : ' รวมถึงคะแนนเดิมที่เคยฝึกในเบราว์เซอร์นี้'} ใช้ชื่อเล่นหรือเลขที่ก็ได้</p>
-    <div class="code-row"><input id="me-name" type="text" maxlength="40" autocomplete="nickname" placeholder="ชื่อเล่น หรือ เลขที่" aria-label="ชื่อเล่นหรือเลขที่" value="${esc(ME?.name || '')}">
-    <input id="me-cls" type="text" maxlength="20" placeholder="ห้อง เช่น ม.4/2" aria-label="ห้อง" value="${esc(ME?.cls || '')}" style="max-width:160px;min-width:120px">
+    <p class="muted">ใส่ครั้งเดียว ครูจะเห็นชื่อ ห้อง และคะแนนแบบฝึกหัดที่ทำเสร็จ${compact ? '' : ' รวมถึงคะแนนเดิมที่เคยฝึกในเบราว์เซอร์นี้'} ใส่ชื่อให้ครูจำได้ เช่น ชื่อเล่นหรือชื่อจริง</p>
+    <div class="code-row"><input id="me-name" type="text" maxlength="40" autocomplete="nickname" placeholder="ชื่อของคุณ" aria-label="ชื่อของคุณ" value="${esc(ME?.name || '')}">
+    <input id="me-cls" type="text" maxlength="20" placeholder="ห้อง (ไม่บังคับ)" aria-label="ห้อง (ไม่บังคับ)" value="${esc(ME?.cls || '')}" style="max-width:160px;min-width:120px">
     <button class="btn primary" type="button" data-act="save-me">บันทึกชื่อ</button></div>
   </section>`;
 }
