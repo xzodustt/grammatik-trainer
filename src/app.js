@@ -10,6 +10,8 @@ const LEVELS = {
   C1:{h:'c1', th:'ระดับสูง', books:'Sicher! C1 · Grammatik aktiv B2/C1'}
 };
 const LVKEYS = Object.keys(LEVELS);
+const GAME_ROUTES = {}, GACT = {};       /* filled by games.js */
+let onLeave = null;                      /* called when the view changes (stops game timers) */
 const T = id => TOPICS.find(t => t.id === id);
 const byLevel = lv => TOPICS.filter(t => t.level === lv);
 const TASK = {article:'เลือก der / die / das', type:'พิมพ์คำตอบ', order:'แตะคำเพื่อเรียงเป็นประโยค', mc:'เลือกคำตอบที่ถูกต้อง'};
@@ -140,9 +142,11 @@ let S = null;
 function route(){
   const h = decodeURIComponent(location.hash.replace(/^#/,'')).toLowerCase();
   if(canSpeak) try{ speechSynthesis.cancel(); }catch(e){}
+  if(onLeave){ const f = onLeave; onLeave = null; try{ f(); }catch(e){} }
   window.scrollTo(0,0);
   let m;
   if(!h) return renderHome();
+  if(GAME_ROUTES[h]) return GAME_ROUTES[h]();
   if((m = h.match(/^(a1|a2|b1|b2|c1)$/))) { LEVEL = m[1].toUpperCase(); store.set('gt-level', LEVEL); return renderHome(); }
   if((m = h.match(/^mix-(a1|a2|b1|b2|c1)$/))) { LEVEL = m[1].toUpperCase(); store.set('gt-level', LEVEL); return startQuiz('mix-'+m[1]); }
   if((m = h.match(/^([a-z0-9]+)(-ueben)?$/)) && T(m[1])) { LEVEL = T(m[1]).level; store.set('gt-level', LEVEL); return m[2] ? startQuiz(m[1]) : renderLearn(m[1]); }
@@ -195,6 +199,7 @@ function renderHome(){
     <div><span class="de">Test ${LEVEL} · Gemischtes Training</span><span>แบบทดสอบรวมทุกหัวข้อของระดับ ${LEVEL} จำนวน 15 ข้อ</span></div>
     <button class="btn primary" type="button" data-act="go" data-h="mix-${L.h}">เริ่มทดสอบ ${LEVEL} ${IC.next}</button>
   </section>
+  ${homeGamesHTML()}
   <section class="grid" aria-label="หัวข้อไวยากรณ์ ${LEVEL}">
     ${list.map((t,i)=>{ const p = PROG[t.id]; const best = p ? p.best : 0; return `
     <article class="card">
@@ -265,6 +270,7 @@ function newOrderState(q){
 function startQuiz(id, list){
   let qs;
   if(list) qs = list;
+  else if(id === 'daily') qs = dailyQuestions();
   else if(id.startsWith('mix-')){
     const lv = id.slice(4).toUpperCase();
     const pools = shuffle(byLevel(lv)).map(t => genFor(t).map(q => ({...q, topic:t.id})));
@@ -292,9 +298,10 @@ function promptHTML(q){
 function quizTitle(){
   if(S.id.startsWith('mix-')) return 'Test ' + S.id.slice(4).toUpperCase();
   if(S.id === 'retry') return 'ทบทวนข้อที่ผิด · Wiederholung';
+  if(S.id === 'daily') return 'Tagesaufgabe ' + LEVEL;
   return T(S.id).de;
 }
-function quizBack(){ return S.id.startsWith('mix-') ? S.id.slice(4) : S.id === 'retry' ? LEVELS[LEVEL].h : S.id; }
+function quizBack(){ return S.id === 'daily' ? '' : S.id.startsWith('mix-') ? S.id.slice(4) : S.id === 'retry' ? LEVELS[LEVEL].h : S.id; }
 
 function renderQuiz(){
   const q = S.qs[S.i], n = S.qs.length, t = q.topic ? T(q.topic) : null;
@@ -365,7 +372,7 @@ function renderQuiz(){
 
   app.innerHTML = `
   <div class="qhead">
-    <div class="crumb"><button class="btn ghost" type="button" data-act="go" data-h="${quizBack()}">${IC.back} ${S.id.startsWith('mix-')||S.id==='retry' ? 'หัวข้อ '+LEVEL : 'กลับไปบทเรียน'}</button></div>
+    <div class="crumb"><button class="btn ghost" type="button" data-act="go" data-h="${quizBack()}">${IC.back} ${S.id==='daily' ? 'หน้าหลัก' : S.id.startsWith('mix-')||S.id==='retry' ? 'หัวข้อ '+LEVEL : 'กลับไปบทเรียน'}</button></div>
     <div class="qmeta"><span><b>${esc(quizTitle())}</b>${t && S.id!==q.topic ? ' · '+esc(t.de) : ''}</span><span>ข้อ <b>${S.i+1}</b> / ${n} · ถูก <b>${S.score}</b></span></div>
     <div class="progress" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>
   </div>
@@ -412,7 +419,8 @@ function next(){
 /* ---- result ---- */
 function renderResult(){
   const n = S.qs.length, pct = Math.round(S.score / n * 100);
-  if(S.id !== 'retry'){
+  const dailyHTML = S.id === 'daily' ? onDailyDone(S.score, n, pct) : '';
+  if(S.id !== 'retry' && S.id !== 'daily'){
     saveProg(S.id, pct, true);
     const info = topicInfo(S.id);
     if(info) queueRow({type: S.id.startsWith('mix-') ? 'ทดสอบรวม' : 'ฝึก', level:info.level, topic:info.topic, pct, score:S.score, n, t:Date.now(),
@@ -420,7 +428,7 @@ function renderResult(){
   }
   const stars = pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 40 ? 1 : 0;
   const msg = pct >= 90 ? 'ยอดเยี่ยม! Ausgezeichnet!' : pct >= 70 ? 'ดีมาก! Sehr gut!' : pct >= 40 ? 'พอใช้ · Nicht schlecht! ลองอ่านบทเรียนอีกครั้งแล้วฝึกใหม่' : 'Übung macht den Meister: ฝึกบ่อย ๆ แล้วจะเก่งเอง';
-  const back = S.id.startsWith('mix-') || S.id === 'retry' ? '' : S.id;
+  const back = S.id.startsWith('mix-') || S.id === 'retry' || S.id === 'daily' ? '' : S.id;
   app.innerHTML = `
   <div class="crumb"><button class="btn ghost" type="button" data-act="go" data-h="${LEVELS[LEVEL].h}">${IC.back} หัวข้อ ${LEVEL}</button></div>
   ${SHEET_URL && S.id !== 'retry' && !(ME && ME.name) ? nameFormHTML(true) : ''}
@@ -429,6 +437,7 @@ function renderResult(){
     <div class="score">${S.score}<small> / ${n} ข้อ · ${pct}%</small></div>
     <div class="stars" aria-label="${stars} ดาว">${[0,1,2].map(i=>`<span class="${i<stars?'':'off'}">${IC.star}</span>`).join('')}</div>
     <p style="font-size:1.1rem;font-weight:600">${msg}</p>
+    ${dailyHTML}
     <div class="actions">
       ${S.wrong.length ? `<button class="btn primary" type="button" data-act="retry-wrong">ฝึกข้อที่ผิดอีกครั้ง (${S.wrong.length})</button>` : ''}
       <button class="btn${S.wrong.length?'':' primary'}" type="button" data-act="again">ทำชุดใหม่</button>
@@ -436,6 +445,7 @@ function renderResult(){
     </div>
     ${S.wrong.length ? `<h3>ข้อที่ควรทบทวน · Wiederholen</h3><div class="mistakes">${S.wrong.map(q=>{ const f=fullSentence(q); return `<div class="ex">${sayBtn(f)}<span class="de">${esc(f)}</span><span class="th">${esc(q.tr)}</span></div>`; }).join('')}</div>` : ''}
   </section>`;
+  checkBadges();
 }
 
 function renderResultAfterName(){ const f = app.querySelector('.notice'); if(f) f.remove(); }
@@ -447,6 +457,7 @@ function onClick(e){
   const act = el.dataset.act;
   if(act === 'go') return go(el.dataset.h);
   if(act === 'say') return speak(el.dataset.t, el);
+  if(GACT[act]) return GACT[act](el, e);
   if(act === 'copy-code') return copyText($('#mycode').value, $('#mycode'));
   if(act === 'copy-line') return copyText($('#lineurl').value, $('#lineurl'));
   if(act === 'load-code'){ if(applyCode($('#incode').value)) renderHome(); return; }
@@ -492,8 +503,3 @@ setLang(LANG);
 if(SHEET_URL) importOldProgress();   /* snapshot of progress made before the connection */
 flush();
 window.addEventListener('online', flush);
-window.addEventListener('hashchange', route);
-route();
-</script>
-</body>
-</html>
