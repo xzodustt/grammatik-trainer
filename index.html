@@ -617,6 +617,14 @@ body.game-mode .top{display:none}
   .arena *,.fx *{animation:none!important;transition:none!important}
 }
 
+/* praise placed on the score row (big, same look as before, stays in place) */
+.combo-pop.at{animation:combopopat 1.05s cubic-bezier(.2,1.5,.4,1) forwards;z-index:2}
+.hud-stat.flash{animation:statflash .6s ease-out}
+@keyframes statflash{0%{background:#fff}30%{background:#ffd23f;transform:scale(1.08)}100%{background:#fff;transform:scale(1)}}
+.float.down{animation:floatdown .8s ease-out forwards}
+@keyframes combopopat{0%{opacity:0;transform:translate(-50%,-50%) scale(.4) rotate(-8deg)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.15) rotate(3deg)}75%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(.95)}}
+@keyframes floatdown{0%{opacity:0;transform:translate(-50%,-4px) scale(.8)}15%{opacity:1;transform:translate(-50%,4px) scale(1.1)}100%{opacity:0;transform:translate(-50%,40px) scale(1)}}
+
 /* iPad/iPhone: no double-tap zoom and no long-press text menu while tapping fast.
    Pinch-zoom still works. Applied to game screens, exercise cards and all buttons. */
 .arena, .arena *, .qcard, .qcard *, button, .tile, .bank, .line{touch-action:manipulation}
@@ -3223,9 +3231,9 @@ document.addEventListener('visibilitychange', () => { if(document.hidden && G.ru
 function fxLayer(){ return document.getElementById('fx'); }
 function floatText(text, el, cls = 'good'){
   const fx = fxLayer(); if(!fx || !el) return;
-  const r = el.getBoundingClientRect(), s = document.createElement('span');
+  const r = el.getBoundingClientRect(), s = document.createElement('span'), down = cls.includes('down');
   s.className = 'float ' + cls; s.textContent = text;
-  s.style.left = (r.left + r.width / 2) + 'px'; s.style.top = (r.top + Math.min(r.height * .4, 30)) + 'px';
+  s.style.left = (r.left + r.width / 2) + 'px'; s.style.top = (down ? r.bottom - 18 : r.top + Math.min(r.height * .4, 30)) + 'px';
   fx.appendChild(s); setTimeout(() => s.remove(), 950);
 }
 function burst(el, colors = ['#ffd23f','#ff6b6b','#4de1c1','#3a86ff','#fff']){
@@ -3238,9 +3246,13 @@ function burst(el, colors = ['#ffd23f','#ff6b6b','#4de1c1','#3a86ff','#fff']){
     fx.appendChild(p); setTimeout(() => p.remove(), 650);
   }
 }
-function comboPop(text){
+/* anchor = an element outside the play area (the score row; the mountain in Leiter),
+   so the praise never covers the next word or the buttons */
+function comboPop(text, anchor, below = false){
   const fx = fxLayer(); if(!fx) return;
   const s = document.createElement('div'); s.className = 'combo-pop'; s.textContent = text;
+  const a = anchor && document.querySelector(anchor);
+  if(a){ const r = a.getBoundingClientRect(); s.classList.add('at'); s.style.left = (r.left + r.width / 2) + 'px'; s.style.top = (below ? r.bottom + 34 : r.top + r.height / 2) + 'px'; }
   fx.appendChild(s); setTimeout(() => s.remove(), 1100); sfx('combo');
 }
 function confetti(n = 80){
@@ -3496,8 +3508,8 @@ function blitzAnswer(v, btn){
     G.right++; G.combo++; G.maxCombo = Math.max(G.maxCombo, G.combo);
     const pts = 10 * blitzMult();
     setScore(G.score + pts); setTxt('h-right', G.right); setTxt('h-combo', '×' + blitzMult());
-    floatText('+' + pts, btn); pulse(btn, 'hit'); burst(btn); sfx('ok');
-    if(G.combo % 5 === 0) comboPop(praise(G.combo / 5 - 1) + ' ×' + blitzMult());
+    floatText('+' + pts, btn, 'good down'); pulse(btn, 'hit'); burst(btn); sfx('ok');
+    if(G.combo % 5 === 0){ comboPop(praise(G.combo / 5 - 1) + ' ×' + blitzMult(), '.hud-stats'); pulse(document.getElementById('h-combo')?.parentElement, 'flash'); }
     G.i++; blitzShow();
   } else {
     G.combo = 0; setTxt('h-combo', '×1'); G.miss.push(a + ' ' + w); sfx('bad');
@@ -3566,7 +3578,7 @@ function memoryFlip(i){
     a.done = c.done = true; G.first = -1; G.found++; setTxt('h-found', G.found + '/6');
     [ae, el].forEach(x => { x.classList.add('matched'); x.disabled = true; pulse(x, 'bounce'); });
     floatText('Paar! ✓', el); burst(el); sfx('ok');
-    if(G.found === 3) comboPop('Halbzeit! 👍');
+    if(G.found === 3) comboPop('Halbzeit! 👍', '.hud-stats');
     if(G.found === 6) later(memoryEnd, 700);
     return;
   }
@@ -3628,8 +3640,8 @@ function rennenTile(add, k){
     const pts = 10 * G.q.chunks.filter(c => c !== ',').length;
     G.solved++; setScore(G.score + pts); setTxt('h-solved', G.solved); moveCar();
     floatText('+' + pts, card); pulse(card, 'good'); sfx('ok');
-    if(G.solved === RACE_GOAL){ comboPop('Ziel! 🏁'); confetti(40); }
-    else if(G.solved % 3 === 0) comboPop(praise(G.solved / 3 - 1));
+    if(G.solved === RACE_GOAL){ comboPop('Ziel! 🏁', '.hud-stats'); confetti(40); }
+    else if(G.solved % 3 === 0) comboPop(praise(G.solved / 3 - 1), '.hud-stats');
     rennenLoad();
     return;
   }
@@ -3714,7 +3726,7 @@ function regenHit(id){
   G.items = G.items.filter(x => x !== it);
   if(it.ok){
     G.hits++; G.streak++; setScore(G.score + 10); floatText('+10', it.el); burst(it.el, ['#fff','#7ad7ff','#ffd23f']); sfx('ok'); it.el.classList.add('pop');
-    if(G.streak % 5 === 0) comboPop(praise(G.streak / 5 - 1));
+    if(G.streak % 5 === 0) comboPop(praise(G.streak / 5 - 1), '.hud-stats');
   } else {
     G.wrong++; G.lives--; G.streak = 0; sfx('bad'); it.el.classList.add('bad'); floatText('✗', it.el, 'bad');
     setHTML('h-lives', hearts(G.lives)); pulse(document.getElementById('h-lives'), 'shake');
@@ -3788,7 +3800,7 @@ function leiterPick(v){
   const card = document.getElementById('lt-card');
   if(v === q.a){
     sfx('ok'); floatText(`Stufe ${G.step + 1} ✓`, document.querySelector('.lt-opts .right') || card); pulse(card, 'good');
-    if(G.step === 4 || G.step === 9){ comboPop('Checkpoint! 🛖'); confetti(30); }
+    if(G.step === 4 || G.step === 9){ comboPop('Checkpoint! 🛖', '.mountain'); confetti(30); }
     if(G.step === 14) confetti(100);
   } else { sfx('bad'); pulse(card, 'bad'); }
 }
