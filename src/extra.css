@@ -371,6 +371,12 @@ body.game-mode .top{display:none}
   .arena *,.fx *{animation:none!important;transition:none!important}
 }
 
+/* praise placed on a spot outside the play area (smaller, short, no big jump) */
+.combo-pop.at{font-size:clamp(1.5rem,6.5vw,2.1rem);-webkit-text-stroke:2px var(--outline);text-shadow:0 4px 0 var(--outline);animation:combopopat .9s cubic-bezier(.2,1.5,.4,1) forwards}
+.float.down{animation:floatdown .8s ease-out forwards}
+@keyframes combopopat{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}75%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(.95)}}
+@keyframes floatdown{0%{opacity:0;transform:translate(-50%,-4px) scale(.8)}15%{opacity:1;transform:translate(-50%,4px) scale(1.1)}100%{opacity:0;transform:translate(-50%,40px) scale(1)}}
+
 /* iPad/iPhone: no double-tap zoom and no long-press text menu while tapping fast.
    Pinch-zoom still works. Applied to game screens, exercise cards and all buttons. */
 .arena, .arena *, .qcard, .qcard *, button, .tile, .bank, .line{touch-action:manipulation}

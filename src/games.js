@@ -157,9 +157,9 @@ document.addEventListener('visibilitychange', () => { if(document.hidden && G.ru
 function fxLayer(){ return document.getElementById('fx'); }
 function floatText(text, el, cls = 'good'){
   const fx = fxLayer(); if(!fx || !el) return;
-  const r = el.getBoundingClientRect(), s = document.createElement('span');
+  const r = el.getBoundingClientRect(), s = document.createElement('span'), down = cls.includes('down');
   s.className = 'float ' + cls; s.textContent = text;
-  s.style.left = (r.left + r.width / 2) + 'px'; s.style.top = (r.top + Math.min(r.height * .4, 30)) + 'px';
+  s.style.left = (r.left + r.width / 2) + 'px'; s.style.top = (down ? r.bottom - 18 : r.top + Math.min(r.height * .4, 30)) + 'px';
   fx.appendChild(s); setTimeout(() => s.remove(), 950);
 }
 function burst(el, colors = ['#ffd23f','#ff6b6b','#4de1c1','#3a86ff','#fff']){
@@ -172,10 +172,14 @@ function burst(el, colors = ['#ffd23f','#ff6b6b','#4de1c1','#3a86ff','#fff']){
     fx.appendChild(p); setTimeout(() => p.remove(), 650);
   }
 }
-function comboPop(text){
+/* anchor = an element that is NOT part of the play area (hint line, track, score row),
+   so the praise never covers the next word or the buttons */
+function comboPop(text, anchor, below = false){
   const fx = fxLayer(); if(!fx) return;
   const s = document.createElement('div'); s.className = 'combo-pop'; s.textContent = text;
-  fx.appendChild(s); setTimeout(() => s.remove(), 1100); sfx('combo');
+  const a = anchor && document.querySelector(anchor);
+  if(a){ const r = a.getBoundingClientRect(); s.classList.add('at'); s.style.left = (r.left + r.width / 2) + 'px'; s.style.top = (below ? r.bottom + 34 : r.top + r.height / 2) + 'px'; }
+  fx.appendChild(s); setTimeout(() => s.remove(), a ? 950 : 1100); sfx('combo');
 }
 function confetti(n = 80){
   const fx = fxLayer(); if(!fx || RM) return;
@@ -430,8 +434,8 @@ function blitzAnswer(v, btn){
     G.right++; G.combo++; G.maxCombo = Math.max(G.maxCombo, G.combo);
     const pts = 10 * blitzMult();
     setScore(G.score + pts); setTxt('h-right', G.right); setTxt('h-combo', '×' + blitzMult());
-    floatText('+' + pts, btn); pulse(btn, 'hit'); burst(btn); sfx('ok');
-    if(G.combo % 5 === 0) comboPop(praise(G.combo / 5 - 1) + ' ×' + blitzMult());
+    floatText('+' + pts, btn, 'good down'); pulse(btn, 'hit'); burst(btn); sfx('ok');
+    if(G.combo % 5 === 0) comboPop(praise(G.combo / 5 - 1) + ' ×' + blitzMult(), '.a-hint', true);
     G.i++; blitzShow();
   } else {
     G.combo = 0; setTxt('h-combo', '×1'); G.miss.push(a + ' ' + w); sfx('bad');
@@ -500,7 +504,7 @@ function memoryFlip(i){
     a.done = c.done = true; G.first = -1; G.found++; setTxt('h-found', G.found + '/6');
     [ae, el].forEach(x => { x.classList.add('matched'); x.disabled = true; pulse(x, 'bounce'); });
     floatText('Paar! ✓', el); burst(el); sfx('ok');
-    if(G.found === 3) comboPop('Halbzeit! 👍');
+    if(G.found === 3) comboPop('Halbzeit! 👍', '.hud-stats');
     if(G.found === 6) later(memoryEnd, 700);
     return;
   }
@@ -562,8 +566,8 @@ function rennenTile(add, k){
     const pts = 10 * G.q.chunks.filter(c => c !== ',').length;
     G.solved++; setScore(G.score + pts); setTxt('h-solved', G.solved); moveCar();
     floatText('+' + pts, card); pulse(card, 'good'); sfx('ok');
-    if(G.solved === RACE_GOAL){ comboPop('Ziel! 🏁'); confetti(40); }
-    else if(G.solved % 3 === 0) comboPop(praise(G.solved / 3 - 1));
+    if(G.solved === RACE_GOAL){ comboPop('Ziel! 🏁', '.track'); confetti(40); }
+    else if(G.solved % 3 === 0) comboPop(praise(G.solved / 3 - 1), '.track');
     rennenLoad();
     return;
   }
@@ -648,7 +652,7 @@ function regenHit(id){
   G.items = G.items.filter(x => x !== it);
   if(it.ok){
     G.hits++; G.streak++; setScore(G.score + 10); floatText('+10', it.el); burst(it.el, ['#fff','#7ad7ff','#ffd23f']); sfx('ok'); it.el.classList.add('pop');
-    if(G.streak % 5 === 0) comboPop(praise(G.streak / 5 - 1));
+    if(G.streak % 5 === 0) comboPop(praise(G.streak / 5 - 1), '.hud-stats');
   } else {
     G.wrong++; G.lives--; G.streak = 0; sfx('bad'); it.el.classList.add('bad'); floatText('✗', it.el, 'bad');
     setHTML('h-lives', hearts(G.lives)); pulse(document.getElementById('h-lives'), 'shake');
