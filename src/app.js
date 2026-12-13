@@ -298,7 +298,7 @@ function promptHTML(q){
 function quizTitle(){
   if(S.id.startsWith('mix-')) return 'Test ' + S.id.slice(4).toUpperCase();
   if(S.id === 'retry') return 'ทบทวนข้อที่ผิด · Wiederholung';
-  if(S.id === 'daily') return 'Tagesaufgabe ' + LEVEL;
+  if(S.id === 'daily') return dailyTitle();
   return T(S.id).de;
 }
 function quizBack(){ return S.id === 'daily' ? '' : S.id.startsWith('mix-') ? S.id.slice(4) : S.id === 'retry' ? LEVELS[LEVEL].h : S.id; }
