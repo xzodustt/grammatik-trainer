@@ -172,14 +172,14 @@ function burst(el, colors = ['#ffd23f','#ff6b6b','#4de1c1','#3a86ff','#fff']){
     fx.appendChild(p); setTimeout(() => p.remove(), 650);
   }
 }
-/* anchor = an element that is NOT part of the play area (hint line, track, score row),
+/* anchor = an element outside the play area (the score row; the mountain in Leiter),
    so the praise never covers the next word or the buttons */
 function comboPop(text, anchor, below = false){
   const fx = fxLayer(); if(!fx) return;
   const s = document.createElement('div'); s.className = 'combo-pop'; s.textContent = text;
   const a = anchor && document.querySelector(anchor);
   if(a){ const r = a.getBoundingClientRect(); s.classList.add('at'); s.style.left = (r.left + r.width / 2) + 'px'; s.style.top = (below ? r.bottom + 34 : r.top + r.height / 2) + 'px'; }
-  fx.appendChild(s); setTimeout(() => s.remove(), a ? 950 : 1100); sfx('combo');
+  fx.appendChild(s); setTimeout(() => s.remove(), 1100); sfx('combo');
 }
 function confetti(n = 80){
   const fx = fxLayer(); if(!fx || RM) return;
@@ -435,7 +435,7 @@ function blitzAnswer(v, btn){
     const pts = 10 * blitzMult();
     setScore(G.score + pts); setTxt('h-right', G.right); setTxt('h-combo', '×' + blitzMult());
     floatText('+' + pts, btn, 'good down'); pulse(btn, 'hit'); burst(btn); sfx('ok');
-    if(G.combo % 5 === 0) comboPop(praise(G.combo / 5 - 1) + ' ×' + blitzMult(), '.a-hint', true);
+    if(G.combo % 5 === 0){ comboPop(praise(G.combo / 5 - 1) + ' ×' + blitzMult(), '.hud-stats'); pulse(document.getElementById('h-combo')?.parentElement, 'flash'); }
     G.i++; blitzShow();
   } else {
     G.combo = 0; setTxt('h-combo', '×1'); G.miss.push(a + ' ' + w); sfx('bad');
@@ -566,8 +566,8 @@ function rennenTile(add, k){
     const pts = 10 * G.q.chunks.filter(c => c !== ',').length;
     G.solved++; setScore(G.score + pts); setTxt('h-solved', G.solved); moveCar();
     floatText('+' + pts, card); pulse(card, 'good'); sfx('ok');
-    if(G.solved === RACE_GOAL){ comboPop('Ziel! 🏁', '.track'); confetti(40); }
-    else if(G.solved % 3 === 0) comboPop(praise(G.solved / 3 - 1), '.track');
+    if(G.solved === RACE_GOAL){ comboPop('Ziel! 🏁', '.hud-stats'); confetti(40); }
+    else if(G.solved % 3 === 0) comboPop(praise(G.solved / 3 - 1), '.hud-stats');
     rennenLoad();
     return;
   }
@@ -726,7 +726,7 @@ function leiterPick(v){
   const card = document.getElementById('lt-card');
   if(v === q.a){
     sfx('ok'); floatText(`Stufe ${G.step + 1} ✓`, document.querySelector('.lt-opts .right') || card); pulse(card, 'good');
-    if(G.step === 4 || G.step === 9){ comboPop('Checkpoint! 🛖'); confetti(30); }
+    if(G.step === 4 || G.step === 9){ comboPop('Checkpoint! 🛖', '.mountain'); confetti(30); }
     if(G.step === 14) confetti(100);
   } else { sfx('bad'); pulse(card, 'bad'); }
 }
