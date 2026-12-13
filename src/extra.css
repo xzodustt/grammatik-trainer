@@ -370,3 +370,8 @@ body.game-mode .top{display:none}
 @media (prefers-reduced-motion: reduce){
   .arena *,.fx *{animation:none!important;transition:none!important}
 }
+
+/* iPad/iPhone: no double-tap zoom and no long-press text menu while tapping fast.
+   Pinch-zoom still works. Applied to game screens, exercise cards and all buttons. */
+.arena, .arena *, .qcard, .qcard *, button, .tile, .bank, .line{touch-action:manipulation}
+.arena, button, .tile, .bank, .line{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}

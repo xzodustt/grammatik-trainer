@@ -617,6 +617,11 @@ body.game-mode .top{display:none}
   .arena *,.fx *{animation:none!important;transition:none!important}
 }
 
+/* iPad/iPhone: no double-tap zoom and no long-press text menu while tapping fast.
+   Pinch-zoom still works. Applied to game screens, exercise cards and all buttons. */
+.arena, .arena *, .qcard, .qcard *, button, .tile, .bank, .line{touch-action:manipulation}
+.arena, button, .tile, .bank, .line{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+
 </style>
 </head>
 <body class="lang-both"><div style="position:fixed;left:50%;bottom:8px;transform:translateX(-50%);z-index:9999;background:#1d1b3a;color:#fff;font:600 12px system-ui;padding:4px 10px;border-radius:999px;opacity:.85;pointer-events:none">ทดลอง · Vorschau — ไม่ส่งคะแนน</div>
