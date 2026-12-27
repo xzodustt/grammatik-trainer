@@ -12,7 +12,7 @@ const LEVELS = {
 const LVKEYS = Object.keys(LEVELS);
 const GAME_ROUTES = {}, GACT = {};       /* filled by games.js */
 let onLeave = null;                      /* called when the view changes (stops game timers) */
-const T = id => TOPICS.find(t => t.id === id);
+const T = id => TOPICS.find(t => t.id === id) || WTOPICS.find(t => t.id === id);
 const byLevel = lv => TOPICS.filter(t => t.level === lv);
 const TASK = {article:'เลือก der / die / das', type:'พิมพ์คำตอบ', order:'แตะคำเพื่อเรียงเป็นประโยค', mc:'เลือกคำตอบที่ถูกต้อง'};
 const whyHTML = w => Array.isArray(w) ? P(w[0], w[1]) : `<p>${w}</p>`;
@@ -38,7 +38,9 @@ const CODE_ORDER = ['verben','satzbau','artikel','negation','possessiv','akkusat
   'praetkurz','wechselpraep','dativverben','nebensaetze','komparativ','reflexiv','adjektiva2','hoeflich','verbpraep',
   'praeteritum','plusquam','passiv','relativ','adjektivb1','genitiv','konjunktiv','infinitiv','konnektoren',
   'passivb2','passiversatz','konj2vgh','konj1','partizipien','konnektorenb2','futur','ndekl','praepgen',
-  'nominalstil','partattrib','modalsubj','fvg','modalpartikeln','konnektorenc1','alsob','korrelate'];
+  'nominalstil','partattrib','modalsubj','fvg','modalpartikeln','konnektorenc1','alsob','korrelate',
+  'wfamilie','wessen','wwohnung','wkleidung','wstadt','wkoerper','warbeit','wreisen','weinkaufen','wfreizeit','wwetter','wfeste',
+  'wumwelt','wmedien','wgefuehle','wschule','wnachbarn','wernaehrung','wbewerbung','wgesellschaft','wwirtschaft','wtechnik','wnvv','wredewendungen'];
 function makeCode(){
   const body = CODE_ORDER.map(id => { const p = PROG[id]; const n = p ? Math.min(100, p.best) + 1 : 0; return n.toString(36).padStart(2,'0'); }).join('').toUpperCase();
   return 'GT1-' + body.match(/.{1,10}/g).join('-');
@@ -82,6 +84,7 @@ let sending = false;
 function topicInfo(id){
   if(T(id)) return {level:T(id).level, topic:T(id).de};
   const m = /^mix-(a1|a2|b1|b2|c1)$/.exec(id); if(m) return {level:m[1].toUpperCase(), topic:'Test ' + m[1].toUpperCase()};
+  const w = /^wmix-(a1|a2|b1|b2)$/.exec(id); if(w) return {level:w[1].toUpperCase(), topic:'Wortschatz-Test ' + w[1].toUpperCase()};
   return null;
 }
 function queueRow(row){
@@ -149,6 +152,7 @@ function route(){
   if(GAME_ROUTES[h]) return GAME_ROUTES[h]();
   if((m = h.match(/^(a1|a2|b1|b2|c1)$/))) { LEVEL = m[1].toUpperCase(); store.set('gt-level', LEVEL); return renderHome(); }
   if((m = h.match(/^mix-(a1|a2|b1|b2|c1)$/))) { LEVEL = m[1].toUpperCase(); store.set('gt-level', LEVEL); return startQuiz('mix-'+m[1]); }
+  if((m = h.match(/^wmix-(a1|a2|b1|b2)$/))) { LEVEL = m[1].toUpperCase(); store.set('gt-level', LEVEL); return startQuiz('wmix-'+m[1]); }
   if((m = h.match(/^([a-z0-9]+)(-ueben)?$/)) && T(m[1])) { LEVEL = T(m[1]).level; store.set('gt-level', LEVEL); return m[2] ? startQuiz(m[1]) : renderLearn(m[1]); }
   renderHome();
 }
@@ -181,7 +185,7 @@ function renderHome(){
   ${noticeHTML()}
   ${SHEET_URL && !(ME && ME.name) ? nameFormHTML(false) : ''}
   <section class="hero">
-    <h2>ฝึกไวยากรณ์เยอรมันทีละหัวข้อ</h2>
+    <h2>ฝึกไวยากรณ์และคำศัพท์เยอรมันทีละหัวข้อ</h2>
     <p>เลือกระดับ อ่านคำอธิบายภาษาไทยและภาษาเยอรมัน แล้วลงมือฝึกทันที ทุกข้อมีคำอธิบายว่าทำไมจึงถูกหรือผิด ลำดับหัวข้อเรียงตามหนังสือเรียน Menschen, Schritte plus Neu, Sicher! และ Grammatik aktiv</p>
   </section>
   <section class="levels" role="tablist" aria-label="ระดับภาษา">
@@ -200,6 +204,7 @@ function renderHome(){
     <button class="btn primary" type="button" data-act="go" data-h="mix-${L.h}">เริ่มทดสอบ ${LEVEL} ${IC.next}</button>
   </section>
   ${homeGamesHTML()}
+  ${wByLevel(LEVEL).length ? `<h2 class="sec-h">📘 Grammatik ${LEVEL} <span>ไวยากรณ์</span></h2>` : ''}
   <section class="grid" aria-label="หัวข้อไวยากรณ์ ${LEVEL}">
     ${list.map((t,i)=>{ const p = PROG[t.id]; const best = p ? p.best : 0; return `
     <article class="card">
@@ -214,6 +219,7 @@ function renderHome(){
       </div>
     </article>`; }).join('')}
   </section>
+  ${homeWortHTML()}
   <section class="savebox" aria-labelledby="save-h">
     <b id="save-h">บันทึกและย้ายความคืบหน้า · Fortschritt sichern</b>
     ${SHEET_URL && ME && ME.name ? `<p>ส่งคะแนนให้ครูในชื่อ <b>${esc(ME.name)}</b>${ME.cls ? ' (ห้อง ' + esc(ME.cls) + ')' : ''} · <span id="sync-note" class="muted">${syncText()}</span> <button class="btn ghost" type="button" data-act="edit-me">แก้ไขชื่อ</button></p>` : ''}
@@ -225,7 +231,7 @@ function renderHome(){
     <b>สำหรับครู</b>
     <p>ลิงก์สำหรับส่งใน LINE (เปิดใน Safari / Chrome อัตโนมัติ ความคืบหน้าจึงไม่หาย):</p>
     <div class="code-row"><input id="lineurl" type="text" readonly value="${esc(LINE_URL)}" aria-label="ลิงก์สำหรับ LINE"><button class="btn" type="button" data-act="copy-line">คัดลอกลิงก์</button></div>
-    <p>ส่งลิงก์ระดับให้แต่ละชั้นเรียนได้โดยเติมต่อท้ายลิงก์: <code>#a1</code> <code>#a2</code> <code>#b1</code> <code>#b2</code> <code>#c1</code> แบบทดสอบรวม: <code>#mix-a1</code> แต่ละหัวข้อ: <code>#dativ</code> (บทเรียน) หรือ <code>#dativ-ueben</code> (แบบฝึกหัด) เช่น <code>${esc(LINE_URL)}#a2</code></p>
+    <p>ส่งลิงก์ระดับให้แต่ละชั้นเรียนได้โดยเติมต่อท้ายลิงก์: <code>#a1</code> <code>#a2</code> <code>#b1</code> <code>#b2</code> <code>#c1</code> แบบทดสอบรวม: <code>#mix-a1</code> แบบทดสอบคำศัพท์: <code>#wmix-a1</code> บัตรคำ: <code>#wortkarten</code> แต่ละหัวข้อ: <code>#dativ</code> (บทเรียน) หรือ <code>#dativ-ueben</code> (แบบฝึกหัด) เช่น <code>${esc(LINE_URL)}#a2</code></p>
     <p>ปุ่ม <b>ไทย + DE / DE / ไทย</b> ด้านบนใช้เลือกภาษาของคำอธิบาย เหมาะสำหรับนักเรียน B1–C1 ที่อยากอ่านภาษาเยอรมันอย่างเดียว</p>
     <p class="muted">ข้อสอบสุ่มใหม่ทุกครั้ง คะแนนบันทึกไว้ในเบราว์เซอร์ของนักเรียนแต่ละคนเท่านั้น ปุ่มลำโพงใช้เสียงภาษาเยอรมันของอุปกรณ์ (ถ้ามี)</p>
   </section>`;
@@ -234,10 +240,10 @@ function renderHome(){
 /* ---- learn ---- */
 function renderLearn(id){
   S = null;
-  const t = T(id), list = byLevel(t.level), i = list.indexOf(t), nxt = list[i+1];
+  const t = T(id), list = t.wort ? wByLevel(t.level) : byLevel(t.level), i = list.indexOf(t), nxt = list[i+1];
   app.innerHTML = `
   <div class="crumb"><button class="btn ghost" type="button" data-act="go" data-h="${LEVELS[t.level].h}">${IC.back} หัวข้อ ${t.level}</button></div>
-  <div class="topic-head"><span class="chip" style="justify-self:start">${t.level} · บทที่ ${i+1}</span><h2>${t.de}</h2><div class="th">${t.th}</div></div>
+  <div class="topic-head"><span class="chip" style="justify-self:start">${t.level} · ${t.wort ? 'Wortschatz ' + t.icon : 'บทที่ ' + (i+1)}</span><h2>${t.de}</h2><div class="th">${t.th}</div></div>
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" aria-selected="true" type="button">เรียน · Lernen</button>
     <button class="tab" role="tab" aria-selected="false" type="button" data-act="go" data-h="${id}-ueben">ฝึก · Üben</button>
@@ -271,6 +277,7 @@ function startQuiz(id, list){
   let qs;
   if(list) qs = list;
   else if(id === 'daily') qs = dailyQuestions();
+  else if(id.startsWith('wmix-')) qs = wMixQuestions(id.slice(5).toUpperCase());
   else if(id.startsWith('mix-')){
     const lv = id.slice(4).toUpperCase();
     const pools = shuffle(byLevel(lv)).map(t => genFor(t).map(q => ({...q, topic:t.id})));
@@ -297,11 +304,12 @@ function promptHTML(q){
 }
 function quizTitle(){
   if(S.id.startsWith('mix-')) return 'Test ' + S.id.slice(4).toUpperCase();
+  if(S.id.startsWith('wmix-')) return 'Wortschatz-Test ' + S.id.slice(5).toUpperCase();
   if(S.id === 'retry') return 'ทบทวนข้อที่ผิด · Wiederholung';
   if(S.id === 'daily') return dailyTitle();
   return T(S.id).de;
 }
-function quizBack(){ return S.id === 'daily' ? '' : S.id.startsWith('mix-') ? S.id.slice(4) : S.id === 'retry' ? LEVELS[LEVEL].h : S.id; }
+function quizBack(){ return S.id === 'daily' ? '' : S.id.startsWith('mix-') ? S.id.slice(4) : S.id.startsWith('wmix-') ? S.id.slice(5) : S.id === 'retry' ? LEVELS[LEVEL].h : S.id; }
 
 function renderQuiz(){
   const q = S.qs[S.i], n = S.qs.length, t = q.topic ? T(q.topic) : null;
@@ -319,8 +327,13 @@ function renderQuiz(){
   }
   else if(q.kind === 'mc'){
     const long = q.opts.some(o => o.length > 22);
-    body = `<div><div class="prompt">${promptHTML(q)}</div>
-      <div class="prompt-sub"><span class="hint">${esc(q.hint)}</span><span class="tr">${esc(q.tr)}</span></div></div>
+    const showTr = !q.vocab || (q.vocab === 'listen' && S.answered);
+    body = q.vocab === 'listen'
+      ? `<div class="listen-box"><button class="listen-btn" type="button" data-act="say" data-t="${esc(q.say)}" aria-label="ฟังอีกครั้ง">🔊</button>
+          <div class="prompt-sub"><span class="hint">แตะลำโพงเพื่อฟังอีกครั้ง · Hör noch einmal</span>${showTr ? `<span class="tr">${esc(q.tr)}</span>` : ''}</div></div>`
+      : `<div><div class="prompt${q.vocab === 'trans' ? ' prompt-th' : ''}">${promptHTML(q)}</div>
+      <div class="prompt-sub"><span class="hint">${esc(q.hint)}</span>${showTr ? `<span class="tr">${esc(q.tr)}</span>` : ''}</div></div>`;
+    body += `
       <div class="opts" ${long?'style="grid-template-columns:1fr"':''}>${q.opts.map((o,i)=>{
         let c = 'opt';
         if(S.answered){ if(o===q.a) c+=' correct'; else if(o===S.last.given) c+=' wrong'; else c+=' dim'; }
@@ -372,12 +385,12 @@ function renderQuiz(){
 
   app.innerHTML = `
   <div class="qhead">
-    <div class="crumb"><button class="btn ghost" type="button" data-act="go" data-h="${quizBack()}">${IC.back} ${S.id==='daily' ? 'หน้าหลัก' : S.id.startsWith('mix-')||S.id==='retry' ? 'หัวข้อ '+LEVEL : 'กลับไปบทเรียน'}</button></div>
+    <div class="crumb"><button class="btn ghost" type="button" data-act="go" data-h="${quizBack()}">${IC.back} ${S.id==='daily' ? 'หน้าหลัก' : S.id.startsWith('mix-')||S.id.startsWith('wmix-')||S.id==='retry' ? 'หัวข้อ '+LEVEL : 'กลับไปบทเรียน'}</button></div>
     <div class="qmeta"><span><b>${esc(quizTitle())}</b>${t && S.id!==q.topic ? ' · '+esc(t.de) : ''}</span><span>ข้อ <b>${S.i+1}</b> / ${n} · ถูก <b>${S.score}</b></span></div>
     <div class="progress" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>
   </div>
   <section class="qcard">
-    <div class="task">${TASK[q.kind]}</div>
+    <div class="task">${q.vocab ? W_TASK[q.vocab] : TASK[q.kind]}</div>
     ${body}
     ${fb}
     ${S.answered ? `<div class="row-actions"><span class="muted" style="font-size:.85rem">กด Enter เพื่อไปต่อ</span><button class="btn primary" id="nextBtn" type="button" data-act="next">${S.i+1<n?'ข้อต่อไป':'ดูผลคะแนน'} ${IC.next}</button></div>` : ''}
@@ -385,6 +398,7 @@ function renderQuiz(){
 
   if(S.answered) $('#nextBtn').focus();
   else if(q.kind === 'type') $('#ans').focus();
+  else if(q.vocab === 'listen' && canSpeak) speak(q.say, app.querySelector('.listen-btn'));   /* plays right after the tap on "next" */
 }
 
 function answer(ok, given, note=''){
@@ -423,12 +437,12 @@ function renderResult(){
   if(S.id !== 'retry' && S.id !== 'daily'){
     saveProg(S.id, pct, true);
     const info = topicInfo(S.id);
-    if(info) queueRow({type: S.id.startsWith('mix-') ? 'ทดสอบรวม' : 'ฝึก', level:info.level, topic:info.topic, pct, score:S.score, n, t:Date.now(),
+    if(info) queueRow({type: S.id.startsWith('mix-') ? 'ทดสอบรวม' : S.id.startsWith('wmix-') ? 'ทดสอบคำศัพท์' : T(S.id) && T(S.id).wort ? 'คำศัพท์' : 'ฝึก', level:info.level, topic:info.topic, pct, score:S.score, n, t:Date.now(),
       note: S.wrong.length ? 'ผิด: ' + S.wrong.slice(0, 6).map(fullSentence).join(' | ').slice(0, 110) : ''});
   }
   const stars = pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 40 ? 1 : 0;
   const msg = pct >= 90 ? 'ยอดเยี่ยม! Ausgezeichnet!' : pct >= 70 ? 'ดีมาก! Sehr gut!' : pct >= 40 ? 'พอใช้ · Nicht schlecht! ลองอ่านบทเรียนอีกครั้งแล้วฝึกใหม่' : 'Übung macht den Meister: ฝึกบ่อย ๆ แล้วจะเก่งเอง';
-  const back = S.id.startsWith('mix-') || S.id === 'retry' || S.id === 'daily' ? '' : S.id;
+  const back = S.id.startsWith('mix-') || S.id.startsWith('wmix-') || S.id === 'retry' || S.id === 'daily' ? '' : S.id;
   app.innerHTML = `
   <div class="crumb"><button class="btn ghost" type="button" data-act="go" data-h="${LEVELS[LEVEL].h}">${IC.back} หัวข้อ ${LEVEL}</button></div>
   ${SHEET_URL && S.id !== 'retry' && !(ME && ME.name) ? nameFormHTML(true) : ''}
