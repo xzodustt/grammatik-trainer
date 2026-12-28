@@ -4159,7 +4159,7 @@ const GAMES = [
   {id:'memory', icon:'🧠', de:'Memory',          th:'จับคู่การ์ด',         desc:'พลิกการ์ดหาคู่ที่ตรงกัน', lv:true},
   {id:'rennen', icon:'🏁', de:'Satz-Rennen',     th:'แข่งเรียงประโยค',     desc:'เรียงประโยคให้รถวิ่งถึงเส้นชัยใน 90 วินาที', lv:true},
   {id:'regen',  icon:'🌧️', de:'Fallende Wörter', th:'จับคำที่ตกลงมา',      desc:'แตะเฉพาะคำที่ตรงกับกฎ ก่อนตกถึงพื้น', lv:true},
-  {id:'leiter', icon:'🪜', de:'Leiter-Quiz',     th:'ปีนเขา 15 ขั้น',      desc:'คำถามยากขึ้นทีละขั้น มีตัวช่วย 2 อย่าง', lv:true}
+  {id:'leiter', icon:'⛰️', de:'Leiter-Quiz',     th:'ปีนเขา 15 ขั้น',      desc:'คำถามยากขึ้นทีละขั้น มีตัวช่วย 2 อย่าง', lv:true}
 ];
 const GM = id => GAMES.find(g => g.id === id);
 const STAR_T = {blitz:[150,350,600], memory:[300,420,520], rennen:[100,250,400], regen:[80,160,240], leiter:[5,10,15]};
@@ -4451,7 +4451,7 @@ const BADGES = [
   {id:'memory', icon:'🧠', de:'Gedächtnis',     th:'เล่น Memory จบ 3 ครั้ง',  ok:s => s.g('memory').plays >= 3},
   {id:'rennen', icon:'🏁', de:'Satz-Profi',     th:'Satz-Rennen 8 ประโยคในรอบเดียว', ok:s => (s.g('rennen').sent || 0) >= 8},
   {id:'regen',  icon:'🌧️', de:'Wortfänger',     th:'Fallende Wörter 200 คะแนน', ok:s => s.g('regen').best >= 200},
-  {id:'leiter', icon:'🪜', de:'Gipfel',         th:'ปีน Leiter-Quiz ครบ 15 ขั้น', ok:s => s.g('leiter').best >= 15}
+  {id:'leiter', icon:'⛰️', de:'Gipfel',         th:'ปีน Leiter-Quiz ครบ 15 ขั้น', ok:s => s.g('leiter').best >= 15}
 ];
 function badgeStats(){
   const topics = Object.entries(PROG).filter(([id, p]) => T(id) && p && p.plays > 0);
