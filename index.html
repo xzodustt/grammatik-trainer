@@ -630,6 +630,143 @@ body.game-mode .top{display:none}
 .arena, .arena *, .qcard, .qcard *, button, .tile, .bank, .line{touch-action:manipulation}
 .arena, button, .tile, .bank, .line{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 
+/* ===================== WORTSCHATZ (vocabulary) ===================== */
+.sec-h{font-family:var(--font-display);font-size:1.3rem;margin:10px 0 -4px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sec-h span{font-family:var(--font-body);font-size:.95rem;font-weight:500;color:var(--muted)}
+.wmix{background:var(--das-bg);border-color:var(--das)}
+.wmix-btns{display:flex;gap:10px;flex-wrap:wrap}
+.wcard .card-top span:first-child{font-weight:600}
+/* word list on the lesson page */
+.wl{display:grid;gap:8px}
+.wl-row{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:6px}
+.wl-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.wl-de{font-family:var(--font-display);font-size:1.12rem;font-weight:600}
+.wl-pl{color:var(--muted);font-size:.85rem}
+.wl-th{margin-left:auto;font-weight:600;text-align:right}
+.wl-ex{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.92rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:6px}
+.wl-ex .de{color:var(--ink)}
+@media (max-width:520px){ .wl-th{margin-left:0;width:100%;text-align:left} }
+/* questions: Thai prompt and listening */
+.prompt.prompt-th{font-family:var(--font-body);font-weight:600}
+.listen-box{display:grid;justify-items:center;gap:8px;padding:6px 0}
+.listen-btn{width:92px;height:92px;border-radius:50%;border:2px solid var(--primary);background:var(--accent-bg);font-size:2.4rem;cursor:pointer;box-shadow:0 4px 0 var(--line)}
+.listen-btn:active{transform:translateY(3px);box-shadow:none}
+.listen-btn.playing{animation:pulseRing 1s ease-out infinite}
+@keyframes pulseRing{0%{box-shadow:0 0 0 0 rgba(242,183,5,.6)}100%{box-shadow:0 0 0 18px rgba(242,183,5,0)}}
+.listen-box .prompt-sub{justify-content:center;text-align:center}
+
+/* Wortkarten (flashcards) */
+.arena[data-game="wortkarten"]{--g:linear-gradient(165deg,#c3a6ff 0%,#6b8cff 55%,#3ccfcf 100%)}
+.gtile[data-game="wortkarten"]{--tg:linear-gradient(160deg,#b99aff,#4fb6e8)}
+.wk{display:grid;gap:16px;perspective:1100px}
+.wk-card{position:relative;min-height:300px;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.wk-card:focus-visible .wk-face{box-shadow:0 0 0 4px #ffd23f,0 8px 0 rgba(29,27,58,.25)}
+.wk-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.3,1.3,.5,1)}
+.wk-card.flipped .wk-inner{transform:rotateY(180deg)}
+.wk-face{position:absolute;inset:0;background:#fff;border:3px solid var(--outline);border-radius:24px;box-shadow:0 8px 0 rgba(29,27,58,.25);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:22px 18px;text-align:center;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.wk-back{transform:rotateY(180deg);background:#fffdf3}
+.wk-tag{position:absolute;top:12px;left:14px;font-size:.8rem;font-weight:700;color:var(--muted)}
+.wk-tap{position:absolute;bottom:12px;font-size:.85rem;color:var(--muted)}
+.wk-word{font-family:var(--font-display);font-weight:800;font-size:clamp(1.7rem,8vw,2.5rem);line-height:1.15;overflow-wrap:anywhere}
+.wk-pl{color:var(--muted);font-size:.95rem}
+.wk-th{font-weight:700;font-size:clamp(1.4rem,6.5vw,2rem);line-height:1.3}
+.wk-ex{display:grid;gap:4px;justify-items:center;font-size:.98rem;border-top:2px dashed #e6e2f5;padding-top:12px;width:100%}
+.wk-ex .th{color:var(--muted)}
+.wk-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.wk-btns[hidden]{display:none}
+.arc-btn.wk-again{background:#ffe1e1}
+.arc-btn.wk-know{background:#c9f5dc}
+@media (prefers-reduced-motion: reduce){ .wk-inner{transition:none} }
+/* typed answers: the input may shrink on narrow phones (its natural width made the page too wide) */
+.type-row input{width:100%;min-width:0;flex:1 1 180px}
+
+/* ===== Wortkarten: Karten-Sammler game, card levels, pack, album ===== */
+.wk-modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wk-mode{display:grid;justify-items:center;gap:2px;padding:12px 8px;border:3px solid var(--outline);border-radius:18px;background:#fff;cursor:pointer;box-shadow:0 5px 0 var(--outline);font-family:var(--font-body);color:var(--ink)}
+.wk-mode span{font-size:1.8rem;line-height:1}
+.wk-mode b{font-family:var(--font-display);font-size:1.05rem}
+.wk-mode small{color:#6b6790}
+.wk-mode[aria-pressed="true"]{background:#ffd23f}
+.wk-albumbtn{width:100%}
+.wkg-count{text-align:center;font-weight:800;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.2);margin:-4px 0 8px}
+.wkg{display:grid;gap:14px}
+/* card frames by level */
+.lvl-1{--frame:#c77b3a;--frame2:#f0b27a}
+.lvl-2{--frame:#8f9aa8;--frame2:#e3e8ee}
+.lvl-3{--frame:#d9a400;--frame2:#ffe680}
+.wkg-card{position:relative;min-height:210px;background:#fff;border:3px solid var(--outline);border-radius:24px;box-shadow:0 8px 0 rgba(29,27,58,.25);
+  display:grid;place-items:center;padding:34px 16px 18px;text-align:center}
+.wkg-card[class*="lvl-"]:not(.lvl-0), .wk-face[class*="lvl-"]:not(.lvl-0){box-shadow:0 0 0 5px var(--frame2),0 0 0 8px var(--frame),0 10px 0 8px rgba(29,27,58,.2)}
+.wkg-card.lvl-3, .wk-face.lvl-3{background:linear-gradient(135deg,#fff 0%,#fff8d6 45%,#fff 55%,#fff 100%);background-size:250% 250%;animation:shine 3s linear infinite}
+@keyframes shine{0%{background-position:100% 0}100%{background-position:-100% 0}}
+.wkg-card.boss{background:linear-gradient(160deg,#2b1b5e,#5a3df0);color:#fff;border-color:#ffd23f}
+.wkg-card.boss .wk-word b{filter:brightness(1.6)}
+.boss-tag{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:#ffd23f;color:#1d1b3a;font-weight:800;font-size:.85rem;padding:3px 12px;border-radius:999px;border:2px solid var(--outline);white-space:nowrap}
+.wk-med{position:absolute;top:10px;right:12px;font-size:1.2rem;font-weight:700}
+.wkg-card .wk-med{font-size:1.1rem}
+.wkg-ring{position:absolute;top:8px;left:10px;width:46px;height:46px;display:grid;place-items:center}
+.wkg-card .wk-tag{left:64px;top:22px}
+.wkg-ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.rg-bg{fill:#fff;stroke:#e6e2f5;stroke-width:5}
+.rg{fill:none;stroke:#5a3df0;stroke-width:5;stroke-linecap:round;stroke-dasharray:119.4;transition:stroke .2s}
+.rg.low{stroke:#ef4444}
+.wkg-ring b{position:relative;font-family:var(--font-display);font-size:1.05rem;color:#1d1b3a}
+.wkg-face{display:grid;justify-items:center;gap:8px;width:100%}
+.wk-th.small{font-size:1.15rem}
+.wkg-card.boss .wk-ex .th, .wkg-card.boss .wk-tag{color:#e8e4ff}
+.wkg-card .wk-ex{border-top-color:#e6e2f5}
+.lvup{background:#ffd23f;border:2px solid var(--outline);border-radius:999px;padding:4px 14px;font-weight:800;animation:lvpop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes lvpop{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
+.wk-again-tag{font-size:.85rem;font-weight:700;color:#b91c1c}
+.wkg-card.boss .wk-again-tag{color:#ffd0d0}
+.wkg-card.deal{animation:deal .35s cubic-bezier(.2,1.3,.4,1)}
+@keyframes deal{0%{transform:translateY(-30px) rotate(-6deg) scale(.9);opacity:0}100%{transform:none;opacity:1}}
+.wkg-card.flip{animation:cardflip .34s ease-in-out}
+@keyframes cardflip{0%{transform:perspective(800px) rotateY(0)}50%{transform:perspective(800px) rotateY(90deg)}100%{transform:perspective(800px) rotateY(0)}}
+.wkg-next[hidden]{display:none}
+/* pack opening */
+.pack{display:grid;justify-items:center;gap:14px;color:#fff;text-align:center}
+.pack-box{font-size:6rem;line-height:1;filter:drop-shadow(0 6px 0 rgba(0,0,0,.25))}
+.pack.anim .pack-box{animation:packshake .9s ease-in-out, packopen .35s .9s ease-in forwards}
+@keyframes packshake{0%,100%{transform:rotate(0)}15%{transform:rotate(-12deg)}30%{transform:rotate(10deg)}45%{transform:rotate(-8deg)}60%{transform:rotate(6deg)}75%{transform:rotate(-3deg)}}
+@keyframes packopen{to{transform:scale(1.6);opacity:0}}
+.pack-cards{display:flex;gap:6px;height:60px}
+.pack-cards span{width:44px;height:58px;display:grid;place-items:center;background:#fff;border:3px solid var(--outline);border-radius:10px;font-size:1.4rem;opacity:0}
+.pack.anim .pack-cards span{animation:cardout .45s calc(1s + var(--i) * .08s) cubic-bezier(.2,1.5,.4,1) forwards}
+.pack:not(.anim) .pack-cards span{opacity:1}
+@keyframes cardout{0%{opacity:0;transform:translateY(-40px) scale(.4)}100%{opacity:1;transform:none}}
+.pack-label{font-family:var(--font-display);font-weight:800;font-size:1.3rem;text-shadow:0 2px 0 rgba(0,0,0,.3)}
+.up-med{font-size:1.3rem}
+/* album */
+.album h2 small{font-size:.9rem;color:#6b6790;margin-left:6px}
+.alb-total{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;font-weight:800}
+.alb-total span{background:#f4f1ff;border:2px solid var(--outline);border-radius:999px;padding:4px 12px}
+.alb-legend{font-size:.85rem;color:#6b6790;text-align:center}
+.alb-theme{border:3px solid var(--outline);border-radius:18px;padding:12px;display:grid;gap:10px;background:#fbfaff}
+.alb-theme.complete{background:linear-gradient(160deg,#fff8d6,#fff)}
+.alb-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.alb-head h3{margin:0;font-family:var(--font-display)}
+.alb-head span{font-weight:700;font-size:.9rem}
+.alb-bar{position:relative;height:8px;background:#e6e2f5;border-radius:99px;overflow:hidden}
+.alb-bar i, .alb-bar b{position:absolute;left:0;top:0;bottom:0;border-radius:99px}
+.alb-bar i{background:#a78bfa}
+.alb-bar b{background:#f2b705}
+.alb-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.alb-card{position:relative;min-height:74px;border-radius:12px;border:2px solid var(--outline);background:#fff;display:grid;align-content:center;gap:2px;padding:14px 4px 6px;text-align:center;font-family:var(--font-body);color:var(--ink);cursor:pointer}
+.alb-card[class*="lvl-"]{box-shadow:0 0 0 3px var(--frame2),0 0 0 5px var(--frame)}
+.alb-card.lvl-3{background:linear-gradient(135deg,#fff,#fff3b0)}
+.alb-card i{position:absolute;top:2px;right:4px;font-style:normal;font-size:.85rem}
+.alb-de{font-weight:800;font-size:.78rem;line-height:1.2;overflow-wrap:anywhere}
+.alb-th{font-size:.7rem;color:#6b6790;line-height:1.2}
+.alb-card.empty{background:repeating-linear-gradient(45deg,#eeeaf8,#eeeaf8 6px,#f6f4fc 6px,#f6f4fc 12px);color:#b3add0;font-size:1.4rem;font-weight:800;cursor:default}
+.alb-card.empty span{font-size:.9rem;opacity:.5}
+@media (min-width:640px){ .alb-grid{grid-template-columns:repeat(5,minmax(0,1fr))} }
+@media (prefers-reduced-motion: reduce){ .wkg-card.lvl-3, .wk-face.lvl-3{animation:none} .wkg-card.deal, .wkg-card.flip, .lvup{animation:none} }
+.wkg-card{padding-top:54px}
+.wkg-card .wk-tag{top:20px}
+.alb-de{hyphens:auto;-webkit-hyphens:auto}
+
 </style>
 </head>
 <body class="lang-both">
@@ -2567,6 +2704,929 @@ more('praepgen', [
  M('Bezüglich ___ Rechnung habe ich eine Frage.','Ihre Rechnung','ฉันมีคำถามเกี่ยวกับใบแจ้งหนี้ของคุณ',['Ihrer','Ihre','Ihrem','Ihres'],['bezüglich + Genitiv; feminin: Ihrer.','bezüglich ตามด้วย Genitiv; เพศหญิง → Ihrer']),
  O(['Aufgrund|des Streiks|fiel|der Zug|aus','Der Zug|fiel|aufgrund des Streiks|aus'],'เพราะการประท้วงหยุดงาน รถไฟจึงถูกยกเลิก',['aufgrund + Genitiv; ausfallen: fiel … aus.','aufgrund ตามด้วย Genitiv; ausfallen แยกเป็น fiel … aus'],['fiel','aus'])
 ]);
+/* =====================================================================
+   WORTSCHATZ (vocabulary) – data
+   word = [article, word, plural, Thai, example DE, example TH]
+     article '' = not a noun · plural '' = no plural / not asked · 'pl' = plural-only noun
+     plural 'A|B' = two correct plurals (first one is shown)
+   extra = hand-written questions (M = first option correct)
+   ===================================================================== */
+const WORT = [];
+
+/* ------------------------------- A1 ------------------------------- */
+WORT.push({level:'A1', id:'wfamilie', de:'Familie', th:'ครอบครัว', icon:'👨‍👩‍👧',
+ intro:['Wörter für die Familie: Wer gehört zu deiner Familie?','คำศัพท์เกี่ยวกับครอบครัว ใครบ้างเป็นสมาชิกในครอบครัวของคุณ'],
+ words:[
+  ['die','Familie','Familien','ครอบครัว','Meine Familie ist sehr groß.','ครอบครัวของฉันใหญ่มาก'],
+  ['die','Eltern','pl','พ่อแม่','Meine Eltern wohnen in Chiang Mai.','พ่อแม่ของฉันอาศัยอยู่ที่เชียงใหม่'],
+  ['der','Vater','Väter','พ่อ','Mein Vater ist Lehrer.','พ่อของฉันเป็นครู'],
+  ['die','Mutter','Mütter','แม่','Meine Mutter kocht sehr gut.','แม่ของฉันทำอาหารเก่งมาก'],
+  ['der','Sohn','Söhne','ลูกชาย','Ihr Sohn ist fünf Jahre alt.','ลูกชายของเธออายุห้าขวบ'],
+  ['die','Tochter','Töchter','ลูกสาว','Unsere Tochter studiert in Bangkok.','ลูกสาวของเราเรียนมหาวิทยาลัยที่กรุงเทพฯ'],
+  ['der','Bruder','Brüder','พี่ชาย / น้องชาย','Mein Bruder spielt gern Fußball.','พี่ชายของฉันชอบเล่นฟุตบอล'],
+  ['die','Schwester','Schwestern','พี่สาว / น้องสาว','Meine Schwester ist verheiratet.','พี่สาวของฉันแต่งงานแล้ว'],
+  ['die','Geschwister','pl','พี่น้อง','Hast du Geschwister?','เธอมีพี่น้องไหม'],
+  ['der','Großvater','Großväter','ปู่ / ตา','Mein Großvater ist 80 Jahre alt.','คุณตาของฉันอายุ 80 ปี'],
+  ['die','Großmutter','Großmütter','ย่า / ยาย','Meine Großmutter wohnt bei uns.','คุณยายของฉันอาศัยอยู่กับเรา'],
+  ['der','Onkel','Onkel','ลุง / น้า / อา (ผู้ชาย)','Mein Onkel hat ein Restaurant.','ลุงของฉันมีร้านอาหาร'],
+  ['die','Tante','Tanten','ป้า / น้า / อา (ผู้หญิง)','Meine Tante wohnt in Deutschland.','ป้าของฉันอาศัยอยู่ที่เยอรมนี'],
+  ['der','Cousin','Cousins','ลูกพี่ลูกน้อง (ผู้ชาย)','Mein Cousin ist so alt wie ich.','ลูกพี่ลูกน้องของฉันอายุเท่าฉัน'],
+  ['die','Cousine','Cousinen','ลูกพี่ลูกน้อง (ผู้หญิง)','Meine Cousine heißt Mali.','ลูกพี่ลูกน้องของฉันชื่อมะลิ'],
+  ['der','Mann','Männer','สามี / ผู้ชาย','Das ist mein Mann Tom.','นี่คือทอม สามีของฉัน'],
+  ['die','Frau','Frauen','ภรรยา / ผู้หญิง','Seine Frau kommt aus Japan.','ภรรยาของเขามาจากญี่ปุ่น'],
+  ['das','Kind','Kinder','ลูก / เด็ก','Wir haben zwei Kinder.','เรามีลูกสองคน'],
+  ['das','Baby','Babys','ทารก','Das Baby schläft.','ทารกกำลังหลับ'],
+  ['','verheiratet','','แต่งงานแล้ว','Bist du verheiratet? – Nein, ich bin ledig.','เธอแต่งงานแล้วหรือยัง – ยัง ฉันโสด']
+ ],
+ extra:[
+  M('Der Bruder von meiner Mutter ist mein ___.','Familie','พี่ชายหรือน้องชายของแม่คือ … ของฉัน',['Onkel','Vater','Cousin','Sohn'],['Der Bruder der Mutter oder des Vaters ist der Onkel.','พี่ชายหรือน้องชายของพ่อหรือแม่คือ der Onkel']),
+  M('Die Mutter von meinem Vater ist meine ___.','Familie','แม่ของพ่อคือ … ของฉัน',['Großmutter','Tante','Schwester','Tochter'],['Die Mutter der Eltern ist die Großmutter (Oma).','แม่ของพ่อหรือแม่คือ die Großmutter (Oma)']),
+  M('Ich habe einen Bruder und eine Schwester. Ich habe zwei ___.','Familie','ฉันมีพี่ชายหนึ่งคนและพี่สาวหนึ่งคน ฉันมี … สองคน',['Geschwister','Eltern','Kinder','Großeltern'],['Bruder + Schwester = Geschwister.','พี่ชาย + พี่สาว = Geschwister (พี่น้อง)']),
+  M('Mein Vater und meine Mutter sind meine ___.','Familie','พ่อกับแม่คือ … ของฉัน',['Eltern','Geschwister','Kinder','Tanten'],['Vater + Mutter = Eltern.','พ่อ + แม่ = Eltern']),
+  M('Was passt nicht?','Familie','คำไหนไม่เข้าพวก',['der Tisch','der Sohn','die Tochter','das Kind'],['Ein Tisch ist ein Möbelstück, keine Person in der Familie.','Tisch คือเฟอร์นิเจอร์ ไม่ใช่สมาชิกในครอบครัว']),
+  M('verheiratet ↔ ___','Gegenteil','แต่งงานแล้ว ↔ …',['ledig','jung','groß','müde'],['Das Gegenteil von verheiratet ist ledig.','ตรงข้ามกับ verheiratet (แต่งงานแล้ว) คือ ledig (โสด)'])
+ ]});
+
+WORT.push({level:'A1', id:'wessen', de:'Essen & Trinken', th:'อาหารและเครื่องดื่ม', icon:'🍞',
+ intro:['Was isst und trinkst du gern? Wörter für Lebensmittel und Getränke.','คุณชอบกินและดื่มอะไร คำศัพท์เกี่ยวกับอาหารและเครื่องดื่ม'],
+ words:[
+  ['das','Brot','Brote','ขนมปัง','Ich esse Brot zum Frühstück.','ฉันกินขนมปังเป็นอาหารเช้า'],
+  ['das','Brötchen','Brötchen','ขนมปังก้อนเล็ก','Ich kaufe vier Brötchen.','ฉันซื้อขนมปังก้อนเล็กสี่ก้อน'],
+  ['der','Reis','','ข้าว','In Thailand isst man viel Reis.','ที่ประเทศไทยคนกินข้าวกันมาก'],
+  ['die','Nudel','Nudeln','เส้นพาสต้า / บะหมี่','Die Kinder essen gern Nudeln.','เด็ก ๆ ชอบกินพาสต้า'],
+  ['das','Fleisch','','เนื้อสัตว์','Ich esse kein Fleisch.','ฉันไม่กินเนื้อสัตว์'],
+  ['der','Fisch','Fische','ปลา','Der Fisch ist sehr frisch.','ปลาสดมาก'],
+  ['das','Hähnchen','Hähnchen','ไก่ (อาหาร)','Heute gibt es Hähnchen mit Reis.','วันนี้มีข้าวกับไก่'],
+  ['das','Gemüse','','ผัก','Gemüse ist gesund.','ผักดีต่อสุขภาพ'],
+  ['das','Obst','','ผลไม้','Ich esse jeden Tag Obst.','ฉันกินผลไม้ทุกวัน'],
+  ['der','Apfel','Äpfel','แอปเปิล','Der Apfel ist rot.','แอปเปิลสีแดง'],
+  ['die','Kartoffel','Kartoffeln','มันฝรั่ง','Die Deutschen essen oft Kartoffeln.','คนเยอรมันกินมันฝรั่งบ่อย'],
+  ['das','Ei','Eier','ไข่','Ich möchte zwei Eier.','ฉันขอไข่สองฟอง'],
+  ['der','Käse','','ชีส','Der Käse kommt aus der Schweiz.','ชีสนี้มาจากสวิตเซอร์แลนด์'],
+  ['die','Milch','','นม','Trinkst du Kaffee mit Milch?','เธอดื่มกาแฟใส่นมไหม'],
+  ['der','Kaffee','','กาแฟ','Ich trinke morgens einen Kaffee.','ตอนเช้าฉันดื่มกาแฟหนึ่งแก้ว'],
+  ['der','Tee','Tees','ชา','Möchtest du einen Tee?','เธออยากดื่มชาไหม'],
+  ['das','Wasser','','น้ำ','Ein Glas Wasser, bitte.','ขอน้ำหนึ่งแก้วค่ะ'],
+  ['der','Saft','Säfte','น้ำผลไม้','Der Orangensaft ist süß.','น้ำส้มหวาน'],
+  ['','frühstücken','','กินอาหารเช้า','Wir frühstücken um 7 Uhr.','เรากินอาหารเช้าตอน 7 โมง'],
+  ['','lecker','','อร่อย','Die Suppe ist sehr lecker.','ซุปอร่อยมาก']
+ ],
+ extra:[
+  M('Ich trinke morgens eine Tasse ___.','Getränk','ตอนเช้าฉันดื่ม … หนึ่งถ้วย',['Kaffee','Brot','Reis','Käse'],['Aus einer Tasse trinkt man Kaffee oder Tee.','ถ้วยใช้ดื่มกาแฟหรือชา']),
+  M('Äpfel und Bananen sind ___.','Lebensmittel','แอปเปิลและกล้วยเป็น …',['Obst','Gemüse','Fleisch','Fisch'],['Äpfel und Bananen sind Obst.','แอปเปิลและกล้วยเป็นผลไม้ (Obst)']),
+  M('Ich bin Vegetarier. Ich esse kein ___.','Vegetarier','ฉันเป็นมังสวิรัติ ฉันไม่กิน …',['Fleisch','Gemüse','Obst','Brot'],['Vegetarier essen kein Fleisch.','คนกินมังสวิรัติไม่กินเนื้อสัตว์']),
+  M('Was passt nicht?','Getränke','คำไหนไม่เข้าพวก',['die Kartoffel','der Saft','das Wasser','der Tee'],['Die Kartoffel ist kein Getränk.','มันฝรั่งไม่ใช่เครื่องดื่ม']),
+  M('Die Suppe schmeckt sehr gut. Sie ist ___.','Adjektiv','ซุปรสชาติดีมาก ซุป …',['lecker','müde','ledig','krank'],['schmeckt gut = lecker.','รสชาติดี = lecker (อร่อย)']),
+  M('Zum ___ esse ich Brötchen mit Käse.','Mahlzeit','เป็น … ฉันกินขนมปังก้อนเล็กกับชีส',['Frühstück','Obst','Wasser','Saft'],['Das Frühstück ist die erste Mahlzeit am Morgen.','Frühstück คืออาหารมื้อแรกตอนเช้า'])
+ ]});
+
+WORT.push({level:'A1', id:'wwohnung', de:'Wohnung & Möbel', th:'ที่พักและเฟอร์นิเจอร์', icon:'🛋️',
+ intro:['Wie wohnst du? Wörter für Zimmer und Möbel.','คุณอาศัยอยู่แบบไหน คำศัพท์เกี่ยวกับห้องและเฟอร์นิเจอร์'],
+ words:[
+  ['die','Wohnung','Wohnungen','อพาร์ตเมนต์','Die Wohnung hat drei Zimmer.','อพาร์ตเมนต์นี้มีสามห้อง'],
+  ['das','Haus','Häuser','บ้าน','Das Haus hat einen Garten.','บ้านหลังนี้มีสวน'],
+  ['das','Zimmer','Zimmer','ห้อง','Mein Zimmer ist klein.','ห้องของฉันเล็ก'],
+  ['die','Küche','Küchen','ห้องครัว','Ich koche in der Küche.','ฉันทำอาหารในห้องครัว'],
+  ['das','Bad','Bäder','ห้องน้ำ','Das Bad ist neben der Küche.','ห้องน้ำอยู่ข้างห้องครัว'],
+  ['das','Schlafzimmer','Schlafzimmer','ห้องนอน','Im Schlafzimmer steht ein großes Bett.','ในห้องนอนมีเตียงใหญ่'],
+  ['das','Wohnzimmer','Wohnzimmer','ห้องนั่งเล่น','Wir sehen im Wohnzimmer fern.','เราดูทีวีในห้องนั่งเล่น'],
+  ['der','Balkon','Balkone|Balkons','ระเบียง','Die Wohnung hat einen Balkon.','อพาร์ตเมนต์นี้มีระเบียง'],
+  ['der','Tisch','Tische','โต๊ะ','Der Tisch ist aus Holz.','โต๊ะทำจากไม้'],
+  ['der','Stuhl','Stühle','เก้าอี้','Wir brauchen noch zwei Stühle.','เรายังต้องการเก้าอี้อีกสองตัว'],
+  ['das','Bett','Betten','เตียง','Das Bett ist sehr bequem.','เตียงนุ่มสบายมาก'],
+  ['der','Schrank','Schränke','ตู้','Die Kleidung ist im Schrank.','เสื้อผ้าอยู่ในตู้'],
+  ['das','Sofa','Sofas','โซฟา','Die Katze liegt auf dem Sofa.','แมวนอนอยู่บนโซฟา'],
+  ['die','Lampe','Lampen','โคมไฟ','Die Lampe ist kaputt.','โคมไฟเสีย'],
+  ['das','Fenster','Fenster','หน้าต่าง','Mach bitte das Fenster auf!','ช่วยเปิดหน้าต่างหน่อย'],
+  ['die','Tür','Türen','ประตู','Die Tür ist offen.','ประตูเปิดอยู่'],
+  ['der','Kühlschrank','Kühlschränke','ตู้เย็น','Die Milch ist im Kühlschrank.','นมอยู่ในตู้เย็น'],
+  ['die','Miete','Mieten','ค่าเช่า','Die Miete ist sehr hoch.','ค่าเช่าแพงมาก'],
+  ['','hell','','สว่าง','Das Zimmer ist hell und groß.','ห้องนี้สว่างและกว้าง'],
+  ['','gemütlich','','อบอุ่น น่าอยู่','Unser Wohnzimmer ist gemütlich.','ห้องนั่งเล่นของเราอบอุ่นน่าอยู่']
+ ],
+ extra:[
+  M('Ich schlafe im ___.','Zimmer','ฉันนอนใน …',['Schlafzimmer','Kühlschrank','Schrank','Fenster'],['Man schläft im Schlafzimmer.','คนนอนในห้องนอน (Schlafzimmer)']),
+  M('Die Milch ist im ___.','Küche','นมอยู่ใน …',['Kühlschrank','Bett','Sofa','Bad'],['Milch muss kalt bleiben: im Kühlschrank.','นมต้องเก็บไว้ให้เย็นในตู้เย็น']),
+  M('Ich koche in der ___.','Zimmer','ฉันทำอาหารใน …',['Küche','Lampe','Tür','Miete'],['Man kocht in der Küche.','คนทำอาหารในห้องครัว']),
+  M('Was passt nicht?','Möbel','คำไหนไม่เข้าพวก',['die Miete','der Tisch','der Stuhl','das Sofa'],['Die Miete ist Geld, kein Möbelstück.','Miete คือเงินค่าเช่า ไม่ใช่เฟอร์นิเจอร์']),
+  M('hell ↔ ___','Gegenteil','สว่าง ↔ …',['dunkel','groß','gemütlich','neu'],['Das Gegenteil von hell ist dunkel.','ตรงข้ามกับ hell (สว่าง) คือ dunkel (มืด)']),
+  M('Jeden Monat bezahle ich 8000 Baht ___.','Wohnen','ทุกเดือนฉันจ่าย … 8000 บาท',['Miete','Küche','Wohnung','Lampe'],['Für die Wohnung bezahlt man jeden Monat Miete.','ค่าเช่าที่พักต้องจ่ายทุกเดือน'])
+ ]});
+
+WORT.push({level:'A1', id:'wkleidung', de:'Kleidung & Farben', th:'เสื้อผ้าและสี', icon:'👕',
+ intro:['Was trägst du heute? Wörter für Kleidung und Farben.','วันนี้คุณใส่อะไร คำศัพท์เกี่ยวกับเสื้อผ้าและสี'],
+ words:[
+  ['die','Kleidung','','เสื้อผ้า','Ich kaufe neue Kleidung.','ฉันซื้อเสื้อผ้าใหม่'],
+  ['die','Hose','Hosen','กางเกง','Die Hose ist zu lang.','กางเกงยาวเกินไป'],
+  ['das','Hemd','Hemden','เสื้อเชิ้ต','Er trägt ein weißes Hemd.','เขาใส่เสื้อเชิ้ตสีขาว'],
+  ['das','T-Shirt','T-Shirts','เสื้อยืด','Im Sommer trage ich ein T-Shirt.','หน้าร้อนฉันใส่เสื้อยืด'],
+  ['der','Pullover','Pullover','เสื้อสเวตเตอร์','Der Pullover ist warm.','เสื้อสเวตเตอร์ตัวนี้อุ่น'],
+  ['die','Jacke','Jacken','เสื้อแจ็กเก็ต','Nimm eine Jacke mit!','เอาเสื้อแจ็กเก็ตไปด้วย'],
+  ['der','Rock','Röcke','กระโปรง','Der Rock ist sehr schön.','กระโปรงตัวนี้สวยมาก'],
+  ['das','Kleid','Kleider','ชุดเดรส','Sie trägt ein rotes Kleid.','เธอใส่ชุดเดรสสีแดง'],
+  ['der','Schuh','Schuhe','รองเท้า','Die Schuhe sind neu.','รองเท้าคู่นี้ใหม่'],
+  ['die','Socke','Socken','ถุงเท้า','Wo sind meine Socken?','ถุงเท้าของฉันอยู่ไหน'],
+  ['der','Hut','Hüte','หมวก (มีปีก)','Der Hut schützt vor der Sonne.','หมวกช่วยกันแดด'],
+  ['die','Tasche','Taschen','กระเป๋า','Meine Tasche ist schwarz.','กระเป๋าของฉันสีดำ'],
+  ['','tragen','','สวมใส่','Was trägst du heute?','วันนี้เธอใส่อะไร'],
+  ['','rot','','สีแดง','Die Tomate ist rot.','มะเขือเทศสีแดง'],
+  ['','blau','','สีน้ำเงิน / สีฟ้า','Der Himmel ist blau.','ท้องฟ้าสีฟ้า'],
+  ['','grün','','สีเขียว','Das Gras ist grün.','หญ้าสีเขียว'],
+  ['','gelb','','สีเหลือง','Die Banane ist gelb.','กล้วยสีเหลือง'],
+  ['','schwarz','','สีดำ','Er trägt eine schwarze Hose.','เขาใส่กางเกงสีดำ'],
+  ['','weiß','','สีขาว','Schnee ist weiß.','หิมะสีขาว'],
+  ['','grau','','สีเทา','Der Pullover ist grau.','เสื้อสเวตเตอร์สีเทา']
+ ],
+ extra:[
+  M('Im Winter trage ich eine warme ___.','Kleidung','หน้าหนาวฉันใส่ … ที่อุ่น',['Jacke','Tasche','Lampe','Tür'],['Eine warme Jacke trägt man im Winter.','หน้าหนาวคนใส่เสื้อแจ็กเก็ตที่อุ่น']),
+  M('Die Banane ist ___.','Farbe','กล้วยสี …',['gelb','blau','schwarz','grau'],['Eine reife Banane ist gelb.','กล้วยสุกมีสีเหลือง']),
+  M('Schnee ist ___.','Farbe','หิมะสี …',['weiß','rot','grün','gelb'],['Schnee ist weiß.','หิมะมีสีขาว']),
+  M('Was passt nicht?','Kleidung','คำไหนไม่เข้าพวก',['der Kühlschrank','der Rock','das Kleid','die Hose'],['Ein Kühlschrank ist keine Kleidung.','ตู้เย็นไม่ใช่เสื้อผ้า']),
+  M('Ich ___ gern Jeans.','Verb','ฉันชอบ … กางเกงยีนส์',['trage','esse','wohne','schlafe'],['Kleidung trägt man: ich trage.','เสื้อผ้าใช้คำกริยา tragen: ich trage']),
+  M('schwarz ↔ ___','Gegenteil','สีดำ ↔ …',['weiß','rot','blau','grün'],['Das Gegenteil von schwarz ist weiß.','ตรงข้ามกับสีดำคือสีขาว'])
+ ]});
+
+WORT.push({level:'A1', id:'wstadt', de:'Stadt & Verkehr', th:'เมืองและการเดินทาง', icon:'🚌',
+ intro:['Orte in der Stadt und Verkehrsmittel: Wie kommst du dorthin?','สถานที่ในเมืองและยานพาหนะ คุณเดินทางไปที่นั่นอย่างไร'],
+ words:[
+  ['die','Stadt','Städte','เมือง','Bangkok ist eine große Stadt.','กรุงเทพฯ เป็นเมืองใหญ่'],
+  ['die','Straße','Straßen','ถนน','Ich wohne in der Goethestraße.','ฉันอาศัยอยู่ที่ถนนเกอเธ่'],
+  ['der','Bahnhof','Bahnhöfe','สถานีรถไฟ','Der Bahnhof ist im Zentrum.','สถานีรถไฟอยู่ใจกลางเมือง'],
+  ['der','Flughafen','Flughäfen','สนามบิน','Wir fahren mit dem Taxi zum Flughafen.','เรานั่งแท็กซี่ไปสนามบิน'],
+  ['die','Haltestelle','Haltestellen','ป้ายรถเมล์ / ป้ายหยุดรถ','Die Haltestelle ist hier vorne.','ป้ายรถเมล์อยู่ตรงข้างหน้านี้'],
+  ['der','Bus','Busse','รถเมล์','Der Bus kommt in fünf Minuten.','รถเมล์จะมาในอีกห้านาที'],
+  ['die','U-Bahn','U-Bahnen','รถไฟใต้ดิน','Ich fahre mit der U-Bahn zur Arbeit.','ฉันนั่งรถไฟใต้ดินไปทำงาน'],
+  ['der','Zug','Züge','รถไฟ','Der Zug nach Hamburg ist pünktlich.','รถไฟไปฮัมบวร์กตรงเวลา'],
+  ['das','Auto','Autos','รถยนต์','Mein Auto ist alt.','รถของฉันเก่าแล้ว'],
+  ['das','Fahrrad','Fahrräder','จักรยาน','Ich fahre mit dem Fahrrad.','ฉันขี่จักรยาน'],
+  ['das','Taxi','Taxis','แท็กซี่','Wir nehmen ein Taxi.','เราเรียกแท็กซี่'],
+  ['die','Ampel','Ampeln','สัญญาณไฟจราจร','Die Ampel ist rot.','ไฟแดงอยู่'],
+  ['die','Bank','Banken','ธนาคาร','Die Bank ist heute geschlossen.','วันนี้ธนาคารปิด'],
+  ['die','Post','','ไปรษณีย์','Ich bringe das Paket zur Post.','ฉันเอาพัสดุไปส่งที่ไปรษณีย์'],
+  ['die','Apotheke','Apotheken','ร้านขายยา','Die Apotheke ist neben der Bank.','ร้านขายยาอยู่ข้างธนาคาร'],
+  ['der','Supermarkt','Supermärkte','ซูเปอร์มาร์เก็ต','Im Supermarkt kaufe ich Obst.','ฉันซื้อผลไม้ที่ซูเปอร์มาร์เก็ต'],
+  ['das','Krankenhaus','Krankenhäuser','โรงพยาบาล','Das Krankenhaus ist sehr groß.','โรงพยาบาลใหญ่มาก'],
+  ['','links','','ซ้าย','Gehen Sie hier links.','เลี้ยวซ้ายตรงนี้'],
+  ['','rechts','','ขวา','Die Post ist rechts.','ไปรษณีย์อยู่ทางขวา'],
+  ['','geradeaus','','ตรงไป','Gehen Sie immer geradeaus.','เดินตรงไปเรื่อย ๆ']
+ ],
+ extra:[
+  M('Medikamente kauft man in der ___.','Ort','ยาซื้อได้ที่ …',['Apotheke','Bank','Post','Haltestelle'],['Medikamente gibt es in der Apotheke.','ยาซื้อได้ที่ร้านขายยา']),
+  M('Ich warte an der ___ auf den Bus.','Verkehr','ฉันรอรถเมล์ที่ …',['Haltestelle','Apotheke','Ampel','Bank'],['Auf den Bus wartet man an der Haltestelle.','คนรอรถเมล์ที่ป้ายรถเมล์']),
+  M('Die ___ ist rot. Wir müssen warten.','Verkehr','… เป็นสีแดง เราต้องรอ',['Ampel','Straße','Stadt','Post'],['Bei Rot an der Ampel muss man warten.','ไฟแดงที่สัญญาณไฟจราจรต้องหยุดรอ']),
+  M('Das Flugzeug landet am ___.','Ort','เครื่องบินลงจอดที่ …',['Flughafen','Bahnhof','Supermarkt','Krankenhaus'],['Flugzeuge landen am Flughafen.','เครื่องบินลงจอดที่สนามบิน']),
+  M('Was passt nicht?','Verkehrsmittel','คำไหนไม่เข้าพวก',['die Apotheke','der Bus','der Zug','die U-Bahn'],['Die Apotheke ist kein Verkehrsmittel.','ร้านขายยาไม่ใช่ยานพาหนะ']),
+  M('links ↔ ___','Gegenteil','ซ้าย ↔ …',['rechts','geradeaus','oben','hier'],['Das Gegenteil von links ist rechts.','ตรงข้ามกับซ้ายคือขวา'])
+ ]});
+
+WORT.push({level:'A1', id:'wkoerper', de:'Körper & Gesundheit', th:'ร่างกายและสุขภาพ', icon:'🩺',
+ intro:['Körperteile und Wörter für den Arztbesuch.','อวัยวะในร่างกายและคำศัพท์สำหรับไปหาหมอ'],
+ words:[
+  ['der','Körper','Körper','ร่างกาย','Sport ist gut für den Körper.','กีฬาดีต่อร่างกาย'],
+  ['der','Kopf','Köpfe','ศีรษะ / หัว','Mein Kopf tut weh.','ฉันปวดหัว'],
+  ['das','Auge','Augen','ตา','Sie hat braune Augen.','เธอมีตาสีน้ำตาล'],
+  ['das','Ohr','Ohren','หู','Mein Ohr tut weh.','ฉันเจ็บหู'],
+  ['die','Nase','Nasen','จมูก','Meine Nase läuft.','ฉันน้ำมูกไหล'],
+  ['der','Mund','Münder','ปาก','Mach bitte den Mund auf.','กรุณาอ้าปาก'],
+  ['der','Zahn','Zähne','ฟัน','Ich putze mir die Zähne.','ฉันแปรงฟัน'],
+  ['der','Hals','Hälse','คอ','Ich habe Halsschmerzen.','ฉันเจ็บคอ'],
+  ['der','Arm','Arme','แขน','Mein Arm ist gebrochen.','แขนของฉันหัก'],
+  ['die','Hand','Hände','มือ','Wasch dir die Hände!','ล้างมือซะ'],
+  ['das','Bein','Beine','ขา','Nach dem Joggen tun meine Beine weh.','หลังวิ่งจ็อกกิ้ง ขาของฉันปวด'],
+  ['der','Fuß','Füße','เท้า','Ich gehe zu Fuß.','ฉันเดินไป'],
+  ['der','Bauch','Bäuche','ท้อง','Ich habe Bauchschmerzen.','ฉันปวดท้อง'],
+  ['der','Rücken','Rücken','หลัง','Mein Rücken tut weh.','ฉันปวดหลัง'],
+  ['der','Arzt','Ärzte','หมอ (ผู้ชาย)','Ich gehe heute zum Arzt.','วันนี้ฉันจะไปหาหมอ'],
+  ['die','Ärztin','Ärztinnen','หมอ (ผู้หญิง)','Die Ärztin ist sehr nett.','คุณหมอใจดีมาก'],
+  ['das','Fieber','','ไข้','Das Kind hat Fieber.','เด็กเป็นไข้'],
+  ['die','Tablette','Tabletten','ยาเม็ด','Nehmen Sie dreimal täglich eine Tablette.','กินยาวันละสามครั้ง ครั้งละหนึ่งเม็ด'],
+  ['','krank','','ป่วย','Ich bin krank und bleibe zu Hause.','ฉันป่วยเลยอยู่บ้าน'],
+  ['','gesund','','มีสุขภาพดี','Obst und Gemüse sind gesund.','ผักและผลไม้ดีต่อสุขภาพ']
+ ],
+ extra:[
+  M('Ich sehe mit den ___.','Körper','ฉันมองเห็นด้วย …',['Augen','Ohren','Zähnen','Händen'],['Mit den Augen sieht man.','เรามองเห็นด้วยตา']),
+  M('Mein ___ tut weh. Ich habe zu viel gegessen.','Körper','… ของฉันปวด ฉันกินมากเกินไป',['Bauch','Ohr','Fuß','Arm'],['Zu viel Essen → Bauchschmerzen.','กินมากเกินไป → ปวดท้อง']),
+  M('Ich bin krank. Ich gehe zum ___.','Gesundheit','ฉันป่วย ฉันไปหา …',['Arzt','Kopf','Rücken','Hals'],['Wenn man krank ist, geht man zum Arzt.','เมื่อป่วยก็ไปหาหมอ']),
+  M('Ich putze mir zweimal am Tag die ___.','Körper','ฉันแปรง … วันละสองครั้ง',['Zähne','Augen','Köpfe','Bäuche'],['Zähne putzt man jeden Tag.','ฟันต้องแปรงทุกวัน']),
+  M('Was passt nicht?','Körper','คำไหนไม่เข้าพวก',['die Tablette','der Arm','das Bein','der Fuß'],['Die Tablette ist kein Körperteil.','ยาเม็ดไม่ใช่อวัยวะ']),
+  M('krank ↔ ___','Gegenteil','ป่วย ↔ …',['gesund','müde','alt','klein'],['Das Gegenteil von krank ist gesund.','ตรงข้ามกับ krank (ป่วย) คือ gesund (สุขภาพดี)'])
+ ]});
+/* ------------------------------- A2 ------------------------------- */
+WORT.push({level:'A2', id:'warbeit', de:'Arbeit & Beruf', th:'งานและอาชีพ', icon:'💼',
+ intro:['Wörter für den Arbeitsalltag: Firma, Kollegen und Termine.','คำศัพท์เกี่ยวกับการทำงานในชีวิตประจำวัน บริษัท เพื่อนร่วมงาน และนัดหมาย'],
+ words:[
+  ['der','Beruf','Berufe','อาชีพ','Was sind Sie von Beruf?','คุณประกอบอาชีพอะไร'],
+  ['die','Arbeit','','งาน','Die Arbeit macht mir Spaß.','ฉันสนุกกับงาน'],
+  ['die','Firma','Firmen','บริษัท','Ich arbeite bei einer kleinen Firma.','ฉันทำงานที่บริษัทเล็ก ๆ แห่งหนึ่ง'],
+  ['das','Büro','Büros','สำนักงาน','Das Büro ist im dritten Stock.','สำนักงานอยู่ชั้นสาม'],
+  ['der','Chef','Chefs','หัวหน้า (ผู้ชาย)','Mein Chef ist heute nicht da.','วันนี้หัวหน้าของฉันไม่อยู่'],
+  ['die','Chefin','Chefinnen','หัวหน้า (ผู้หญิง)','Die Chefin hat eine Besprechung.','หัวหน้ากำลังประชุม'],
+  ['der','Kollege','Kollegen','เพื่อนร่วมงาน (ผู้ชาย)','Mein Kollege hilft mir oft.','เพื่อนร่วมงานช่วยฉันบ่อย ๆ'],
+  ['die','Kollegin','Kolleginnen','เพื่อนร่วมงาน (ผู้หญิง)','Meine Kollegin kommt aus Österreich.','เพื่อนร่วมงานของฉันมาจากออสเตรีย'],
+  ['der','Kunde','Kunden','ลูกค้า (ผู้ชาย)','Der Kunde wartet schon.','ลูกค้ารออยู่แล้ว'],
+  ['die','Besprechung','Besprechungen','การประชุม','Die Besprechung beginnt um 9 Uhr.','การประชุมเริ่มเวลา 9 โมง'],
+  ['der','Termin','Termine','นัดหมาย','Ich habe morgen einen Termin.','พรุ่งนี้ฉันมีนัด'],
+  ['der','Lohn','Löhne','ค่าจ้าง','Der Lohn kommt am Ende des Monats.','ค่าจ้างออกตอนสิ้นเดือน'],
+  ['die','Pause','Pausen','เวลาพัก','Wir machen eine Pause.','เราพักกันสักครู่'],
+  ['der','Urlaub','Urlaube','วันลาพักร้อน','Im August habe ich zwei Wochen Urlaub.','เดือนสิงหาคมฉันลาพักร้อนสองสัปดาห์'],
+  ['die','Überstunde','Überstunden','ชั่วโมงทำงานล่วงเวลา (OT)','Diese Woche mache ich viele Überstunden.','สัปดาห์นี้ฉันทำโอทีเยอะ'],
+  ['der','Arbeitsplatz','Arbeitsplätze','ที่ทำงาน / ตำแหน่งงาน','Mein Arbeitsplatz ist nah am Bahnhof.','ที่ทำงานของฉันอยู่ใกล้สถานีรถไฟ'],
+  ['','verdienen','','ได้รับเงิน (มีรายได้)','Er verdient gut.','เขามีรายได้ดี'],
+  ['','arbeitslos','','ตกงาน','Seit März ist sie arbeitslos.','เธอตกงานตั้งแต่เดือนมีนาคม'],
+  ['','selbstständig','','ทำธุรกิจส่วนตัว / อาชีพอิสระ','Mein Vater ist selbstständig.','พ่อของฉันทำธุรกิจส่วนตัว'],
+  ['','kündigen','','ลาออก / เลิกจ้าง','Sie hat ihre Stelle gekündigt.','เธอลาออกจากงานแล้ว']
+ ],
+ extra:[
+  M('Ich arbeite heute länger. Ich mache zwei ___.','Arbeit','วันนี้ฉันทำงานนานขึ้น ฉันทำ … สองชั่วโมง',['Überstunden','Pausen','Termine','Kunden'],['Länger arbeiten = Überstunden machen.','ทำงานนานกว่าเวลาปกติ = ทำโอที (Überstunden)']),
+  M('Um 12 Uhr machen wir eine ___ und essen zusammen.','Arbeit','เที่ยงตรงเรา … และกินข้าวด้วยกัน',['Pause','Firma','Kündigung','Arbeit'],['Beim Essen macht man eine Pause.','ตอนกินข้าวคือเวลาพัก (Pause)']),
+  M('Ich habe morgen um 10 Uhr einen ___ beim Arzt.','Termin','พรุ่งนี้ 10 โมงฉันมี … กับหมอ',['Termin','Lohn','Beruf','Urlaub'],['Beim Arzt hat man einen Termin.','ไปหาหมอต้องมีนัด (Termin)']),
+  M('Was sind Sie von ___? – Ich bin Krankenpfleger.','Beruf','คุณประกอบ … อะไร – ผมเป็นพยาบาล',['Beruf','Arbeit','Firma','Büro'],['Feste Frage: Was sind Sie von Beruf?','ประโยคตายตัว: Was sind Sie von Beruf?']),
+  M('Was passt nicht?','Personen','คำไหนไม่เข้าพวก',['der Kühlschrank','der Chef','die Kollegin','der Kunde'],['Der Kühlschrank ist keine Person.','ตู้เย็นไม่ใช่คน']),
+  M('Vollzeit ↔ ___','Gegenteil','งานเต็มเวลา ↔ …',['Teilzeit','Freizeit','Urlaub','Pause'],['Vollzeit = ganzer Tag, Teilzeit = halber Tag.','Vollzeit = ทำงานเต็มเวลา, Teilzeit = ทำงานบางเวลา (พาร์ตไทม์)'])
+ ]});
+
+WORT.push({level:'A2', id:'wreisen', de:'Reisen & Urlaub', th:'การเดินทางและการท่องเที่ยว', icon:'🧳',
+ intro:['Unterwegs: Hotel, Bahnhof, Strand und Sehenswürdigkeiten.','ระหว่างเดินทาง โรงแรม สถานีรถไฟ ชายหาด และสถานที่ท่องเที่ยว'],
+ words:[
+  ['die','Reise','Reisen','การเดินทาง','Gute Reise!','เดินทางปลอดภัยนะ'],
+  ['das','Reisebüro','Reisebüros','บริษัททัวร์','Wir buchen die Reise im Reisebüro.','เราจองทริปที่บริษัททัวร์'],
+  ['die','Fahrkarte','Fahrkarten','ตั๋วโดยสาร (รถไฟ / รถเมล์)','Ich kaufe eine Fahrkarte am Automaten.','ฉันซื้อตั๋วที่ตู้อัตโนมัติ'],
+  ['der','Flug','Flüge','เที่ยวบิน','Der Flug dauert elf Stunden.','เที่ยวบินใช้เวลาสิบเอ็ดชั่วโมง'],
+  ['der','Koffer','Koffer','กระเป๋าเดินทาง','Mein Koffer ist zu schwer.','กระเป๋าเดินทางของฉันหนักเกินไป'],
+  ['der','Pass','Pässe','หนังสือเดินทาง','Vergiss deinen Pass nicht!','อย่าลืมหนังสือเดินทางนะ'],
+  ['das','Hotel','Hotels','โรงแรม','Das Hotel liegt direkt am Meer.','โรงแรมอยู่ติดทะเล'],
+  ['das','Doppelzimmer','Doppelzimmer','ห้องคู่ (สำหรับสองคน)','Ich möchte ein Doppelzimmer für drei Nächte.','ฉันต้องการห้องคู่สำหรับสามคืน'],
+  ['die','Übernachtung','Übernachtungen','การพักค้างคืน','Eine Übernachtung kostet 80 Euro.','ค่าที่พักคืนละ 80 ยูโร'],
+  ['die','Rezeption','Rezeptionen','แผนกต้อนรับ','Den Schlüssel bekommen Sie an der Rezeption.','รับกุญแจได้ที่แผนกต้อนรับ'],
+  ['der','Strand','Strände','ชายหาด','Wir liegen den ganzen Tag am Strand.','เรานอนเล่นที่ชายหาดทั้งวัน'],
+  ['das','Meer','Meere','ทะเล','Das Meer ist warm.','น้ำทะเลอุ่น'],
+  ['der','Berg','Berge','ภูเขา','Im Urlaub wandern wir in den Bergen.','ตอนพักร้อนเราไปเดินเขากัน'],
+  ['die','Sehenswürdigkeit','Sehenswürdigkeiten','สถานที่ท่องเที่ยว','Berlin hat viele Sehenswürdigkeiten.','เบอร์ลินมีสถานที่ท่องเที่ยวมากมาย'],
+  ['die','Abfahrt','Abfahrten','การออกเดินทาง (ขาออก)','Die Abfahrt ist um 8:15 Uhr.','รถออกเวลา 8:15 น.'],
+  ['die','Ankunft','Ankünfte','การมาถึง','Die Ankunft in Frankfurt ist um 6 Uhr.','ถึงแฟรงก์เฟิร์ตเวลา 6 โมงเช้า'],
+  ['das','Gleis','Gleise','ชานชาลา','Der Zug fährt von Gleis 3 ab.','รถไฟออกจากชานชาลาที่ 3'],
+  ['','buchen','','จอง','Ich habe das Hotel online gebucht.','ฉันจองโรงแรมทางออนไลน์แล้ว'],
+  ['','packen','','จัดกระเป๋า','Hast du schon deinen Koffer gepackt?','เธอจัดกระเป๋าเดินทางเสร็จหรือยัง'],
+  ['','pünktlich','','ตรงเวลา','Der Zug ist pünktlich.','รถไฟตรงเวลา']
+ ],
+ extra:[
+  M('Der Zug nach Berlin fährt von ___ 5 ab.','Bahnhof','รถไฟไปเบอร์ลินออกจาก … ที่ 5',['Gleis','Strand','Koffer','Pass'],['Züge fahren von einem Gleis ab.','รถไฟออกจากชานชาลา (Gleis)']),
+  M('Ich habe das Hotel im Internet ___.','Reise','ฉัน … โรงแรมทางอินเทอร์เน็ตแล้ว',['gebucht','gepackt','gegessen','geschlafen'],['Ein Hotel bucht man: ich habe gebucht.','โรงแรมต้องจอง: ich habe gebucht']),
+  M('Für eine Reise nach Deutschland brauchst du einen ___ und ein Visum.','Reise','ไปเที่ยวเยอรมนีต้องมี … และวีซ่า',['Pass','Strand','Berg','Koffer'],['Für Reisen ins Ausland braucht man einen Pass.','ไปต่างประเทศต้องมีหนังสือเดินทาง']),
+  M('Abfahrt ↔ ___','Gegenteil','การออกเดินทาง ↔ …',['Ankunft','Reise','Rezeption','Übernachtung'],['Abfahrt = man fährt weg, Ankunft = man kommt an.','Abfahrt = ออกเดินทาง, Ankunft = มาถึง']),
+  M('Was passt nicht?','Natur','คำไหนไม่เข้าพวก',['die Fahrkarte','der Strand','das Meer','der Berg'],['Strand, Meer und Berg sind Natur, die Fahrkarte nicht.','ชายหาด ทะเล และภูเขาเป็นธรรมชาติ แต่ตั๋วไม่ใช่']),
+  M('Der Zug war ___ und kam genau um 9 Uhr an.','Adjektiv','รถไฟ … และมาถึงตอน 9 โมงพอดี',['pünktlich','verspätet','geschlossen','kaputt'],['Genau zur richtigen Zeit = pünktlich.','มาตรงเวลาพอดี = pünktlich'])
+ ]});
+
+WORT.push({level:'A2', id:'weinkaufen', de:'Einkaufen & Geld', th:'การซื้อของและเงิน', icon:'🛍️',
+ intro:['Im Geschäft: Preise, Größen und Bezahlen.','ในร้านค้า ราคา ขนาด และการจ่ายเงิน'],
+ words:[
+  ['das','Geschäft','Geschäfte','ร้านค้า','Das Geschäft öffnet um 10 Uhr.','ร้านเปิด 10 โมง'],
+  ['der','Laden','Läden','ร้านเล็ก ๆ','Der Laden an der Ecke hat alles.','ร้านตรงหัวมุมมีทุกอย่าง'],
+  ['die','Kasse','Kassen','ที่จ่ายเงิน / แคชเชียร์','Bitte zahlen Sie an der Kasse.','กรุณาชำระเงินที่แคชเชียร์'],
+  ['der','Preis','Preise','ราคา','Der Preis ist gut.','ราคาดี'],
+  ['das','Angebot','Angebote','สินค้าราคาพิเศษ / ข้อเสนอ','Die Äpfel sind heute im Angebot.','วันนี้แอปเปิลลดราคา'],
+  ['die','Rechnung','Rechnungen','ใบแจ้งหนี้ / บิล','Die Rechnung, bitte!','เช็กบิลด้วยค่ะ'],
+  ['der','Kassenbon','Kassenbons','ใบเสร็จ','Bitte heben Sie den Kassenbon auf.','กรุณาเก็บใบเสร็จไว้'],
+  ['das','Geld','','เงิน','Ich habe kein Geld dabei.','ฉันไม่ได้พกเงินมา'],
+  ['das','Bargeld','','เงินสด','Viele Deutsche zahlen gern mit Bargeld.','คนเยอรมันหลายคนชอบจ่ายด้วยเงินสด'],
+  ['die','Kreditkarte','Kreditkarten','บัตรเครดิต','Kann ich mit Kreditkarte zahlen?','จ่ายด้วยบัตรเครดิตได้ไหม'],
+  ['die','Größe','Größen','ขนาด / ไซซ์','Welche Größe haben Sie?','คุณใส่ไซซ์อะไร'],
+  ['die','Umkleidekabine','Umkleidekabinen','ห้องลองเสื้อ','Die Umkleidekabine ist dort hinten.','ห้องลองเสื้ออยู่ด้านหลัง'],
+  ['der','Rabatt','Rabatte','ส่วนลด','Heute gibt es 20 Prozent Rabatt.','วันนี้มีส่วนลด 20 เปอร์เซ็นต์'],
+  ['die','Tüte','Tüten','ถุง','Brauchen Sie eine Tüte?','ต้องการถุงไหมคะ'],
+  ['','kosten','','มีราคา','Wie viel kostet das?','อันนี้ราคาเท่าไร'],
+  ['','bezahlen','','จ่ายเงิน','Ich bezahle mit Karte.','ฉันจ่ายด้วยบัตร'],
+  ['','anprobieren','','ลอง (เสื้อผ้า)','Darf ich die Jacke anprobieren?','ขอลองเสื้อแจ็กเก็ตได้ไหม'],
+  ['','umtauschen','','เปลี่ยนสินค้า','Kann ich die Schuhe umtauschen?','เปลี่ยนรองเท้าคู่นี้ได้ไหม'],
+  ['','billig','','ถูก (ราคา)','Auf dem Markt ist Obst billig.','ผลไม้ที่ตลาดราคาถูก'],
+  ['','teuer','','แพง','Das Handy ist zu teuer.','โทรศัพท์เครื่องนี้แพงเกินไป']
+ ],
+ extra:[
+  M('Kann ich mit ___ bezahlen? – Nein, nur bar.','Bezahlen','จ่ายด้วย … ได้ไหม – ไม่ได้ค่ะ รับแต่เงินสด',['Kreditkarte','Tüte','Größe','Kasse'],['„Nur bar“ heißt: keine Karte.','„Nur bar“ แปลว่ารับแต่เงินสด ไม่รับบัตร']),
+  M('Die Hose ist zu klein. Haben Sie eine andere ___?','Einkaufen','กางเกงเล็กไป มี … อื่นไหม',['Größe','Kasse','Rechnung','Tüte'],['Zu klein → man braucht eine andere Größe.','เล็กไป → ต้องการไซซ์อื่น']),
+  M('Darf ich das Kleid ___? – Ja, die Kabine ist dort.','Kleidung','ขอ … ชุดนี้ได้ไหม – ได้ค่ะ ห้องลองอยู่ตรงนั้น',['anprobieren','bezahlen','umtauschen','kosten'],['In der Kabine probiert man Kleidung an.','ในห้องลองเสื้อเราลองเสื้อผ้า (anprobieren)']),
+  M('Wie viel ___ die Schuhe?','Preis','รองเท้าคู่นี้ … เท่าไร',['kosten','bezahlen','kaufen','brauchen'],['Nach dem Preis fragt man: Wie viel kostet / kosten …?','ถามราคา: Wie viel kostet / kosten …?']),
+  M('billig ↔ ___','Gegenteil','ถูก ↔ …',['teuer','klein','neu','schön'],['Das Gegenteil von billig ist teuer.','ตรงข้ามกับ billig (ถูก) คือ teuer (แพง)']),
+  M('Was passt nicht?','Einkaufen','คำไหนไม่เข้าพวก',['das Bett','die Kasse','der Preis','der Rabatt'],['Kasse, Preis und Rabatt gehören zum Einkaufen.','Kasse, Preis และ Rabatt เกี่ยวกับการซื้อของ แต่เตียงไม่ใช่'])
+ ]});
+
+WORT.push({level:'A2', id:'wfreizeit', de:'Freizeit & Hobbys', th:'เวลาว่างและงานอดิเรก', icon:'🎸',
+ intro:['Was machst du in deiner Freizeit? Hobbys, Sport und Ausflüge.','คุณทำอะไรในเวลาว่าง งานอดิเรก กีฬา และการไปเที่ยว'],
+ words:[
+  ['die','Freizeit','','เวลาว่าง','In meiner Freizeit lese ich gern.','ในเวลาว่างฉันชอบอ่านหนังสือ'],
+  ['das','Hobby','Hobbys','งานอดิเรก','Mein Hobby ist Kochen.','งานอดิเรกของฉันคือการทำอาหาร'],
+  ['der','Sport','','กีฬา','Ich mache dreimal pro Woche Sport.','ฉันออกกำลังกายสัปดาห์ละสามครั้ง'],
+  ['der','Verein','Vereine','ชมรม / สโมสร','Ich spiele Fußball in einem Verein.','ฉันเล่นฟุตบอลในสโมสรแห่งหนึ่ง'],
+  ['das','Konzert','Konzerte','คอนเสิร์ต','Am Samstag gehen wir ins Konzert.','วันเสาร์เราจะไปดูคอนเสิร์ต'],
+  ['das','Kino','Kinos','โรงภาพยนตร์','Gehen wir heute Abend ins Kino?','คืนนี้ไปดูหนังกันไหม'],
+  ['das','Museum','Museen','พิพิธภัณฑ์','Das Museum ist montags geschlossen.','พิพิธภัณฑ์ปิดวันจันทร์'],
+  ['das','Theater','Theater','โรงละคร','Im Theater spielen sie ein Stück von Goethe.','ที่โรงละครกำลังแสดงละครของเกอเธ่'],
+  ['die','Ausstellung','Ausstellungen','นิทรรศการ','Die Ausstellung ist sehr interessant.','นิทรรศการน่าสนใจมาก'],
+  ['das','Spiel','Spiele','เกม / การแข่งขัน','Das Spiel beginnt um 20 Uhr.','การแข่งขันเริ่มสองทุ่ม'],
+  ['der','Ausflug','Ausflüge','ทริปสั้น ๆ / การไปเที่ยวนอกสถานที่','Am Sonntag machen wir einen Ausflug.','วันอาทิตย์เราจะไปเที่ยวกัน'],
+  ['das','Fitnessstudio','Fitnessstudios','ฟิตเนส','Nach der Arbeit gehe ich ins Fitnessstudio.','หลังเลิกงานฉันไปฟิตเนส'],
+  ['das','Schwimmbad','Schwimmbäder','สระว่ายน้ำ','Im Sommer gehen wir ins Schwimmbad.','หน้าร้อนเราไปสระว่ายน้ำ'],
+  ['','wandern','','เดินป่า / เดินเขา','Wir wandern gern in den Bergen.','เราชอบเดินเขา'],
+  ['','joggen','','วิ่งจ็อกกิ้ง','Ich jogge jeden Morgen im Park.','ฉันวิ่งจ็อกกิ้งในสวนสาธารณะทุกเช้า'],
+  ['','schwimmen','','ว่ายน้ำ','Kannst du schwimmen?','เธอว่ายน้ำเป็นไหม'],
+  ['','tanzen','','เต้นรำ','Sie tanzt sehr gut.','เธอเต้นเก่งมาก'],
+  ['','fotografieren','','ถ่ายรูป','Er fotografiert gern Tiere.','เขาชอบถ่ายรูปสัตว์'],
+  ['','sammeln','','สะสม','Mein Opa sammelt Briefmarken.','คุณปู่ของฉันสะสมแสตมป์'],
+  ['','sich treffen','','นัดเจอกัน','Wir treffen uns um 7 vor dem Kino.','เรานัดเจอกันหนึ่งทุ่มหน้าโรงหนัง']
+ ],
+ extra:[
+  M('Am Wochenende ___ wir auf einen Berg.','Freizeit','สุดสัปดาห์เรา … ขึ้นภูเขา',['wandern','schwimmen','sammeln','tanzen'],['Auf einen Berg geht man zu Fuß: wandern.','ขึ้นภูเขาด้วยการเดิน = wandern']),
+  M('Ich spiele Fußball in einem ___.','Sport','ฉันเล่นฟุตบอลใน …',['Verein','Museum','Kino','Konzert'],['Mannschaftssport spielt man oft in einem Verein.','กีฬาประเภททีมมักเล่นในสโมสร (Verein)']),
+  M('Ich ___ Briefmarken. Ich habe schon 500 Stück.','Hobby','ฉัน … แสตมป์ ตอนนี้มี 500 ดวงแล้ว',['sammle','tanze','jogge','wandere'],['Viele Dinge haben wollen = sammeln.','เก็บของชนิดเดียวกันไว้เยอะ ๆ = sammeln (สะสม)']),
+  M('Im ___ sehen wir einen neuen Film.','Ort','เราดูหนังเรื่องใหม่ที่ …',['Kino','Schwimmbad','Fitnessstudio','Verein'],['Filme sieht man im Kino.','ดูหนังที่โรงภาพยนตร์']),
+  M('Was passt nicht?','Veranstaltungen','คำไหนไม่เข้าพวก',['der Kassenbon','das Konzert','das Theater','die Ausstellung'],['Konzert, Theater und Ausstellung besucht man in der Freizeit.','คอนเสิร์ต ละคร และนิทรรศการเป็นกิจกรรมยามว่าง แต่ใบเสร็จไม่ใช่']),
+  M('Was machst du in deiner ___? – Ich lese gern.','Freizeit','เธอทำอะไรใน … – ฉันชอบอ่านหนังสือ',['Freizeit','Ausstellung','Mannschaft','Rechnung'],['Hobbys macht man in der Freizeit.','งานอดิเรกทำในเวลาว่าง'])
+ ]});
+
+WORT.push({level:'A2', id:'wwetter', de:'Wetter & Jahreszeiten', th:'สภาพอากาศและฤดูกาล', icon:'⛅',
+ intro:['Wie ist das Wetter? Wörter für Wetter, Temperatur und Jahreszeiten.','อากาศเป็นอย่างไร คำศัพท์เกี่ยวกับสภาพอากาศ อุณหภูมิ และฤดูกาล'],
+ words:[
+  ['das','Wetter','','สภาพอากาศ','Wie ist das Wetter heute?','วันนี้อากาศเป็นอย่างไร'],
+  ['die','Sonne','','ดวงอาทิตย์ / แดด','Die Sonne scheint.','แดดออก'],
+  ['der','Regen','','ฝน','Bei Regen bleiben wir zu Hause.','ถ้าฝนตกเราจะอยู่บ้าน'],
+  ['der','Schnee','','หิมะ','Im Winter gibt es oft Schnee.','หน้าหนาวหิมะตกบ่อย'],
+  ['der','Wind','Winde','ลม','Heute ist starker Wind.','วันนี้ลมแรง'],
+  ['die','Wolke','Wolken','เมฆ','Am Himmel sind keine Wolken.','บนท้องฟ้าไม่มีเมฆเลย'],
+  ['das','Gewitter','Gewitter','พายุฝนฟ้าคะนอง','Am Abend gibt es ein Gewitter.','ตอนเย็นจะมีพายุฝนฟ้าคะนอง'],
+  ['die','Temperatur','Temperaturen','อุณหภูมิ','Die Temperatur liegt bei 30 Grad.','อุณหภูมิประมาณ 30 องศา'],
+  ['der','Grad','','องศา','Es sind minus fünf Grad.','อุณหภูมิลบห้าองศา'],
+  ['der','Frühling','','ฤดูใบไม้ผลิ','Im Frühling blühen die Blumen.','ฤดูใบไม้ผลิดอกไม้บาน'],
+  ['der','Sommer','Sommer','ฤดูร้อน','Der Sommer in Deutschland ist kurz.','ฤดูร้อนที่เยอรมนีสั้น'],
+  ['der','Herbst','','ฤดูใบไม้ร่วง','Im Herbst werden die Blätter bunt.','ฤดูใบไม้ร่วงใบไม้เปลี่ยนสี'],
+  ['der','Winter','','ฤดูหนาว','Der Winter ist kalt und dunkel.','ฤดูหนาวทั้งหนาวและมืด'],
+  ['die','Jahreszeit','Jahreszeiten','ฤดูกาล','Welche Jahreszeit magst du am liebsten?','เธอชอบฤดูไหนที่สุด'],
+  ['die','Regenzeit','Regenzeiten','ฤดูฝน','In Thailand beginnt die Regenzeit im Mai.','ที่ประเทศไทยฤดูฝนเริ่มเดือนพฤษภาคม'],
+  ['','regnen','','ฝนตก','Es regnet schon den ganzen Tag.','ฝนตกมาทั้งวันแล้ว'],
+  ['','sonnig','','แดดจ้า','Morgen wird es sonnig.','พรุ่งนี้แดดจะออก'],
+  ['','bewölkt','','มีเมฆมาก','Heute ist es bewölkt.','วันนี้มีเมฆมาก'],
+  ['','heiß','','ร้อน','Im April ist es in Bangkok sehr heiß.','เดือนเมษายนกรุงเทพฯ ร้อนมาก'],
+  ['','kalt','','หนาว / เย็น','Zieh dich warm an, es ist kalt!','แต่งตัวให้อุ่นนะ อากาศหนาว']
+ ],
+ extra:[
+  M('Im Winter liegt in Deutschland oft ___.','Wetter','หน้าหนาวที่เยอรมนีมักมี … ปกคลุม',['Schnee','Sonne','Wolke','Gewitter'],['Im Winter liegt Schnee.','หน้าหนาวมีหิมะปกคลุม']),
+  M('Nimm einen Regenschirm mit! Es ___.','Wetter','เอาร่มไปด้วยนะ ฝน …',['regnet','lacht','schläft','kocht'],['Regenschirm → es regnet.','ร่ม → ฝนตก (es regnet)']),
+  M('Heute sind es 35 ___. Es ist sehr heiß.','Temperatur','วันนี้ 35 … ร้อนมาก',['Grad','Wolken','Winde','Winter'],['Temperatur misst man in Grad.','อุณหภูมิวัดเป็นองศา (Grad)']),
+  M('Frühling, Sommer, Herbst und Winter sind die vier ___.','Jahr','ฤดูใบไม้ผลิ ฤดูร้อน ฤดูใบไม้ร่วง และฤดูหนาว คือ … ทั้งสี่',['Jahreszeiten','Temperaturen','Gewitter','Regenzeiten'],['Das Jahr hat vier Jahreszeiten.','หนึ่งปีมีสี่ฤดู (Jahreszeiten)']),
+  M('heiß ↔ ___','Gegenteil','ร้อน ↔ …',['kalt','sonnig','bewölkt','nass'],['Das Gegenteil von heiß ist kalt.','ตรงข้ามกับร้อนคือหนาว']),
+  M('Der Himmel ist grau, es gibt viele Wolken. Es ist ___.','Wetter','ท้องฟ้าสีเทา มีเมฆเยอะ อากาศ …',['bewölkt','sonnig','wolkenlos','klar'],['Viele Wolken = bewölkt.','มีเมฆเยอะ = bewölkt'])
+ ]});
+
+WORT.push({level:'A2', id:'wfeste', de:'Feste & Feiern', th:'เทศกาลและงานเลี้ยง', icon:'🎉',
+ intro:['Geburtstag, Hochzeit, Weihnachten: Wörter zum Feiern.','วันเกิด งานแต่งงาน คริสต์มาส คำศัพท์เกี่ยวกับการเฉลิมฉลอง'],
+ words:[
+  ['das','Fest','Feste','งานเฉลิมฉลอง / เทศกาล','Songkran ist ein großes Fest in Thailand.','สงกรานต์เป็นเทศกาลใหญ่ของไทย'],
+  ['die','Feier','Feiern','งานเลี้ยง','Die Feier beginnt um 18 Uhr.','งานเลี้ยงเริ่มหกโมงเย็น'],
+  ['die','Party','Partys','ปาร์ตี้','Kommst du zu meiner Party?','เธอจะมางานปาร์ตี้ของฉันไหม'],
+  ['der','Geburtstag','Geburtstage','วันเกิด','Wann hast du Geburtstag?','วันเกิดของเธอคือวันไหน'],
+  ['die','Hochzeit','Hochzeiten','งานแต่งงาน','Die Hochzeit ist im Juni.','งานแต่งงานจัดเดือนมิถุนายน'],
+  ['der','Weihnachtsbaum','Weihnachtsbäume','ต้นคริสต์มาส','Wir schmücken den Weihnachtsbaum.','เราตกแต่งต้นคริสต์มาสกัน'],
+  ['das','Feuerwerk','Feuerwerke','ดอกไม้ไฟ','An Silvester gibt es ein Feuerwerk.','คืนวันสิ้นปีมีดอกไม้ไฟ'],
+  ['das','Geschenk','Geschenke','ของขวัญ','Das Geschenk ist für dich.','ของขวัญชิ้นนี้ให้เธอ'],
+  ['der','Gast','Gäste','แขก','Wir haben zwanzig Gäste eingeladen.','เราเชิญแขกยี่สิบคน'],
+  ['die','Einladung','Einladungen','คำเชิญ / บัตรเชิญ','Danke für die Einladung!','ขอบคุณสำหรับคำเชิญ'],
+  ['die','Torte','Torten','เค้ก (ก้อนใหญ่)','Die Torte hat drei Etagen.','เค้กก้อนนี้มีสามชั้น'],
+  ['die','Kerze','Kerzen','เทียน','Auf dem Kuchen sind zehn Kerzen.','บนเค้กมีเทียนสิบเล่ม'],
+  ['der','Glückwunsch','Glückwünsche','คำอวยพร','Viele Glückwünsche zur Hochzeit!','ขออวยพรให้คู่บ่าวสาวมีความสุข'],
+  ['die','Tradition','Traditionen','ประเพณี','Das ist eine alte Tradition.','นี่เป็นประเพณีเก่าแก่'],
+  ['','feiern','','ฉลอง','Wir feiern Silvester bei Freunden.','เราฉลองวันสิ้นปีที่บ้านเพื่อน'],
+  ['','einladen','','เชิญ','Ich lade dich zum Essen ein.','ฉันขอเชิญเธอไปกินข้าว'],
+  ['','schenken','','ให้ของขวัญ','Was schenkst du deiner Mutter?','เธอจะให้อะไรแม่เป็นของขวัญ'],
+  ['','gratulieren','','แสดงความยินดี','Ich gratuliere dir zum Geburtstag!','สุขสันต์วันเกิดนะ'],
+  ['','Herzlichen Glückwunsch!','','ยินดีด้วย / สุขสันต์','Herzlichen Glückwunsch zum Geburtstag!','สุขสันต์วันเกิด!'],
+  ['','Frohe Weihnachten!','','สุขสันต์วันคริสต์มาส','Frohe Weihnachten und ein gutes neues Jahr!','สุขสันต์วันคริสต์มาสและสวัสดีปีใหม่']
+ ],
+ extra:[
+  M('Ich ___ dir zum Geburtstag!','Verb','ฉัน … เธอในวันเกิด',['gratuliere','schenke','feiere','lade'],['jemandem zum Geburtstag gratulieren.','แสดงความยินดีในวันเกิด: jemandem zum Geburtstag gratulieren']),
+  M('Wir ___ meinen Geburtstag am Samstag.','Verb','เรา … วันเกิดของฉันวันเสาร์',['feiern','schenken','gratulieren','einladen'],['Einen Geburtstag feiert man.','วันเกิดใช้กริยา feiern (ฉลอง)']),
+  M('Auf der Torte sind 30 ___.','Fest','บนเค้กมี … 30 เล่ม',['Kerzen','Gäste','Geschenke','Einladungen'],['Auf der Geburtstagstorte stehen Kerzen.','บนเค้กวันเกิดมีเทียน']),
+  M('Zu meiner Hochzeit kommen 200 ___.','Fest','งานแต่งงานของฉันมี … มา 200 คน',['Gäste','Kerzen','Torten','Feuerwerke'],['Menschen auf einer Feier sind Gäste.','คนที่มาร่วมงานเรียกว่าแขก (Gäste)']),
+  M('Was passt nicht?','Feste','คำไหนไม่เข้าพวก',['die Apotheke','die Hochzeit','der Geburtstag','die Party'],['Hochzeit, Geburtstag und Party sind Feiern.','งานแต่ง วันเกิด และปาร์ตี้เป็นงานเฉลิมฉลอง แต่ร้านขายยาไม่ใช่']),
+  M('Am 31. Dezember um Mitternacht sehen wir ein ___.','Silvester','เที่ยงคืนวันที่ 31 ธันวาคม เราดู …',['Feuerwerk','Gast','Kerze','Einladung'],['An Silvester gibt es ein Feuerwerk.','คืนวันสิ้นปีมีดอกไม้ไฟ'])
+ ]});
+/* ------------------------------- B1 ------------------------------- */
+WORT.push({level:'B1', id:'wumwelt', de:'Umwelt', th:'สิ่งแวดล้อม', icon:'🌱',
+ intro:['Umwelt und Klima: Wie können wir die Natur schützen?','สิ่งแวดล้อมและสภาพภูมิอากาศ เราจะช่วยกันรักษาธรรมชาติได้อย่างไร'],
+ words:[
+  ['die','Umwelt','','สิ่งแวดล้อม','Wir müssen die Umwelt schützen.','เราต้องรักษาสิ่งแวดล้อม'],
+  ['der','Umweltschutz','','การอนุรักษ์สิ่งแวดล้อม','Umweltschutz ist allen wichtig.','การอนุรักษ์สิ่งแวดล้อมสำคัญสำหรับทุกคน'],
+  ['der','Müll','','ขยะ','Bitte wirf den Müll in den Mülleimer.','กรุณาทิ้งขยะลงถังขยะ'],
+  ['die','Mülltrennung','','การแยกขยะ','In Deutschland ist Mülltrennung normal.','ที่เยอรมนีการแยกขยะเป็นเรื่องปกติ'],
+  ['das','Plastik','','พลาสติก','Im Meer schwimmt viel Plastik.','ในทะเลมีพลาสติกลอยอยู่มาก'],
+  ['die','Verpackung','Verpackungen','บรรจุภัณฑ์','Kauf Produkte mit wenig Verpackung.','ซื้อสินค้าที่มีบรรจุภัณฑ์น้อย'],
+  ['die','Energie','','พลังงาน','Sonnenenergie ist sauber.','พลังงานแสงอาทิตย์เป็นพลังงานสะอาด'],
+  ['der','Strom','','ไฟฟ้า','Mach das Licht aus, dann sparst du Strom.','ปิดไฟสิ จะได้ประหยัดไฟ'],
+  ['die','Luft','','อากาศ (ที่หายใจ)','In der Stadt ist die Luft schlecht.','ในเมืองอากาศไม่ดี'],
+  ['die','Luftverschmutzung','','มลพิษทางอากาศ','Die Luftverschmutzung macht viele Menschen krank.','มลพิษทางอากาศทำให้คนป่วยกันมาก'],
+  ['der','Klimawandel','','การเปลี่ยนแปลงสภาพภูมิอากาศ','Der Klimawandel ist ein globales Problem.','การเปลี่ยนแปลงสภาพภูมิอากาศเป็นปัญหาระดับโลก'],
+  ['die','Hitzewelle','Hitzewellen','คลื่นความร้อน','Im Sommer gab es eine lange Hitzewelle.','หน้าร้อนที่ผ่านมามีคลื่นความร้อนยาวนาน'],
+  ['die','Überschwemmung','Überschwemmungen','น้ำท่วม','Nach dem Sturm gab es Überschwemmungen.','หลังพายุเกิดน้ำท่วม'],
+  ['der','Wald','Wälder','ป่า','Der Wald ist wichtig für das Klima.','ป่าสำคัญต่อสภาพภูมิอากาศ'],
+  ['die','Natur','','ธรรมชาติ','Am Wochenende sind wir gern in der Natur.','สุดสัปดาห์เราชอบไปอยู่กับธรรมชาติ'],
+  ['','recyceln','','รีไซเคิล','Glas und Papier kann man recyceln.','แก้วและกระดาษนำไปรีไซเคิลได้'],
+  ['','sparen','','ประหยัด','Wir sollten Wasser sparen.','เราควรประหยัดน้ำ'],
+  ['','verschwenden','','ใช้อย่างสิ้นเปลือง','Man sollte keine Lebensmittel verschwenden.','ไม่ควรทิ้งขว้างอาหาร'],
+  ['','umweltfreundlich','','เป็นมิตรกับสิ่งแวดล้อม','Fahrradfahren ist umweltfreundlich.','การขี่จักรยานเป็นมิตรกับสิ่งแวดล้อม'],
+  ['','schädlich','','เป็นอันตราย','Plastik ist schädlich für Tiere.','พลาสติกเป็นอันตรายต่อสัตว์']
+ ],
+ extra:[
+  M('Wir ___ den Müll: Papier, Plastik und Glas.','Umwelt','เรา … ขยะ: กระดาษ พลาสติก และแก้ว',['trennen','sparen','verschwenden','schützen'],['Müll in Papier, Plastik und Glas teilen = Müll trennen.','แบ่งขยะเป็นกระดาษ พลาสติก แก้ว = Müll trennen (แยกขยะ)']),
+  M('Mach das Licht aus! So kannst du Strom ___.','Umwelt','ปิดไฟสิ แบบนี้เธอจะ … ไฟได้',['sparen','verschwenden','recyceln','trennen'],['Weniger Strom benutzen = Strom sparen.','ใช้ไฟน้อยลง = Strom sparen (ประหยัดไฟ)']),
+  M('Nach dem starken Regen gab es eine ___ in der Stadt.','Natur','หลังฝนตกหนักเกิด … ในเมือง',['Überschwemmung','Hitzewelle','Mülltrennung','Verpackung'],['Sehr viel Regen → Überschwemmung.','ฝนตกหนักมาก → น้ำท่วม (Überschwemmung)']),
+  M('umweltfreundlich ↔ ___','Gegenteil','เป็นมิตรกับสิ่งแวดล้อม ↔ …',['umweltschädlich','umweltbewusst','natürlich','sauber'],['Das Gegenteil von umweltfreundlich ist umweltschädlich.','ตรงข้ามกับ umweltfreundlich คือ umweltschädlich (ทำลายสิ่งแวดล้อม)']),
+  M('Energie ___','Wortpaar','คำกริยาที่ใช้คู่กัน: ประหยัดพลังงาน',['sparen','treffen','stellen','führen'],['Feste Verbindung: Energie sparen.','คำที่ใช้คู่กัน: Energie sparen (ประหยัดพลังงาน)']),
+  M('Zu viel ___ ist schlecht für das Meer: Flaschen, Tüten, Verpackungen.','Umwelt','… มากเกินไปไม่ดีต่อทะเล ทั้งขวด ถุง และบรรจุภัณฑ์',['Plastik','Strom','Wald','Luft'],['Flaschen, Tüten und Verpackungen sind oft aus Plastik.','ขวด ถุง และบรรจุภัณฑ์มักทำจากพลาสติก'])
+ ]});
+
+WORT.push({level:'B1', id:'wmedien', de:'Medien & Internet', th:'สื่อและอินเทอร์เน็ต', icon:'📱',
+ intro:['Nachrichten, soziale Netzwerke und Apps: Wörter für die digitale Welt.','ข่าว โซเชียลมีเดีย และแอป คำศัพท์สำหรับโลกดิจิทัล'],
+ words:[
+  ['die','Medien','pl','สื่อ','Junge Leute nutzen andere Medien als ihre Eltern.','คนรุ่นใหม่ใช้สื่อต่างจากพ่อแม่'],
+  ['das','Internet','','อินเทอร์เน็ต','Ohne Internet kann ich nicht arbeiten.','ถ้าไม่มีอินเทอร์เน็ตฉันทำงานไม่ได้'],
+  ['die','Nachricht','Nachrichten','ข่าว / ข้อความ','Ich habe deine Nachricht bekommen.','ฉันได้รับข้อความของเธอแล้ว'],
+  ['die','Zeitschrift','Zeitschriften','นิตยสาร','Sie liest eine Zeitschrift über Mode.','เธออ่านนิตยสารแฟชั่น'],
+  ['die','Sendung','Sendungen','รายการ (ทีวี / วิทยุ)','Die Sendung läuft jeden Freitag.','รายการนี้ออกอากาศทุกวันศุกร์'],
+  ['das','Fernsehen','','โทรทัศน์ (สื่อ)','Was kommt heute im Fernsehen?','วันนี้ทีวีมีรายการอะไร'],
+  ['die','Werbung','','โฆษณา','Im Internet gibt es viel Werbung.','ในอินเทอร์เน็ตมีโฆษณาเยอะ'],
+  ['das','Netzwerk','Netzwerke','เครือข่าย (โซเชียล)','Viele Jugendliche sind in sozialen Netzwerken aktiv.','วัยรุ่นหลายคนเล่นโซเชียลมีเดีย'],
+  ['der','Beitrag','Beiträge','โพสต์ / บทความ','Ihr Beitrag hat 500 Likes.','โพสต์ของเธอได้ 500 ไลก์'],
+  ['der','Kommentar','Kommentare','ความคิดเห็น (คอมเมนต์)','Unter dem Video stehen viele Kommentare.','ใต้วิดีโอมีคอมเมนต์เยอะ'],
+  ['das','Passwort','Passwörter','รหัสผ่าน','Dein Passwort ist zu kurz.','รหัสผ่านของเธอสั้นเกินไป'],
+  ['die','App','Apps','แอป','Mit dieser App lerne ich Deutsch.','ฉันเรียนภาษาเยอรมันด้วยแอปนี้'],
+  ['der','Bildschirm','Bildschirme','หน้าจอ','Der Bildschirm ist kaputt.','หน้าจอเสีย'],
+  ['die','Datei','Dateien','ไฟล์','Ich schicke dir die Datei per E-Mail.','ฉันจะส่งไฟล์ให้ทางอีเมล'],
+  ['','herunterladen','','ดาวน์โหลด','Du kannst das Programm kostenlos herunterladen.','ดาวน์โหลดโปรแกรมนี้ได้ฟรี'],
+  ['','hochladen','','อัปโหลด','Sie lädt jeden Tag ein Foto hoch.','เธออัปโหลดรูปทุกวัน'],
+  ['','teilen','','แชร์','Kannst du den Link mit mir teilen?','แชร์ลิงก์ให้ฉันหน่อยได้ไหม'],
+  ['','online','','ออนไลน์','Ich bestelle meine Bücher online.','ฉันสั่งซื้อหนังสือทางออนไลน์'],
+  ['','sich informieren','','หาข้อมูล / ติดตามข่าวสาร','Ich informiere mich im Internet über das Wetter.','ฉันหาข้อมูลเรื่องสภาพอากาศทางอินเทอร์เน็ต'],
+  ['','im Internet surfen','','เล่นอินเทอร์เน็ต','Abends surfe ich gern im Internet.','ตอนเย็นฉันชอบเล่นอินเทอร์เน็ต']
+ ],
+ extra:[
+  M('Ich habe mein ___ vergessen und kann mich nicht einloggen.','Internet','ฉันลืม … เลยล็อกอินไม่ได้',['Passwort','Bildschirm','Netzwerk','Sendung'],['Zum Einloggen braucht man ein Passwort.','การล็อกอินต้องใช้รหัสผ่าน']),
+  M('Die App ist kostenlos. Du kannst sie sofort ___.','Internet','แอปนี้ฟรี เธอ … ได้ทันที',['herunterladen','kommentieren','fernsehen','surfen'],['Eine App lädt man herunter.','แอปต้องดาวน์โหลด (herunterladen)']),
+  M('Ich lese jeden Morgen die ___ auf dem Handy.','Medien','ฉันอ่าน … บนมือถือทุกเช้า',['Nachrichten','Passwörter','Bildschirme','Dateien'],['Aktuelle Informationen = Nachrichten.','ข้อมูลข่าวสารล่าสุด = Nachrichten (ข่าว)']),
+  M('Im Fernsehen gibt es zu viel ___. Alle zehn Minuten sieht man Produkte.','Medien','ในทีวีมี … เยอะเกินไป ทุกสิบนาทีจะเห็นสินค้า',['Werbung','Datei','Bildschirm','Medien'],['Produkte im Fernsehen zeigen = Werbung.','การนำเสนอสินค้าในทีวี = Werbung (โฆษณา)']),
+  M('einen Kommentar ___','Wortpaar','คำกริยาที่ใช้คู่กัน: เขียนคอมเมนต์',['schreiben','treffen','stellen','nehmen'],['Feste Verbindung: einen Kommentar schreiben.','คำที่ใช้คู่กัน: einen Kommentar schreiben']),
+  M('herunterladen ↔ ___','Gegenteil','ดาวน์โหลด ↔ …',['hochladen','teilen','speichern','löschen'],['herunterladen = vom Internet holen, hochladen = ins Internet stellen.','herunterladen = ดึงลงมาจากอินเทอร์เน็ต, hochladen = ส่งขึ้นอินเทอร์เน็ต'])
+ ]});
+
+WORT.push({level:'B1', id:'wgefuehle', de:'Beziehungen & Gefühle', th:'ความสัมพันธ์และความรู้สึก', icon:'💞',
+ intro:['Liebe, Streit und Freundschaft: Wörter für Gefühle und Beziehungen.','ความรัก การทะเลาะ และมิตรภาพ คำศัพท์เกี่ยวกับความรู้สึกและความสัมพันธ์'],
+ words:[
+  ['die','Beziehung','Beziehungen','ความสัมพันธ์','Sie haben eine gute Beziehung.','พวกเขามีความสัมพันธ์ที่ดี'],
+  ['die','Liebe','','ความรัก','Liebe auf den ersten Blick gibt es wirklich.','รักแรกพบมีอยู่จริง'],
+  ['das','Gefühl','Gefühle','ความรู้สึก','Ich habe ein gutes Gefühl.','ฉันรู้สึกดี'],
+  ['der','Streit','','การทะเลาะ','Nach dem Streit haben sie nicht miteinander gesprochen.','หลังทะเลาะกันพวกเขาไม่คุยกันเลย'],
+  ['das','Vertrauen','','ความไว้ใจ','Vertrauen ist in einer Beziehung sehr wichtig.','ความไว้ใจสำคัญมากในความสัมพันธ์'],
+  ['die','Eifersucht','','ความหึงหวง','Seine Eifersucht ist ein Problem.','ความหึงหวงของเขาเป็นปัญหา'],
+  ['die','Angst','Ängste','ความกลัว','Ich habe Angst vor Hunden.','ฉันกลัวสุนัข'],
+  ['die','Freude','','ความดีใจ','Vor Freude hat sie geweint.','เธอดีใจจนร้องไห้'],
+  ['die','Trauer','','ความเศร้าโศก','Nach dem Tod ihres Vaters war die Trauer groß.','หลังพ่อเสียชีวิต เธอเศร้าโศกมาก'],
+  ['der','Partner','Partner','คู่ครอง / หุ้นส่วน','Mein Partner und ich wohnen zusammen.','ฉันกับคู่ของฉันอยู่ด้วยกัน'],
+  ['die','Trennung','Trennungen','การเลิกรา / การแยกกัน','Nach der Trennung war er sehr traurig.','หลังเลิกกันเขาเศร้ามาก'],
+  ['','sich verlieben','','ตกหลุมรัก','Sie hat sich im Urlaub verliebt.','เธอตกหลุมรักตอนไปเที่ยว'],
+  ['','sich streiten','','ทะเลาะกัน','Die Kinder streiten sich oft.','เด็ก ๆ ทะเลาะกันบ่อย'],
+  ['','sich versöhnen','','คืนดีกัน','Nach dem Streit haben wir uns versöhnt.','หลังทะเลาะกันเราก็คืนดีกัน'],
+  ['','sich trennen','','เลิกกัน','Sie haben sich nach fünf Jahren getrennt.','พวกเขาเลิกกันหลังจากคบกันห้าปี'],
+  ['','vermissen','','คิดถึง','Ich vermisse meine Familie.','ฉันคิดถึงครอบครัว'],
+  ['','eifersüchtig','','หึง','Er ist eifersüchtig auf ihren Kollegen.','เขาหึงเพื่อนร่วมงานของเธอ'],
+  ['','enttäuscht','','ผิดหวัง','Ich bin enttäuscht von dir.','ฉันผิดหวังในตัวเธอ'],
+  ['','stolz','','ภูมิใจ','Die Eltern sind stolz auf ihre Tochter.','พ่อแม่ภูมิใจในตัวลูกสาว'],
+  ['','nervös','','ประหม่า / ตื่นเต้น','Vor der Prüfung bin ich immer nervös.','ก่อนสอบฉันตื่นเต้นทุกครั้ง']
+ ],
+ extra:[
+  M('Ich ___ meine Familie in Thailand sehr.','Gefühl','ฉัน … ครอบครัวที่ประเทศไทยมาก',['vermisse','verliebe','streite','versöhne'],['Jemanden nicht sehen und traurig sein = vermissen.','ไม่ได้เจอใครแล้วรู้สึกเศร้า = vermissen (คิดถึง)']),
+  M('Nach dem Streit haben sie sich wieder ___.','Beziehung','หลังทะเลาะกัน พวกเขาก็ … อีกครั้ง',['versöhnt','vermisst','gekocht','gewohnt'],['Nach einem Streit wieder gut sein = sich versöhnen.','กลับมาดีกันหลังทะเลาะ = sich versöhnen (คืนดี)']),
+  M('Meine Tochter hat die Prüfung bestanden. Ich bin sehr ___ auf sie.','Gefühl','ลูกสาวฉันสอบผ่าน ฉัน … ในตัวเธอมาก',['stolz','enttäuscht','nervös','traurig'],['stolz auf + Akkusativ.','ภูมิใจใน… = stolz auf + Akkusativ']),
+  M('Er hat sein Versprechen nicht gehalten. Ich bin ___.','Gefühl','เขาไม่รักษาสัญญา ฉัน …',['enttäuscht','stolz','verliebt','glücklich'],['Etwas Gutes erwartet, aber es kam nicht = enttäuscht.','คาดหวังแต่ไม่เป็นอย่างที่หวัง = enttäuscht (ผิดหวัง)']),
+  M('die Freude ↔ ___','Gegenteil','ความดีใจ ↔ …',['die Trauer','die Liebe','das Vertrauen','das Gefühl'],['Das Gegenteil von Freude ist Trauer.','ตรงข้ามกับความดีใจคือความเศร้าโศก']),
+  M('Angst ___ (vor etwas)','Wortpaar','คำกริยาที่ใช้คู่กัน: กลัว (บางสิ่ง)',['haben','treffen','stellen','nehmen'],['Feste Verbindung: Angst haben vor + Dativ.','คำที่ใช้คู่กัน: Angst haben vor + Dativ'])
+ ]});
+
+WORT.push({level:'B1', id:'wschule', de:'Schule & Ausbildung', th:'โรงเรียนและการศึกษา', icon:'🎓',
+ intro:['Prüfungen, Noten und Abschlüsse: Wörter für Schule, Studium und Ausbildung.','การสอบ เกรด และวุฒิการศึกษา คำศัพท์เกี่ยวกับโรงเรียน มหาวิทยาลัย และการฝึกอาชีพ'],
+ words:[
+  ['die','Ausbildung','Ausbildungen','การฝึกอาชีพ','Er macht eine Ausbildung als Koch.','เขากำลังฝึกอาชีพเป็นพ่อครัว'],
+  ['die','Prüfung','Prüfungen','การสอบ','Die Prüfung war sehr schwer.','ข้อสอบยากมาก'],
+  ['das','Zeugnis','Zeugnisse','ใบรับรองผลการเรียน / ใบประกาศ','Am Ende des Schuljahres gibt es Zeugnisse.','ตอนสิ้นปีการศึกษาจะได้รับใบรับรองผลการเรียน'],
+  ['die','Note','Noten','เกรด / คะแนน','Sie hat in Mathe eine gute Note.','เธอได้เกรดดีในวิชาคณิตศาสตร์'],
+  ['das','Fach','Fächer','วิชา','Mein Lieblingsfach ist Biologie.','วิชาที่ฉันชอบที่สุดคือชีววิทยา'],
+  ['der','Unterricht','','การเรียนการสอน','Der Unterricht beginnt um 8 Uhr.','ชั้นเรียนเริ่ม 8 โมง'],
+  ['die','Hausaufgabe','Hausaufgaben','การบ้าน','Hast du die Hausaufgaben gemacht?','เธอทำการบ้านแล้วหรือยัง'],
+  ['der','Abschluss','Abschlüsse','วุฒิการศึกษา','Nach dem Abschluss möchte sie in Deutschland arbeiten.','หลังจบการศึกษาเธออยากทำงานที่เยอรมนี'],
+  ['das','Praktikum','Praktika','การฝึกงาน','Ich mache ein Praktikum bei einer Bank.','ฉันฝึกงานที่ธนาคาร'],
+  ['der','Kurs','Kurse','คอร์ส','Der Deutschkurs dauert drei Monate.','คอร์สภาษาเยอรมันใช้เวลาสามเดือน'],
+  ['das','Semester','Semester','ภาคการศึกษา','Das Semester beginnt im Oktober.','ภาคการศึกษาเริ่มเดือนตุลาคม'],
+  ['die','Bibliothek','Bibliotheken','ห้องสมุด','Ich lerne oft in der Bibliothek.','ฉันมักอ่านหนังสือที่ห้องสมุด'],
+  ['das','Stipendium','Stipendien','ทุนการศึกษา','Sie hat ein Stipendium für Deutschland bekommen.','เธอได้ทุนไปเรียนที่เยอรมนี'],
+  ['die','Klasse','Klassen','ห้องเรียน / ชั้นเรียน','In meiner Klasse sind 25 Schüler.','ห้องของฉันมีนักเรียน 25 คน'],
+  ['','lernen','','เรียน / ท่องจำ','Ich lerne jeden Tag zehn neue Wörter.','ฉันท่องคำศัพท์ใหม่วันละสิบคำ'],
+  ['','bestehen','','สอบผ่าน','Er hat die Prüfung bestanden.','เขาสอบผ่านแล้ว'],
+  ['','durchfallen','','สอบตก','Leider ist sie durchgefallen.','น่าเสียดายที่เธอสอบตก'],
+  ['','sich bewerben','','สมัคร (งาน / เรียน)','Ich bewerbe mich um einen Studienplatz.','ฉันสมัครเข้าเรียนมหาวิทยาลัย'],
+  ['','sich anmelden','','ลงทะเบียน','Hast du dich schon für den Kurs angemeldet?','เธอลงทะเบียนเรียนคอร์สนี้แล้วหรือยัง'],
+  ['','wiederholen','','ทบทวน / ทำซ้ำ','Bitte wiederholen Sie die Wörter zu Hause.','กรุณาทบทวนคำศัพท์ที่บ้าน']
+ ],
+ extra:[
+  M('Ich habe die Prüfung ___! Ich habe 95 Punkte.','Prüfung','ฉัน … การสอบแล้ว! ได้ 95 คะแนน',['bestanden','durchgefallen','angemeldet','wiederholt'],['95 Punkte → bestanden.','ได้ 95 คะแนน → สอบผ่าน (bestanden)']),
+  M('Welches ___ magst du am liebsten? – Mathematik.','Schule','เธอชอบ … ไหนที่สุด – คณิตศาสตร์',['Fach','Zeugnis','Semester','Stipendium'],['Mathematik ist ein Schulfach.','คณิตศาสตร์เป็นวิชาหนึ่ง (Fach)']),
+  M('Er bekommt ein ___ und muss keine Studiengebühren bezahlen.','Studium','เขาได้ … เลยไม่ต้องจ่ายค่าเล่าเรียน',['Stipendium','Praktikum','Zeugnis','Fach'],['Geld für das Studium = Stipendium.','เงินช่วยเหลือสำหรับการเรียน = Stipendium (ทุนการศึกษา)']),
+  M('In Deutschland ist 1 die beste ___ und 6 die schlechteste.','Schule','ที่เยอรมนี 1 คือ … ที่ดีที่สุด และ 6 แย่ที่สุด',['Note','Klasse','Prüfung','Fach'],['In der Schule bekommt man Noten von 1 bis 6.','ที่โรงเรียนเยอรมันให้เกรด 1 ถึง 6']),
+  M('bestehen ↔ ___','Gegenteil','สอบผ่าน ↔ …',['durchfallen','lernen','wiederholen','sich anmelden'],['Das Gegenteil von bestehen ist durchfallen.','ตรงข้ามกับ bestehen (สอบผ่าน) คือ durchfallen (สอบตก)']),
+  M('Hausaufgaben ___','Wortpaar','คำกริยาที่ใช้คู่กัน: ทำการบ้าน',['machen','treffen','stellen','führen'],['Feste Verbindung: Hausaufgaben machen.','คำที่ใช้คู่กัน: Hausaufgaben machen'])
+ ]});
+
+WORT.push({level:'B1', id:'wnachbarn', de:'Wohnen & Nachbarn', th:'การอยู่อาศัยและเพื่อนบ้าน', icon:'🏢',
+ intro:['Mietvertrag, Hausordnung und Nachbarn: Wörter für das Wohnen in Deutschland.','สัญญาเช่า กฎอาคาร และเพื่อนบ้าน คำศัพท์สำหรับการอยู่อาศัยในเยอรมนี'],
+ words:[
+  ['der','Nachbar','Nachbarn','เพื่อนบ้าน (ผู้ชาย)','Unser Nachbar ist sehr freundlich.','เพื่อนบ้านของเราใจดีมาก'],
+  ['die','Nachbarin','Nachbarinnen','เพื่อนบ้าน (ผู้หญิง)','Die Nachbarin gießt unsere Blumen.','เพื่อนบ้านช่วยรดน้ำดอกไม้ให้เรา'],
+  ['der','Vermieter','Vermieter','เจ้าของห้องเช่า','Der Vermieter repariert die Heizung.','เจ้าของห้องเช่าซ่อมเครื่องทำความร้อน'],
+  ['der','Mieter','Mieter','ผู้เช่า','Im Haus wohnen zehn Mieter.','ในอาคารนี้มีผู้เช่าสิบคน'],
+  ['der','Mietvertrag','Mietverträge','สัญญาเช่า','Lies den Mietvertrag genau!','อ่านสัญญาเช่าให้ละเอียดนะ'],
+  ['die','Kaution','Kautionen','เงินมัดจำ','Die Kaution beträgt drei Monatsmieten.','เงินมัดจำเท่ากับค่าเช่าสามเดือน'],
+  ['die','Nebenkosten','pl','ค่าใช้จ่ายเพิ่มเติม (น้ำ ไฟ ความร้อน ฯลฯ)','Die Nebenkosten sind in der Miete enthalten.','ค่าน้ำค่าไฟรวมอยู่ในค่าเช่าแล้ว'],
+  ['die','Hausordnung','Hausordnungen','กฎของอาคาร','Die Hausordnung hängt im Treppenhaus.','กฎของอาคารติดอยู่ที่บันไดส่วนกลาง'],
+  ['der','Lärm','','เสียงดังรบกวน','Der Lärm von der Straße stört mich.','เสียงดังจากถนนรบกวนฉัน'],
+  ['die','Ruhe','','ความเงียบสงบ','Ab 22 Uhr ist Ruhe im Haus.','หลังสี่ทุ่มในอาคารต้องเงียบ'],
+  ['das','Treppenhaus','Treppenhäuser','บันไดส่วนกลาง','Im Treppenhaus darf man nicht rauchen.','ห้ามสูบบุหรี่ที่บันไดส่วนกลาง'],
+  ['der','Aufzug','Aufzüge','ลิฟต์','Der Aufzug ist leider kaputt.','น่าเสียดายที่ลิฟต์เสีย'],
+  ['der','Hausmeister','Hausmeister','ผู้ดูแลอาคาร','Der Hausmeister kümmert sich um den Garten.','ผู้ดูแลอาคารดูแลสวน'],
+  ['der','Umzug','Umzüge','การย้ายบ้าน','Der Umzug war sehr anstrengend.','การย้ายบ้านเหนื่อยมาก'],
+  ['die','Wohngemeinschaft','Wohngemeinschaften','การเช่าบ้านอยู่ร่วมกัน (WG)','Ich wohne in einer Wohngemeinschaft mit drei Studenten.','ฉันอยู่บ้านเช่าร่วมกับนักศึกษาอีกสามคน'],
+  ['','umziehen','','ย้ายบ้าน','Nächsten Monat ziehen wir nach Köln um.','เดือนหน้าเราจะย้ายไปเมืองโคโลญ'],
+  ['','sich beschweren','','ร้องเรียน','Die Nachbarn haben sich über den Lärm beschwert.','เพื่อนบ้านร้องเรียนเรื่องเสียงดัง'],
+  ['','renovieren','','ปรับปรุง (บ้าน)','Wir renovieren das Bad.','เรากำลังปรับปรุงห้องน้ำ'],
+  ['','möbliert','','มีเฟอร์นิเจอร์พร้อม','Das Zimmer ist möbliert.','ห้องนี้มีเฟอร์นิเจอร์พร้อม'],
+  ['','laut','','เสียงดัง','Die Musik ist zu laut.','เพลงเสียงดังเกินไป']
+ ],
+ extra:[
+  M('Die Nachbarn feiern jede Nacht. Ich will mich beim Vermieter ___.','Wohnen','เพื่อนบ้านจัดปาร์ตี้ทุกคืน ฉันจะ … กับเจ้าของห้อง',['beschweren','umziehen','renovieren','freuen'],['Wenn etwas stört, beschwert man sich.','เมื่อถูกรบกวนก็ร้องเรียน (sich beschweren)']),
+  M('Die Wohnung kostet 600 Euro Miete plus 150 Euro ___.','Miete','ค่าเช่า 600 ยูโร บวก … อีก 150 ยูโร',['Nebenkosten','Hausordnung','Treppenhaus','Ruhe'],['Wasser, Heizung und Müll kosten extra: Nebenkosten.','ค่าน้ำ ความร้อน และขยะคิดแยก เรียกว่า Nebenkosten']),
+  M('Nach der Hausordnung ist von 22 bis 6 Uhr ___.','Hausordnung','ตามกฎอาคาร ตั้งแต่สี่ทุ่มถึงหกโมงเช้าต้อง …',['Ruhe','Lärm','Umzug','Kaution'],['In der Nacht ist Ruhe: kein Lärm.','กลางคืนต้องเงียบ ห้ามส่งเสียงดัง']),
+  M('Der ___ ist kaputt. Wir müssen die Treppe nehmen.','Haus','… เสีย เราต้องเดินขึ้นบันได',['Aufzug','Mieter','Vermieter','Mietvertrag'],['Ohne Aufzug nimmt man die Treppe.','ถ้าไม่มีลิฟต์ก็ต้องเดินบันได']),
+  M('laut ↔ ___','Gegenteil','เสียงดัง ↔ …',['leise','möbliert','teuer','hell'],['Das Gegenteil von laut ist leise.','ตรงข้ามกับ laut (เสียงดัง) คือ leise (เบา)']),
+  M('Bevor du einziehst, musst du den ___ unterschreiben.','Miete','ก่อนย้ายเข้า เธอต้องเซ็น …',['Mietvertrag','Hausmeister','Aufzug','Lärm'],['Einen Vertrag unterschreibt man.','สัญญาต้องเซ็น (unterschreiben)'])
+ ]});
+
+WORT.push({level:'B1', id:'wernaehrung', de:'Gesundheit & Ernährung', th:'สุขภาพและโภชนาการ', icon:'🥗',
+ intro:['Krankheiten, Arztbesuch und gesunde Ernährung.','โรคภัย การไปหาหมอ และการกินเพื่อสุขภาพ'],
+ words:[
+  ['die','Ernährung','','โภชนาการ / การกิน','Eine gesunde Ernährung ist wichtig.','การกินอาหารที่ดีต่อสุขภาพเป็นสิ่งสำคัญ'],
+  ['die','Krankheit','Krankheiten','โรค','Diabetes ist eine häufige Krankheit.','เบาหวานเป็นโรคที่พบบ่อย'],
+  ['die','Erkältung','Erkältungen','หวัด','Ich habe eine starke Erkältung.','ฉันเป็นหวัดหนัก'],
+  ['die','Grippe','','ไข้หวัดใหญ่','Sie liegt mit Grippe im Bett.','เธอเป็นไข้หวัดใหญ่นอนซมอยู่บนเตียง'],
+  ['die','Allergie','Allergien','ภูมิแพ้','Ich habe eine Allergie gegen Nüsse.','ฉันแพ้ถั่ว'],
+  ['der','Schmerz','Schmerzen','ความเจ็บปวด','Haben Sie Schmerzen?','คุณมีอาการเจ็บปวดไหม'],
+  ['das','Rezept','Rezepte','ใบสั่งยา / สูตรอาหาร','Für dieses Medikament brauchen Sie ein Rezept.','ยานี้ต้องมีใบสั่งยา'],
+  ['die','Versicherung','Versicherungen','ประกัน','Die Versicherung bezahlt den Arzt.','ประกันจ่ายค่าหมอให้'],
+  ['die','Krankmeldung','Krankmeldungen','ใบรับรองแพทย์ (ลาป่วย)','Ich schicke meinem Chef die Krankmeldung.','ฉันส่งใบรับรองแพทย์ให้หัวหน้า'],
+  ['die','Diät','Diäten','การควบคุมอาหาร','Seit Januar mache ich eine Diät.','ฉันควบคุมอาหารตั้งแต่เดือนมกราคม'],
+  ['das','Vitamin','Vitamine','วิตามิน','Orangen haben viel Vitamin C.','ส้มมีวิตามินซีมาก'],
+  ['der','Zucker','','น้ำตาล','Ich trinke Kaffee ohne Zucker.','ฉันดื่มกาแฟไม่ใส่น้ำตาล'],
+  ['die','Bewegung','','การออกกำลังกาย / การเคลื่อนไหว','Viel Bewegung hält fit.','การเคลื่อนไหวร่างกายมาก ๆ ทำให้แข็งแรง'],
+  ['das','Gewicht','','น้ำหนัก','Er achtet auf sein Gewicht.','เขาระวังเรื่องน้ำหนัก'],
+  ['','abnehmen','','ลดน้ำหนัก','Ich habe drei Kilo abgenommen.','ฉันน้ำหนักลดไปสามกิโล'],
+  ['','zunehmen','','น้ำหนักขึ้น','Im Urlaub habe ich zugenommen.','ตอนไปเที่ยวน้ำหนักฉันขึ้น'],
+  ['','sich ernähren','','กินอาหาร (ดูแลเรื่องอาหาร)','Sie ernährt sich vegetarisch.','เธอกินมังสวิรัติ'],
+  ['','sich erholen','','พักฟื้น / พักผ่อน','Du musst dich nach der Grippe gut erholen.','หลังเป็นไข้หวัดใหญ่ เธอต้องพักฟื้นให้ดี'],
+  ['','vegetarisch','','มังสวิรัติ','Gibt es auch ein vegetarisches Gericht?','มีอาหารมังสวิรัติไหม'],
+  ['','ungesund','','ไม่ดีต่อสุขภาพ','Fast Food ist ungesund.','อาหารฟาสต์ฟู้ดไม่ดีต่อสุขภาพ']
+ ],
+ extra:[
+  M('Ich esse keine Erdnüsse. Ich habe eine ___.','Gesundheit','ฉันไม่กินถั่วลิสง ฉันมี …',['Allergie','Versicherung','Diät','Bewegung'],['Bestimmtes Essen macht krank → Allergie.','อาหารบางอย่างทำให้มีอาการ → Allergie (ภูมิแพ้)']),
+  M('Der Arzt schreibt mir ein ___ für die Apotheke.','Arzt','หมอเขียน … ให้ฉันเอาไปร้านขายยา',['Rezept','Vitamin','Gewicht','Zucker'],['Mit dem Rezept bekommt man Medikamente in der Apotheke.','ใช้ใบสั่งยารับยาที่ร้านขายยา']),
+  M('Ich möchte fünf Kilo ___.','Gewicht','ฉันอยาก … ห้ากิโล',['abnehmen','erholen','ernähren','erkälten'],['Weniger Gewicht = abnehmen.','น้ำหนักน้อยลง = abnehmen (ลดน้ำหนัก)']),
+  M('Ich bin krank. Mein Chef braucht eine ___.','Arbeit','ฉันป่วย หัวหน้าต้องการ …',['Krankmeldung','Ernährung','Bewegung','Diät'],['Wenn man krank ist, braucht der Chef eine Krankmeldung.','เมื่อป่วย หัวหน้าต้องการใบรับรองแพทย์']),
+  M('abnehmen ↔ ___','Gegenteil','ลดน้ำหนัก ↔ …',['zunehmen','sich erholen','sich ernähren','essen'],['Das Gegenteil von abnehmen ist zunehmen.','ตรงข้ามกับ abnehmen (น้ำหนักลด) คือ zunehmen (น้ำหนักขึ้น)']),
+  M('eine Diät ___','Wortpaar','คำกริยาที่ใช้คู่กัน: ควบคุมอาหาร',['machen','treffen','stellen','bringen'],['Feste Verbindung: eine Diät machen.','คำที่ใช้คู่กัน: eine Diät machen'])
+ ]});
+/* ------------------------------- B2 ------------------------------- */
+WORT.push({level:'B2', id:'wbewerbung', de:'Arbeitswelt & Bewerbung', th:'โลกการทำงานและการสมัครงาน', icon:'📄',
+ intro:['Lebenslauf, Vorstellungsgespräch und Gehalt: Wörter für die Jobsuche.','ประวัติย่อ การสัมภาษณ์งาน และเงินเดือน คำศัพท์สำหรับการหางาน'],
+ words:[
+  ['die','Bewerbung','Bewerbungen','ใบสมัครงาน','Ich habe zehn Bewerbungen geschrieben.','ฉันเขียนใบสมัครงานไปสิบฉบับ'],
+  ['der','Lebenslauf','Lebensläufe','ประวัติย่อ (CV)','Ein Lebenslauf sollte nicht länger als zwei Seiten sein.','ประวัติย่อไม่ควรยาวเกินสองหน้า'],
+  ['das','Anschreiben','Anschreiben','จดหมายสมัครงาน','Im Anschreiben erklären Sie, warum Sie die Stelle wollen.','ในจดหมายสมัครงานคุณต้องอธิบายว่าทำไมอยากได้ตำแหน่งนี้'],
+  ['das','Vorstellungsgespräch','Vorstellungsgespräche','การสัมภาษณ์งาน','Morgen habe ich ein Vorstellungsgespräch.','พรุ่งนี้ฉันมีสัมภาษณ์งาน'],
+  ['die','Stellenanzeige','Stellenanzeigen','ประกาศรับสมัครงาน','Ich habe die Stellenanzeige im Internet gefunden.','ฉันเจอประกาศรับสมัครงานทางอินเทอร์เน็ต'],
+  ['die','Qualifikation','Qualifikationen','คุณสมบัติ','Welche Qualifikationen haben Sie?','คุณมีคุณสมบัติอะไรบ้าง'],
+  ['die','Berufserfahrung','','ประสบการณ์ทำงาน','Sie hat fünf Jahre Berufserfahrung.','เธอมีประสบการณ์ทำงานห้าปี'],
+  ['die','Stärke','Stärken','จุดแข็ง','Was sind Ihre Stärken?','จุดแข็งของคุณคืออะไร'],
+  ['die','Schwäche','Schwächen','จุดอ่อน','Ungeduld ist meine größte Schwäche.','ความใจร้อนเป็นจุดอ่อนที่ใหญ่ที่สุดของฉัน'],
+  ['das','Gehalt','Gehälter','เงินเดือน','Das Gehalt wird am Monatsende überwiesen.','เงินเดือนจะโอนเข้าตอนสิ้นเดือน'],
+  ['die','Probezeit','Probezeiten','ช่วงทดลองงาน','Die Probezeit dauert sechs Monate.','ช่วงทดลองงานใช้เวลาหกเดือน'],
+  ['die','Weiterbildung','Weiterbildungen','การอบรมเพิ่มเติม','Die Firma bezahlt die Weiterbildung.','บริษัทออกค่าอบรมเพิ่มเติมให้'],
+  ['die','Beförderung','Beförderungen','การเลื่อนตำแหน่ง','Nach zwei Jahren bekam er eine Beförderung.','หลังจากสองปีเขาได้เลื่อนตำแหน่ง'],
+  ['die','Kündigungsfrist','Kündigungsfristen','ระยะเวลาแจ้งลาออกล่วงหน้า','Die Kündigungsfrist beträgt drei Monate.','ต้องแจ้งลาออกล่วงหน้าสามเดือน'],
+  ['der','Arbeitgeber','Arbeitgeber','นายจ้าง','Mein Arbeitgeber ist sehr fair.','นายจ้างของฉันยุติธรรมมาก'],
+  ['der','Arbeitnehmer','Arbeitnehmer','ลูกจ้าง','Arbeitnehmer haben Anspruch auf Urlaub.','ลูกจ้างมีสิทธิ์ลาพักร้อน'],
+  ['','belastbar','','ทนต่อแรงกดดันได้','Wir suchen einen belastbaren Mitarbeiter.','เรากำลังหาพนักงานที่ทนต่อแรงกดดันได้'],
+  ['','teamfähig','','ทำงานเป็นทีมได้ดี','Sie ist kommunikativ und teamfähig.','เธอสื่อสารเก่งและทำงานเป็นทีมได้ดี'],
+  ['','sich bewerben um','','สมัคร (ตำแหน่ง)','Ich bewerbe mich um die Stelle als Buchhalterin.','ฉันสมัครตำแหน่งพนักงานบัญชี'],
+  ['','eine Stelle antreten','','เริ่มงานใหม่','Er tritt die neue Stelle am 1. März an.','เขาจะเริ่มงานใหม่วันที่ 1 มีนาคม']
+ ],
+ extra:[
+  M('Ich ___ mich um die Stelle als Ingenieur.','Bewerbung','ฉัน … ตำแหน่งวิศวกร',['bewerbe','stelle','trete','kündige'],['sich bewerben um + Akkusativ.','สมัครตำแหน่ง = sich bewerben um + Akkusativ']),
+  M('In den ersten sechs Monaten ist ___; man kann schneller kündigen.','Arbeitsvertrag','หกเดือนแรกเป็น … จึงลาออกหรือเลิกจ้างได้เร็วกว่า',['Probezeit','Beförderung','Weiterbildung','Berufserfahrung'],['Die ersten Monate im neuen Job = Probezeit.','ช่วงแรกของงานใหม่ = Probezeit (ทดลองงาน)']),
+  M('Nach drei Jahren bekam sie eine ___ zur Abteilungsleiterin.','Karriere','หลังจากสามปี เธอได้ … เป็นหัวหน้าแผนก',['Beförderung','Bewerbung','Kündigungsfrist','Probezeit'],['Eine höhere Position bekommen = Beförderung.','ได้ตำแหน่งสูงขึ้น = Beförderung (เลื่อนตำแหน่ง)']),
+  M('die Stärke ↔ ___','Gegenteil','จุดแข็ง ↔ …',['die Schwäche','die Qualifikation','die Erfahrung','die Leistung'],['Das Gegenteil von Stärke ist Schwäche.','ตรงข้ามกับจุดแข็งคือจุดอ่อน']),
+  M('ein Vorstellungsgespräch ___','Wortpaar','คำกริยาที่ใช้คู่กัน: สัมภาษณ์งาน',['führen','stellen','treffen','nehmen'],['Feste Verbindung: ein Gespräch führen.','คำที่ใช้คู่กัน: ein (Vorstellungs-)Gespräch führen']),
+  M('Wer gut mit anderen zusammenarbeitet, ist ___.','Eigenschaft','คนที่ทำงานร่วมกับผู้อื่นได้ดีคือคนที่ …',['teamfähig','belastbar','arbeitslos','selbstständig'],['Gut im Team arbeiten = teamfähig.','ทำงานเป็นทีมได้ดี = teamfähig'])
+ ]});
+
+WORT.push({level:'B2', id:'wgesellschaft', de:'Gesellschaft', th:'สังคม', icon:'🤝',
+ intro:['Zusammenleben, Gerechtigkeit und Politik: Wörter für gesellschaftliche Themen.','การอยู่ร่วมกัน ความยุติธรรม และการเมือง คำศัพท์เกี่ยวกับประเด็นทางสังคม'],
+ words:[
+  ['die','Gesellschaft','Gesellschaften','สังคม','Die Gesellschaft wird immer älter.','สังคมกำลังกลายเป็นสังคมผู้สูงอายุมากขึ้นเรื่อย ๆ'],
+  ['die','Bevölkerung','','ประชากร','Die Bevölkerung in den Städten wächst.','ประชากรในเมืองเพิ่มขึ้น'],
+  ['die','Generation','Generationen','รุ่น / เจเนอเรชัน','Die junge Generation denkt anders.','คนรุ่นใหม่คิดต่างออกไป'],
+  ['die','Gleichberechtigung','','ความเท่าเทียมทางสิทธิ','Gleichberechtigung von Männern und Frauen ist wichtig.','ความเท่าเทียมทางสิทธิระหว่างชายและหญิงเป็นเรื่องสำคัญ'],
+  ['die','Integration','','การปรับตัวเข้ากับสังคม','Sprachkurse helfen bei der Integration.','คอร์สภาษาช่วยในการปรับตัวเข้ากับสังคม'],
+  ['die','Einwanderung','','การอพยพเข้าเมือง','Deutschland braucht Einwanderung.','เยอรมนีต้องการผู้อพยพเข้าเมือง'],
+  ['die','Armut','','ความยากจน','Armut ist ein großes Problem.','ความยากจนเป็นปัญหาใหญ่'],
+  ['der','Wohlstand','','ความมั่งคั่ง / ความเป็นอยู่ที่ดี','Der Wohlstand ist ungleich verteilt.','ความมั่งคั่งกระจายไม่เท่าเทียมกัน'],
+  ['die','Arbeitslosigkeit','','การว่างงาน','Die Arbeitslosigkeit ist gesunken.','อัตราการว่างงานลดลง'],
+  ['das','Vorurteil','Vorurteile','อคติ','Wir müssen gegen Vorurteile kämpfen.','เราต้องต่อสู้กับอคติ'],
+  ['die','Toleranz','','การยอมรับความแตกต่าง','Toleranz ist die Basis für ein friedliches Zusammenleben.','การยอมรับความแตกต่างเป็นพื้นฐานของการอยู่ร่วมกันอย่างสงบสุข'],
+  ['das','Ehrenamt','Ehrenämter','งานอาสาสมัคร','Viele Deutsche haben ein Ehrenamt.','คนเยอรมันจำนวนมากทำงานอาสาสมัคร'],
+  ['die','Wahl','Wahlen','การเลือกตั้ง','Die nächste Wahl ist im Herbst.','การเลือกตั้งครั้งหน้าจะมีขึ้นในฤดูใบไม้ร่วง'],
+  ['die','Demokratie','Demokratien','ประชาธิปไตย','In einer Demokratie wählt das Volk.','ในระบอบประชาธิปไตย ประชาชนเป็นผู้เลือก'],
+  ['die','Meinung','Meinungen','ความคิดเห็น','Meiner Meinung nach ist das richtig.','ในความเห็นของฉัน เรื่องนี้ถูกต้อง'],
+  ['die','Herausforderung','Herausforderungen','ความท้าทาย','Der Klimawandel ist eine große Herausforderung.','การเปลี่ยนแปลงสภาพภูมิอากาศเป็นความท้าทายครั้งใหญ่'],
+  ['','benachteiligt','','ด้อยโอกาส / เสียเปรียบ','Kinder aus armen Familien sind oft benachteiligt.','เด็กจากครอบครัวยากจนมักด้อยโอกาส'],
+  ['','sich engagieren','','อุทิศตน / มีส่วนร่วมเพื่อส่วนรวม','Sie engagiert sich für Flüchtlinge.','เธออุทิศตนช่วยเหลือผู้ลี้ภัย'],
+  ['','diskutieren','','อภิปราย / ถกเถียง','Wir diskutieren über das Thema Rente.','เรากำลังอภิปรายเรื่องเงินบำนาญ'],
+  ['','gerecht','','ยุติธรรม','Das System ist nicht gerecht.','ระบบนี้ไม่ยุติธรรม']
+ ],
+ extra:[
+  M('Sie ___ sich ehrenamtlich in einem Tierheim.','Ehrenamt','เธอ … เป็นอาสาสมัครที่สถานสงเคราะห์สัตว์',['engagiert','diskutiert','bewirbt','beschwert'],['Freiwillig helfen = sich engagieren.','ช่วยเหลือด้วยความสมัครใจ = sich engagieren']),
+  M('Frauen und Männer sollen die gleichen Rechte haben. Das nennt man ___.','Gesellschaft','ผู้หญิงและผู้ชายควรมีสิทธิเท่ากัน เรียกว่า …',['Gleichberechtigung','Einwanderung','Arbeitslosigkeit','Bevölkerung'],['Gleiche Rechte = Gleichberechtigung.','สิทธิเท่าเทียมกัน = Gleichberechtigung']),
+  M('Man sollte Menschen nicht nach ___ beurteilen.','Gesellschaft','ไม่ควรตัดสินคนจาก …',['Vorurteilen','Wahlen','Generationen','Demokratien'],['Ein Urteil ohne Wissen = Vorurteil.','การตัดสินโดยไม่รู้จริง = Vorurteil (อคติ)']),
+  M('die Armut ↔ ___','Gegenteil','ความยากจน ↔ …',['der Wohlstand','die Toleranz','die Integration','die Gesellschaft'],['Das Gegenteil von Armut ist Wohlstand.','ตรงข้ามกับความยากจนคือความมั่งคั่ง']),
+  M('eine Meinung ___','Wortpaar','คำกริยาที่ใช้คู่กัน: ยืนยันความคิดเห็น',['vertreten','treffen','leisten','stellen'],['Feste Verbindung: eine Meinung vertreten.','คำที่ใช้คู่กัน: eine Meinung vertreten (ยืนหยัดในความเห็น)']),
+  M('gerecht ↔ ___','Gegenteil','ยุติธรรม ↔ …',['ungerecht','tolerant','demokratisch','sozial'],['Das Gegenteil von gerecht ist ungerecht.','ตรงข้ามกับ gerecht คือ ungerecht (ไม่ยุติธรรม)'])
+ ]});
+
+WORT.push({level:'B2', id:'wwirtschaft', de:'Wirtschaft & Konsum', th:'เศรษฐกิจและการบริโภค', icon:'📈',
+ intro:['Unternehmen, Preise und Verbraucher: Wörter für Wirtschaftsthemen.','บริษัท ราคา และผู้บริโภค คำศัพท์เกี่ยวกับเศรษฐกิจ'],
+ words:[
+  ['die','Wirtschaft','','เศรษฐกิจ','Die Wirtschaft wächst langsam.','เศรษฐกิจเติบโตช้า'],
+  ['der','Konsum','','การบริโภค','Der Konsum ist im Dezember am höchsten.','การบริโภคสูงที่สุดในเดือนธันวาคม'],
+  ['der','Verbraucher','Verbraucher','ผู้บริโภค','Verbraucher achten immer mehr auf den Preis.','ผู้บริโภคใส่ใจเรื่องราคามากขึ้นเรื่อย ๆ'],
+  ['das','Unternehmen','Unternehmen','บริษัท / องค์กรธุรกิจ','Das Unternehmen hat 500 Mitarbeiter.','บริษัทนี้มีพนักงาน 500 คน'],
+  ['der','Umsatz','Umsätze','ยอดขาย','Der Umsatz ist um zehn Prozent gestiegen.','ยอดขายเพิ่มขึ้นสิบเปอร์เซ็นต์'],
+  ['der','Gewinn','Gewinne','กำไร','Die Firma macht einen hohen Gewinn.','บริษัททำกำไรได้สูง'],
+  ['der','Verlust','Verluste','การขาดทุน','Letztes Jahr gab es einen Verlust.','ปีที่แล้วขาดทุน'],
+  ['die','Steuer','Steuern','ภาษี','Jeder Arbeitnehmer zahlt Steuern.','ลูกจ้างทุกคนต้องเสียภาษี'],
+  ['die','Inflation','','เงินเฟ้อ','Die Inflation macht alles teurer.','เงินเฟ้อทำให้ทุกอย่างแพงขึ้น'],
+  ['der','Kredit','Kredite','สินเชื่อ / เงินกู้','Für das Haus brauchen wir einen Kredit.','เราต้องกู้เงินเพื่อซื้อบ้าน'],
+  ['die','Schulden','pl','หนี้สิน','Er hat hohe Schulden.','เขามีหนี้สินสูง'],
+  ['die','Nachfrage','','ความต้องการซื้อ (อุปสงค์)','Die Nachfrage nach E-Autos steigt.','ความต้องการรถยนต์ไฟฟ้าเพิ่มขึ้น'],
+  ['der','Markt','Märkte','ตลาด','Das Produkt ist neu auf dem Markt.','สินค้านี้เพิ่งออกสู่ตลาด'],
+  ['die','Marke','Marken','แบรนด์ / ยี่ห้อ','Welche Marke ist dein Handy?','โทรศัพท์ของเธอยี่ห้ออะไร'],
+  ['die','Lieferung','Lieferungen','การจัดส่ง','Die Lieferung dauert drei Tage.','การจัดส่งใช้เวลาสามวัน'],
+  ['die','Reklamation','Reklamationen','การร้องเรียนสินค้า / การเคลม','Wir haben Ihre Reklamation erhalten.','เราได้รับคำร้องเรียนของคุณแล้ว'],
+  ['','investieren','','ลงทุน','Das Unternehmen investiert in neue Technik.','บริษัทลงทุนในเทคโนโลยีใหม่'],
+  ['','sinken','','ลดลง','Die Preise für Benzin sind gesunken.','ราคาน้ำมันลดลงแล้ว'],
+  ['','steigen','','เพิ่มขึ้น','Die Mieten steigen jedes Jahr.','ค่าเช่าเพิ่มขึ้นทุกปี'],
+  ['','nachhaltig','','ยั่งยืน','Immer mehr Menschen kaufen nachhaltige Produkte.','คนซื้อสินค้าที่ยั่งยืนมากขึ้นเรื่อย ๆ']
+ ],
+ extra:[
+  M('Die Preise ___ jedes Jahr. Alles wird teurer.','Wirtschaft','ราคา … ทุกปี ทุกอย่างแพงขึ้น',['steigen','sinken','investieren','liefern'],['teurer werden = Preise steigen.','แพงขึ้น = ราคาเพิ่มขึ้น (steigen)']),
+  M('Die Firma hat dieses Jahr keinen Gewinn gemacht, sondern ___.','Wirtschaft','ปีนี้บริษัทไม่ได้กำไร แต่ …',['Verlust','Umsatz','Kredit','Konsum'],['Das Gegenteil von Gewinn ist Verlust.','ตรงข้ามกับกำไรคือขาดทุน (Verlust)']),
+  M('Das Produkt war kaputt. Ich habe eine ___ geschrieben.','Konsum','สินค้าเสีย ฉันเลยเขียน …',['Reklamation','Lieferung','Inflation','Nachfrage'],['Beschwerde über ein kaputtes Produkt = Reklamation.','การร้องเรียนเรื่องสินค้าเสีย = Reklamation']),
+  M('steigen ↔ ___','Gegenteil','เพิ่มขึ้น ↔ …',['sinken','investieren','kaufen','liefern'],['Das Gegenteil von steigen ist sinken.','ตรงข้ามกับ steigen (เพิ่มขึ้น) คือ sinken (ลดลง)']),
+  M('Steuern ___','Wortpaar','คำกริยาที่ใช้คู่กัน: เสียภาษี',['zahlen','treffen','führen','stellen'],['Feste Verbindung: Steuern zahlen.','คำที่ใช้คู่กัน: Steuern zahlen']),
+  M('Wenn viele Leute ein Produkt kaufen wollen, ist die ___ hoch.','Markt','ถ้าคนจำนวนมากอยากซื้อสินค้า … ก็สูง',['Nachfrage','Inflation','Marke','Lieferung'],['Viele wollen kaufen = hohe Nachfrage.','คนอยากซื้อมาก = อุปสงค์ (Nachfrage) สูง'])
+ ]});
+
+WORT.push({level:'B2', id:'wtechnik', de:'Wissenschaft & Technik', th:'วิทยาศาสตร์และเทคโนโลยี', icon:'🔬',
+ intro:['Forschung, Erfindungen und Digitalisierung: Wörter für Wissenschaft und Technik.','การวิจัย สิ่งประดิษฐ์ และดิจิทัล คำศัพท์เกี่ยวกับวิทยาศาสตร์และเทคโนโลยี'],
+ words:[
+  ['die','Wissenschaft','Wissenschaften','วิทยาศาสตร์','Die Wissenschaft macht große Fortschritte.','วิทยาศาสตร์ก้าวหน้าไปมาก'],
+  ['die','Forschung','Forschungen','การวิจัย','Sie arbeitet in der Forschung.','เธอทำงานด้านการวิจัย'],
+  ['die','Erfindung','Erfindungen','สิ่งประดิษฐ์','Das Internet ist eine wichtige Erfindung.','อินเทอร์เน็ตเป็นสิ่งประดิษฐ์ที่สำคัญ'],
+  ['die','Entwicklung','Entwicklungen','การพัฒนา','Die Entwicklung des Medikaments dauerte zehn Jahre.','การพัฒนายานี้ใช้เวลาสิบปี'],
+  ['der','Fortschritt','Fortschritte','ความก้าวหน้า','Du machst große Fortschritte im Deutschen.','ภาษาเยอรมันของเธอก้าวหน้าไปมาก'],
+  ['die','Technologie','Technologien','เทคโนโลยี','Neue Technologien verändern die Arbeitswelt.','เทคโนโลยีใหม่ ๆ เปลี่ยนแปลงโลกการทำงาน'],
+  ['die','künstliche Intelligenz','','ปัญญาประดิษฐ์ (AI)','Künstliche Intelligenz kann Texte übersetzen.','ปัญญาประดิษฐ์แปลข้อความได้'],
+  ['das','Experiment','Experimente','การทดลอง','Das Experiment war erfolgreich.','การทดลองประสบความสำเร็จ'],
+  ['das','Ergebnis','Ergebnisse','ผลลัพธ์','Die Ergebnisse sind überraschend.','ผลลัพธ์น่าประหลาดใจ'],
+  ['die','Studie','Studien','งานวิจัย / การศึกษา','Eine neue Studie zeigt, dass Schlaf wichtig ist.','งานวิจัยใหม่ชี้ว่าการนอนเป็นสิ่งสำคัญ'],
+  ['der','Datenschutz','','การคุ้มครองข้อมูลส่วนบุคคล','Datenschutz ist in Europa sehr streng.','การคุ้มครองข้อมูลส่วนบุคคลในยุโรปเข้มงวดมาก'],
+  ['die','Daten','pl','ข้อมูล','Die App speichert keine persönlichen Daten.','แอปนี้ไม่เก็บข้อมูลส่วนตัว'],
+  ['das','Gerät','Geräte','อุปกรณ์','Das Gerät ist einfach zu bedienen.','อุปกรณ์นี้ใช้งานง่าย'],
+  ['der','Nachteil','Nachteile','ข้อเสีย','Ein Nachteil ist der hohe Preis.','ข้อเสียคือราคาสูง'],
+  ['der','Vorteil','Vorteile','ข้อดี','Ein großer Vorteil ist die Geschwindigkeit.','ข้อดีที่สำคัญคือความเร็ว'],
+  ['','erfinden','','ประดิษฐ์','Wer hat das Telefon erfunden?','ใครเป็นผู้ประดิษฐ์โทรศัพท์'],
+  ['','entwickeln','','พัฒนา','Die Firma entwickelt eine neue App.','บริษัทกำลังพัฒนาแอปใหม่'],
+  ['','forschen','','วิจัย','Die Universität forscht an neuen Medikamenten.','มหาวิทยาลัยกำลังวิจัยยาตัวใหม่'],
+  ['','digital','','ดิจิทัล','Die Schule wird immer digitaler.','โรงเรียนเป็นดิจิทัลมากขึ้นเรื่อย ๆ'],
+  ['','zuverlässig','','เชื่อถือได้','Das Gerät ist sehr zuverlässig.','อุปกรณ์นี้เชื่อถือได้มาก']
+ ],
+ extra:[
+  M('Die ___ zeigt, dass Kinder zu viel Zeit am Handy verbringen.','Wissenschaft','… แสดงให้เห็นว่าเด็ก ๆ ใช้เวลากับมือถือมากเกินไป',['Studie','Erfindung','Datenschutz','Fortschritt'],['Eine wissenschaftliche Untersuchung = Studie.','การสำรวจทางวิทยาศาสตร์ = Studie (งานวิจัย)']),
+  M('Wer hat das Telefon ___?','Technik','ใคร … โทรศัพท์',['erfunden','geforscht','zuverlässig','digital'],['Etwas ganz Neues machen = erfinden.','สร้างสิ่งใหม่ที่ไม่เคยมีมาก่อน = erfinden (ประดิษฐ์)']),
+  M('der Vorteil ↔ ___','Gegenteil','ข้อดี ↔ …',['der Nachteil','der Fortschritt','das Ergebnis','das Gerät'],['Das Gegenteil von Vorteil ist Nachteil.','ตรงข้ามกับข้อดีคือข้อเสีย']),
+  M('ein Experiment ___','Wortpaar','คำกริยาที่ใช้คู่กัน: ทำการทดลอง',['durchführen','treffen','stellen','halten'],['Feste Verbindung: ein Experiment durchführen.','คำที่ใช้คู่กัน: ein Experiment durchführen']),
+  M('Mein altes Auto springt immer an. Es ist sehr ___.','Eigenschaft','รถเก่าของฉันสตาร์ทติดทุกครั้ง มัน … มาก',['zuverlässig','digital','künstlich','wissenschaftlich'],['Funktioniert immer = zuverlässig.','ใช้งานได้เสมอ = zuverlässig (เชื่อถือได้)']),
+  M('Persönliche Daten müssen geschützt werden. Das regelt der ___.','Internet','ข้อมูลส่วนบุคคลต้องได้รับการปกป้อง เรื่องนี้กำหนดโดย …',['Datenschutz','Fortschritt','Nachteil','Vorteil'],['Daten schützen = Datenschutz.','การปกป้องข้อมูล = Datenschutz'])
+ ]});
+
+WORT.push({level:'B2', id:'wnvv', de:'Nomen-Verb-Verbindungen', th:'คำนามที่ใช้คู่กับกริยา', icon:'🔗',
+ intro:['Feste Verbindungen aus Nomen und Verb. Man muss sie als Ganzes lernen.','คำนามกับกริยาที่ใช้คู่กันตายตัว ต้องจำเป็นวลีทั้งวลี'],
+ words:[
+  ['','eine Entscheidung treffen','','ตัดสินใจ','Wir müssen bald eine Entscheidung treffen.','เราต้องตัดสินใจเร็ว ๆ นี้'],
+  ['','eine Frage stellen','','ถามคำถาม','Darf ich Ihnen eine Frage stellen?','ขอถามคำถามหนึ่งข้อได้ไหมคะ'],
+  ['','einen Antrag stellen','','ยื่นคำร้อง','Ich habe einen Antrag auf ein Visum gestellt.','ฉันยื่นคำร้องขอวีซ่าแล้ว'],
+  ['','Kritik üben','','วิจารณ์','Die Opposition übt Kritik an der Regierung.','ฝ่ายค้านวิจารณ์รัฐบาล'],
+  ['','Rücksicht nehmen auf','','เกรงใจ / คำนึงถึง','Bitte nehmen Sie Rücksicht auf die Nachbarn.','กรุณาเกรงใจเพื่อนบ้านด้วย'],
+  ['','in Anspruch nehmen','','ใช้ (บริการ / สิทธิ์)','Sie können unseren Service kostenlos in Anspruch nehmen.','คุณใช้บริการของเราได้ฟรี'],
+  ['','zur Verfügung stehen','','พร้อมให้ใช้ / พร้อมช่วยเหลือ','Für Fragen stehe ich Ihnen gern zur Verfügung.','หากมีคำถาม ฉันยินดีช่วยเหลือค่ะ'],
+  ['','zur Verfügung stellen','','จัดเตรียมไว้ให้','Die Firma stellt uns einen Laptop zur Verfügung.','บริษัทจัดแล็ปท็อปไว้ให้เรา'],
+  ['','in Frage kommen','','เป็นไปได้ / เข้าข่าย','Dieser Termin kommt für mich nicht in Frage.','วันนัดนี้ไม่สะดวกสำหรับฉันเลย'],
+  ['','zum Ausdruck bringen','','แสดงออก','Er brachte seine Dankbarkeit zum Ausdruck.','เขาแสดงความขอบคุณออกมา'],
+  ['','eine Rolle spielen','','มีบทบาท / มีความสำคัญ','Geld spielt keine Rolle.','เรื่องเงินไม่สำคัญ'],
+  ['','Bescheid sagen','','แจ้งให้ทราบ','Sag mir bitte Bescheid, wenn du ankommst.','ถึงแล้วบอกฉันด้วยนะ'],
+  ['','Abschied nehmen','','ร่ำลา','Am Flughafen nahmen wir Abschied.','เราร่ำลากันที่สนามบิน'],
+  ['','in Kontakt bleiben','','ติดต่อกันต่อไป','Lass uns in Kontakt bleiben!','เราติดต่อกันต่อไปนะ'],
+  ['','einen Vorschlag machen','','เสนอแนะ','Darf ich einen Vorschlag machen?','ขอเสนอความคิดได้ไหม'],
+  ['','eine Rede halten','','กล่าวสุนทรพจน์','Der Bürgermeister hielt eine Rede.','นายกเทศมนตรีกล่าวสุนทรพจน์'],
+  ['','Verantwortung übernehmen','','รับผิดชอบ','Der Chef übernimmt die Verantwortung für den Fehler.','หัวหน้ารับผิดชอบต่อความผิดพลาดนี้'],
+  ['','Maßnahmen ergreifen','','ดำเนินมาตรการ','Die Regierung ergreift Maßnahmen gegen die Inflation.','รัฐบาลดำเนินมาตรการต่อต้านเงินเฟ้อ'],
+  ['','in Kraft treten','','มีผลบังคับใช้','Das Gesetz tritt im Januar in Kraft.','กฎหมายนี้มีผลบังคับใช้ในเดือนมกราคม'],
+  ['','zur Sprache bringen','','ยกขึ้นมาพูด','Ich möchte ein Problem zur Sprache bringen.','ฉันอยากยกปัญหาหนึ่งขึ้นมาพูด']
+ ],
+ extra:[
+  M('eine Entscheidung ___','Wortpaar','คำกริยาที่ใช้คู่กัน: ตัดสินใจ',['treffen','stellen','halten','nehmen'],['Feste Verbindung: eine Entscheidung treffen.','คำที่ใช้คู่กัน: eine Entscheidung treffen']),
+  M('einen Antrag ___','Wortpaar','คำกริยาที่ใช้คู่กัน: ยื่นคำร้อง',['stellen','treffen','halten','führen'],['Feste Verbindung: einen Antrag stellen.','คำที่ใช้คู่กัน: einen Antrag stellen']),
+  M('Bitte nehmen Sie ___ auf die anderen Gäste.','Nomen-Verb','กรุณา … แขกคนอื่น ๆ ด้วย',['Rücksicht','Abschied','Kritik','Bescheid'],['Rücksicht nehmen auf + Akkusativ.','เกรงใจ = Rücksicht nehmen auf + Akkusativ']),
+  M('Gesundheit ___ eine wichtige Rolle.','Nomen-Verb','สุขภาพ … บทบาทสำคัญ',['spielt','macht','stellt','nimmt'],['Feste Verbindung: eine Rolle spielen.','คำที่ใช้คู่กัน: eine Rolle spielen']),
+  M('Das neue Gesetz tritt am 1. Januar in ___.','Nomen-Verb','กฎหมายใหม่มีผล … วันที่ 1 มกราคม',['Kraft','Frage','Kontakt','Anspruch'],['in Kraft treten = gültig werden.','in Kraft treten = เริ่มมีผลบังคับใช้']),
+  M('Sag mir bitte ___, wenn du ankommst.','Nomen-Verb','ถึงแล้ว … ฉันด้วยนะ',['Bescheid','Rücksicht','Abschied','Kritik'],['Bescheid sagen = informieren.','Bescheid sagen = แจ้งให้ทราบ']),
+  M('Der Präsident hat eine lange Rede ___.','Nomen-Verb','ประธานาธิบดี … สุนทรพจน์ยาว',['gehalten','gestellt','getroffen','genommen'],['Feste Verbindung: eine Rede halten.','คำที่ใช้คู่กัน: eine Rede halten'])
+ ]});
+
+WORT.push({level:'B2', id:'wredewendungen', de:'Redewendungen', th:'สำนวนเยอรมัน', icon:'💬',
+ intro:['Typisch deutsche Redewendungen: Die Bedeutung ist oft nicht wörtlich.','สำนวนเยอรมันที่ใช้บ่อย ความหมายมักไม่ตรงตามตัวอักษร'],
+ words:[
+  ['','die Daumen drücken','','เอาใจช่วย','Ich drücke dir für die Prüfung die Daumen!','ฉันเอาใจช่วยเธอในการสอบนะ'],
+  ['','Tomaten auf den Augen haben','','มองไม่เห็นสิ่งที่อยู่ตรงหน้า','Hast du Tomaten auf den Augen? Das Schild ist doch direkt vor dir!','ตาบอดหรือไง ป้ายอยู่ตรงหน้าเธอนั่นแหละ'],
+  ['','ins Fettnäpfchen treten','','พูดหรือทำอะไรเสียมารยาทโดยไม่ตั้งใจ','Mit dieser Frage bin ich voll ins Fettnäpfchen getreten.','ฉันถามคำถามนี้ไปแล้วเสียมารยาทเต็ม ๆ'],
+  ['','den Nagel auf den Kopf treffen','','พูดได้ตรงประเด็น','Mit deiner Antwort hast du den Nagel auf den Kopf getroffen.','คำตอบของเธอตรงประเด็นมาก'],
+  ['','Schwein haben','','โชคดี','Ich habe den letzten Zug bekommen. Da habe ich Schwein gehabt!','ฉันขึ้นรถไฟเที่ยวสุดท้ายทัน โชคดีจริง ๆ'],
+  ['','die Nase voll haben','','เบื่อเต็มทน','Ich habe die Nase voll vom Regen.','ฉันเบื่อฝนเต็มทนแล้ว'],
+  ['','auf dem Schlauch stehen','','คิดไม่ออก / งงไปชั่วขณะ','Kannst du das noch mal erklären? Ich stehe auf dem Schlauch.','อธิบายอีกครั้งได้ไหม ฉันยังงงอยู่'],
+  ['','ein Auge zudrücken','','ทำเป็นไม่เห็น / ยอมปล่อยผ่าน','Der Lehrer hat ein Auge zugedrückt.','ครูยอมปล่อยผ่านให้'],
+  ['','unter vier Augen','','คุยกันตัวต่อตัว','Können wir unter vier Augen sprechen?','เราคุยกันสองคนได้ไหม'],
+  ['','Hals- und Beinbruch!','','ขอให้โชคดี (ก่อนงานสำคัญ)','Morgen ist dein Auftritt? Hals- und Beinbruch!','พรุ่งนี้เธอขึ้นแสดงเหรอ ขอให้โชคดีนะ'],
+  ['','jemandem auf die Nerven gehen','','ทำให้รำคาญ','Der Lärm geht mir auf die Nerven.','เสียงดังทำให้ฉันรำคาญ'],
+  ['','etwas auf die lange Bank schieben','','ผัดวันประกันพรุ่ง','Schieb die Hausaufgaben nicht auf die lange Bank!','อย่าผัดวันประกันพรุ่งเรื่องการบ้านนะ'],
+  ['','kein Blatt vor den Mund nehmen','','พูดตรง ๆ ไม่อ้อมค้อม','Sie nimmt kein Blatt vor den Mund.','เธอพูดตรง ๆ ไม่อ้อมค้อม'],
+  ['','ins Wasser fallen','','ล้มเลิก / ถูกยกเลิก','Das Grillfest fällt wegen des Regens ins Wasser.','งานปาร์ตี้บาร์บีคิวถูกยกเลิกเพราะฝนตก'],
+  ['','Alles in Butter!','','ทุกอย่างเรียบร้อยดี','Keine Sorge, alles in Butter!','ไม่ต้องห่วง ทุกอย่างเรียบร้อยดี'],
+  ['','über den Berg sein','','ผ่านช่วงที่ยากที่สุดไปแล้ว','Nach der Operation ist er jetzt über den Berg.','หลังผ่าตัด ตอนนี้เขาผ่านช่วงวิกฤตไปแล้ว'],
+  ['','die Katze im Sack kaufen','','ซื้อของโดยไม่ได้ดูก่อน','Ich will das Auto erst sehen. Ich kaufe nicht die Katze im Sack.','ฉันขอดูรถก่อน ไม่อยากซื้อโดยไม่ได้ดู'],
+  ['','um den heißen Brei herumreden','','พูดอ้อมค้อม','Red nicht um den heißen Brei herum!','อย่าพูดอ้อมค้อมเลย'],
+  ['','Ich verstehe nur Bahnhof.','','ฉันไม่เข้าใจอะไรเลย','Er spricht so schnell, ich verstehe nur Bahnhof.','เขาพูดเร็วมาก ฉันไม่เข้าใจอะไรเลย'],
+  ['','etwas aus dem Ärmel schütteln','','ทำได้ง่าย ๆ โดยไม่ต้องเตรียม','Die Rede hat sie einfach aus dem Ärmel geschüttelt.','เธอกล่าวสุนทรพจน์ได้สบาย ๆ โดยไม่ต้องเตรียม']
+ ],
+ extra:[
+  M('Morgen ist deine Prüfung? Ich ___ dir die Daumen!','Redewendung','พรุ่งนี้สอบเหรอ ฉัน … ให้นะ (เอาใจช่วย)',['drücke','stelle','gebe','mache'],['Redewendung: jemandem die Daumen drücken.','สำนวน: jemandem die Daumen drücken (เอาใจช่วย)']),
+  M('Das Picknick ist wegen des Regens ins ___ gefallen.','Redewendung','ปิกนิกถูกยกเลิกเพราะฝนตก',['Wasser','Fett','Auge','Gras'],['ins Wasser fallen = nicht stattfinden.','ins Wasser fallen = ไม่ได้จัดขึ้น / ถูกยกเลิก']),
+  M('Ich habe im Lotto gewonnen! Ich habe ___ gehabt.','Redewendung','ฉันถูกลอตเตอรี่! ฉัน … (โชคดี)',['Schwein','Tomaten','Daumen','Nerven'],['Schwein haben = Glück haben.','Schwein haben = โชคดี']),
+  M('Hör auf, um den heißen ___ herumzureden! Sag einfach, was los ist.','Redewendung','เลิกพูดอ้อมค้อมได้แล้ว บอกมาเลยว่าเกิดอะไรขึ้น',['Brei','Kaffee','Tee','Nagel'],['um den heißen Brei herumreden = nicht direkt sagen.','um den heißen Brei herumreden = พูดอ้อมค้อม']),
+  M('Was bedeutet „Ich verstehe nur Bahnhof“?','Bedeutung','สำนวนนี้หมายความว่าอะไร',['Ich verstehe gar nichts.','Ich bin am Bahnhof.','Ich verstehe alles.','Ich fahre mit dem Zug.'],['„Ich verstehe nur Bahnhof“ = Ich verstehe gar nichts.','„Ich verstehe nur Bahnhof“ = ฉันไม่เข้าใจอะไรเลย']),
+  M('Du hast recht. Du hast den Nagel auf den ___ getroffen.','Redewendung','เธอพูดถูก เธอพูดได้ตรงประเด็น',['Kopf','Fuß','Tisch','Daumen'],['den Nagel auf den Kopf treffen = genau das Richtige sagen.','den Nagel auf den Kopf treffen = พูดได้ตรงประเด็น'])
+ ]});
+/* =====================================================================
+   WORTSCHATZ engine: themes as topics, word list, questions,
+   vocabulary level test (#wmix-a1 …), Wortkarten (flashcards)
+   ===================================================================== */
+const wFull = w => w[0] ? w[0] + ' ' + w[1] : w[1];
+const wPlurals = w => (w[2] && w[2] !== 'pl') ? w[2].split('|') : [];
+const WTOPICS = WORT.map(d => ({...d, wort:true, name:d.de, de:'Wortschatz: ' + d.de, desc:d.intro[1],
+  learn(){ return wLearn(this); }, gen(){ return wGen(this); }}));
+const wByLevel = lv => WTOPICS.filter(t => t.level === lv);
+const W_TASK = {trans:'เลือกคำภาษาเยอรมันที่ถูกต้อง (ดู der / die / das ด้วย)', listen:'ฟังแล้วเลือกคำที่ได้ยิน', plural:'พิมพ์รูปพหูพจน์ (Plural)'};
+
+/* ---------- questions made from the word list ---------- */
+/* n wrong options of the same type (noun / not a noun): own theme first, then other themes of the level */
+function wOthers(t, w, n, map = wFull){
+  const fits = x => x !== w && !!x[0] === !!w[0] && wFull(x) !== wFull(w) && x[3] !== w[3];
+  let out = shuffle(t.words.filter(fits)).slice(0, n);
+  if(out.length < n){
+    const more = shuffle(wByLevel(t.level).filter(o => o !== t).flatMap(o => o.words).filter(x => fits(x) && !out.includes(x)));
+    out = out.concat(more.slice(0, n - out.length));
+  }
+  return out.map(map);
+}
+/* Thai → German (nouns: one option has the wrong article) */
+function qTrans(t, w){
+  const a = wFull(w);
+  const o = w[0] ? [a, pick(['der','die','das'].filter(x => x !== w[0])) + ' ' + w[1], ...wOthers(t, w, 2)] : [a, ...wOthers(t, w, 3)];
+  return {kind:'mc', vocab:'trans', s:w[3], hint:'Wie heißt das auf Deutsch?', tr:w[3], a, o:[...new Set(o)], why:[w[4], w[5]]};
+}
+/* listen and choose the word */
+function qListen(t, w){
+  const a = wFull(w);
+  return {kind:'mc', vocab:'listen', s:'', hint:'', tr:w[3], a, o:[a, ...wOthers(t, w, 3)], why:[w[4], w[5]], say:a};
+}
+/* type the plural */
+function qPlural(t, w){
+  const pl = wPlurals(w);
+  return {kind:'type', vocab:'plural', s:`${wFull(w)} → die ___`, hint:'Plural · พหูพจน์', tr:w[3], a:pl[0],
+    alts:[...pl.slice(1), ...pl.map(p => 'die ' + p)],
+    why:[`Plural: ${wFull(w)} → die ${pl.join(' / die ')}.`, `พหูพจน์ของ ${wFull(w)} คือ die ${pl.join(' หรือ die ')}`]};
+}
+/* 10 mixed questions: translate, listen, plural, hand-written (gap, odd one out, opposite, word pairs) */
+function wGen(t, n = 10){
+  const ws = shuffle(t.words), used = new Set();
+  const take = (list, k) => { const out = []; for(const w of list){ if(out.length >= k) break; if(!used.has(w)){ used.add(w); out.push(w); } } return out; };
+  const withPl = ws.filter(w => wPlurals(w).length);
+  const nP = Math.min(2, withPl.length), nL = canSpeak ? 2 : 0, nX = Math.min(3, t.extra.length);
+  const qs = [
+    ...take(withPl, nP).map(w => qPlural(t, w)),
+    ...take(ws, nL).map(w => qListen(t, w)),
+    ...take(ws, n - nP - nL - nX).map(w => qTrans(t, w)),
+    ...shuffle(t.extra).slice(0, nX).map(q => ({...q}))
+  ];
+  return firstNotListen(shuffle(qs));
+}
+/* iPhone plays sound only after a tap, so a listening question never comes first */
+function firstNotListen(qs){
+  const i = qs.findIndex(q => q.vocab !== 'listen');
+  if(i > 0) [qs[0], qs[i]] = [qs[i], qs[0]];
+  return qs;
+}
+/* vocabulary level test: 15 questions from all themes of the level */
+function wMixQuestions(lv){
+  const pools = shuffle(wByLevel(lv)).map(t => t.gen().map(q => ({...q, topic:t.id})));
+  const qs = [];
+  for(let k = 0; qs.length < 15 && k < 5; k++) for(const p of pools){ if(qs.length >= 15) break; if(p[k]) qs.push(p[k]); }
+  return firstNotListen(shuffle(qs));
+}
+
+/* ---------- lesson page: word list ---------- */
+const W_TIP = {
+  A1:['Lerne Nomen immer mit Artikel und Plural: der Tisch, die Tische. Die Farben helfen: der = blau, die = rot, das = grün.',
+      'จำคำนามพร้อม der / die / das และรูปพหูพจน์เสมอ เช่น der Tisch, die Tische สีช่วยให้จำง่าย: der = น้ำเงิน, die = แดง, das = เขียว'],
+  A2:['Lerne jedes Wort mit einem Beispielsatz. Tippe auf 🔊 und sprich den Satz laut nach.',
+      'จำคำศัพท์พร้อมประโยคตัวอย่าง แตะ 🔊 แล้วพูดตามออกเสียงดัง ๆ'],
+  B1:['Achte auf Wörter, die zusammengehören: Müll trennen, Energie sparen, Angst haben vor.',
+      'สังเกตคำที่ใช้คู่กัน เช่น Müll trennen, Energie sparen, Angst haben vor'],
+  B2:['Lerne feste Verbindungen und Redewendungen als Ganzes. Die Bedeutung ist oft nicht wörtlich.',
+      'จำวลีและสำนวนทั้งวลี เพราะความหมายมักไม่ตรงตามตัวอักษร']
+};
+function wLearn(t){
+  const rows = t.words.map(w => {
+    const pl = wPlurals(w);
+    const art = w[0] ? `<b class="g-${w[0]}">${w[0]}</b> ` : '';
+    const plTxt = w[2] === 'pl' ? '<small class="wl-pl">nur Plural · ใช้รูปพหูพจน์เท่านั้น</small>' : pl.length ? `<small class="wl-pl">Pl. die ${esc(pl.join(' / '))}</small>` : '';
+    return `<div class="wl-row">
+      <div class="wl-head">${sayBtn(wFull(w))}<span class="wl-de" lang="de">${art}${esc(w[1])}</span>${plTxt}<span class="wl-th">${esc(w[3])}</span></div>
+      <div class="wl-ex">${sayBtn(w[4])}<span class="de">${esc(w[4])}</span><span class="th">${esc(w[5])}</span></div>
+    </div>`;
+  }).join('');
+  return LEAD(t.intro[0], t.intro[1]) + TIP(...W_TIP[t.level]) + H(`${t.words.length} Wörter`, `คำศัพท์ ${t.words.length} คำ`) + `<div class="wl">${rows}</div>
+    <p class="muted" style="margin-top:14px">ฝึกจำด้วยบัตรคำได้ในเกม <button class="btn ghost" type="button" data-act="wk-open" data-id="${t.id}">🃏 Wortkarten</button></p>`;
+}
+
+/* ---------- home: vocabulary section ---------- */
+function homeWortHTML(){
+  const list = wByLevel(LEVEL);
+  if(!list.length) return '';
+  const lv = LEVELS[LEVEL].h;
+  return `<h2 class="sec-h">📚 Wortschatz ${LEVEL} <span>คำศัพท์</span></h2>
+  <section class="mix wmix">
+    <div><span class="de">Wortschatz-Test ${LEVEL}</span><span>แบบทดสอบคำศัพท์รวมทุกหัวข้อของระดับ ${LEVEL} จำนวน 15 ข้อ</span></div>
+    <div class="wmix-btns">
+      <button class="btn" type="button" data-act="wk-open" data-id="all">🃏 บัตรคำ</button>
+      <button class="btn primary" type="button" data-act="go" data-h="wmix-${lv}">เริ่มทดสอบคำศัพท์ ${IC.next}</button>
+    </div>
+  </section>
+  <section class="grid" aria-label="หัวข้อคำศัพท์ ${LEVEL}">
+    ${list.map(t => { const p = PROG[t.id], best = p ? p.best : 0; return `
+    <article class="card wcard">
+      <div class="card-top"><span>${t.icon} ${t.words.length} คำ</span><span class="chip">Wortschatz</span></div>
+      <h3>${esc(t.name)}</h3>
+      <div class="th">${esc(t.th)}</div>
+      <div class="prog"><div class="bar"><i style="width:${best}%"></i></div><span>${p ? 'สูงสุด ' + best + '%' : 'ยังไม่ได้ฝึก'}</span></div>
+      <div class="card-actions">
+        <button class="btn" type="button" data-act="go" data-h="${t.id}">คำศัพท์</button>
+        <button class="btn primary" type="button" data-act="go" data-h="${t.id}-ueben">ฝึก</button>
+      </div>
+    </article>`; }).join('')}
+  </section>`;
+}
+
 
 /* =====================================================================
    APP
@@ -2581,7 +3641,7 @@ const LEVELS = {
 const LVKEYS = Object.keys(LEVELS);
 const GAME_ROUTES = {}, GACT = {};       /* filled by games.js */
 let onLeave = null;                      /* called when the view changes (stops game timers) */
-const T = id => TOPICS.find(t => t.id === id);
+const T = id => TOPICS.find(t => t.id === id) || WTOPICS.find(t => t.id === id);
 const byLevel = lv => TOPICS.filter(t => t.level === lv);
 const TASK = {article:'เลือก der / die / das', type:'พิมพ์คำตอบ', order:'แตะคำเพื่อเรียงเป็นประโยค', mc:'เลือกคำตอบที่ถูกต้อง'};
 const whyHTML = w => Array.isArray(w) ? P(w[0], w[1]) : `<p>${w}</p>`;
@@ -2607,7 +3667,9 @@ const CODE_ORDER = ['verben','satzbau','artikel','negation','possessiv','akkusat
   'praetkurz','wechselpraep','dativverben','nebensaetze','komparativ','reflexiv','adjektiva2','hoeflich','verbpraep',
   'praeteritum','plusquam','passiv','relativ','adjektivb1','genitiv','konjunktiv','infinitiv','konnektoren',
   'passivb2','passiversatz','konj2vgh','konj1','partizipien','konnektorenb2','futur','ndekl','praepgen',
-  'nominalstil','partattrib','modalsubj','fvg','modalpartikeln','konnektorenc1','alsob','korrelate'];
+  'nominalstil','partattrib','modalsubj','fvg','modalpartikeln','konnektorenc1','alsob','korrelate',
+  'wfamilie','wessen','wwohnung','wkleidung','wstadt','wkoerper','warbeit','wreisen','weinkaufen','wfreizeit','wwetter','wfeste',
+  'wumwelt','wmedien','wgefuehle','wschule','wnachbarn','wernaehrung','wbewerbung','wgesellschaft','wwirtschaft','wtechnik','wnvv','wredewendungen'];
 function makeCode(){
   const body = CODE_ORDER.map(id => { const p = PROG[id]; const n = p ? Math.min(100, p.best) + 1 : 0; return n.toString(36).padStart(2,'0'); }).join('').toUpperCase();
   return 'GT1-' + body.match(/.{1,10}/g).join('-');
@@ -2651,6 +3713,7 @@ let sending = false;
 function topicInfo(id){
   if(T(id)) return {level:T(id).level, topic:T(id).de};
   const m = /^mix-(a1|a2|b1|b2|c1)$/.exec(id); if(m) return {level:m[1].toUpperCase(), topic:'Test ' + m[1].toUpperCase()};
+  const w = /^wmix-(a1|a2|b1|b2)$/.exec(id); if(w) return {level:w[1].toUpperCase(), topic:'Wortschatz-Test ' + w[1].toUpperCase()};
   return null;
 }
 function queueRow(row){
@@ -2718,6 +3781,7 @@ function route(){
   if(GAME_ROUTES[h]) return GAME_ROUTES[h]();
   if((m = h.match(/^(a1|a2|b1|b2|c1)$/))) { LEVEL = m[1].toUpperCase(); store.set('gt-level', LEVEL); return renderHome(); }
   if((m = h.match(/^mix-(a1|a2|b1|b2|c1)$/))) { LEVEL = m[1].toUpperCase(); store.set('gt-level', LEVEL); return startQuiz('mix-'+m[1]); }
+  if((m = h.match(/^wmix-(a1|a2|b1|b2)$/))) { LEVEL = m[1].toUpperCase(); store.set('gt-level', LEVEL); return startQuiz('wmix-'+m[1]); }
   if((m = h.match(/^([a-z0-9]+)(-ueben)?$/)) && T(m[1])) { LEVEL = T(m[1]).level; store.set('gt-level', LEVEL); return m[2] ? startQuiz(m[1]) : renderLearn(m[1]); }
   renderHome();
 }
@@ -2750,7 +3814,7 @@ function renderHome(){
   ${noticeHTML()}
   ${SHEET_URL && !(ME && ME.name) ? nameFormHTML(false) : ''}
   <section class="hero">
-    <h2>ฝึกไวยากรณ์เยอรมันทีละหัวข้อ</h2>
+    <h2>ฝึกไวยากรณ์และคำศัพท์เยอรมันทีละหัวข้อ</h2>
     <p>เลือกระดับ อ่านคำอธิบายภาษาไทยและภาษาเยอรมัน แล้วลงมือฝึกทันที ทุกข้อมีคำอธิบายว่าทำไมจึงถูกหรือผิด ลำดับหัวข้อเรียงตามหนังสือเรียน Menschen, Schritte plus Neu, Sicher! และ Grammatik aktiv</p>
   </section>
   <section class="levels" role="tablist" aria-label="ระดับภาษา">
@@ -2769,6 +3833,7 @@ function renderHome(){
     <button class="btn primary" type="button" data-act="go" data-h="mix-${L.h}">เริ่มทดสอบ ${LEVEL} ${IC.next}</button>
   </section>
   ${homeGamesHTML()}
+  ${wByLevel(LEVEL).length ? `<h2 class="sec-h">📘 Grammatik ${LEVEL} <span>ไวยากรณ์</span></h2>` : ''}
   <section class="grid" aria-label="หัวข้อไวยากรณ์ ${LEVEL}">
     ${list.map((t,i)=>{ const p = PROG[t.id]; const best = p ? p.best : 0; return `
     <article class="card">
@@ -2783,6 +3848,7 @@ function renderHome(){
       </div>
     </article>`; }).join('')}
   </section>
+  ${homeWortHTML()}
   <section class="savebox" aria-labelledby="save-h">
     <b id="save-h">บันทึกและย้ายความคืบหน้า · Fortschritt sichern</b>
     ${SHEET_URL && ME && ME.name ? `<p>ส่งคะแนนให้ครูในชื่อ <b>${esc(ME.name)}</b>${ME.cls ? ' (ห้อง ' + esc(ME.cls) + ')' : ''} · <span id="sync-note" class="muted">${syncText()}</span> <button class="btn ghost" type="button" data-act="edit-me">แก้ไขชื่อ</button></p>` : ''}
@@ -2794,7 +3860,7 @@ function renderHome(){
     <b>สำหรับครู</b>
     <p>ลิงก์สำหรับส่งใน LINE (เปิดใน Safari / Chrome อัตโนมัติ ความคืบหน้าจึงไม่หาย):</p>
     <div class="code-row"><input id="lineurl" type="text" readonly value="${esc(LINE_URL)}" aria-label="ลิงก์สำหรับ LINE"><button class="btn" type="button" data-act="copy-line">คัดลอกลิงก์</button></div>
-    <p>ส่งลิงก์ระดับให้แต่ละชั้นเรียนได้โดยเติมต่อท้ายลิงก์: <code>#a1</code> <code>#a2</code> <code>#b1</code> <code>#b2</code> <code>#c1</code> แบบทดสอบรวม: <code>#mix-a1</code> แต่ละหัวข้อ: <code>#dativ</code> (บทเรียน) หรือ <code>#dativ-ueben</code> (แบบฝึกหัด) เช่น <code>${esc(LINE_URL)}#a2</code></p>
+    <p>ส่งลิงก์ระดับให้แต่ละชั้นเรียนได้โดยเติมต่อท้ายลิงก์: <code>#a1</code> <code>#a2</code> <code>#b1</code> <code>#b2</code> <code>#c1</code> แบบทดสอบรวม: <code>#mix-a1</code> แบบทดสอบคำศัพท์: <code>#wmix-a1</code> บัตรคำ: <code>#wortkarten</code> แต่ละหัวข้อ: <code>#dativ</code> (บทเรียน) หรือ <code>#dativ-ueben</code> (แบบฝึกหัด) เช่น <code>${esc(LINE_URL)}#a2</code></p>
     <p>ปุ่ม <b>ไทย + DE / DE / ไทย</b> ด้านบนใช้เลือกภาษาของคำอธิบาย เหมาะสำหรับนักเรียน B1–C1 ที่อยากอ่านภาษาเยอรมันอย่างเดียว</p>
     <p class="muted">ข้อสอบสุ่มใหม่ทุกครั้ง คะแนนบันทึกไว้ในเบราว์เซอร์ของนักเรียนแต่ละคนเท่านั้น ปุ่มลำโพงใช้เสียงภาษาเยอรมันของอุปกรณ์ (ถ้ามี)</p>
   </section>`;
@@ -2803,10 +3869,10 @@ function renderHome(){
 /* ---- learn ---- */
 function renderLearn(id){
   S = null;
-  const t = T(id), list = byLevel(t.level), i = list.indexOf(t), nxt = list[i+1];
+  const t = T(id), list = t.wort ? wByLevel(t.level) : byLevel(t.level), i = list.indexOf(t), nxt = list[i+1];
   app.innerHTML = `
   <div class="crumb"><button class="btn ghost" type="button" data-act="go" data-h="${LEVELS[t.level].h}">${IC.back} หัวข้อ ${t.level}</button></div>
-  <div class="topic-head"><span class="chip" style="justify-self:start">${t.level} · บทที่ ${i+1}</span><h2>${t.de}</h2><div class="th">${t.th}</div></div>
+  <div class="topic-head"><span class="chip" style="justify-self:start">${t.level} · ${t.wort ? 'Wortschatz ' + t.icon : 'บทที่ ' + (i+1)}</span><h2>${t.de}</h2><div class="th">${t.th}</div></div>
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" aria-selected="true" type="button">เรียน · Lernen</button>
     <button class="tab" role="tab" aria-selected="false" type="button" data-act="go" data-h="${id}-ueben">ฝึก · Üben</button>
@@ -2840,6 +3906,7 @@ function startQuiz(id, list){
   let qs;
   if(list) qs = list;
   else if(id === 'daily') qs = dailyQuestions();
+  else if(id.startsWith('wmix-')) qs = wMixQuestions(id.slice(5).toUpperCase());
   else if(id.startsWith('mix-')){
     const lv = id.slice(4).toUpperCase();
     const pools = shuffle(byLevel(lv)).map(t => genFor(t).map(q => ({...q, topic:t.id})));
@@ -2866,11 +3933,12 @@ function promptHTML(q){
 }
 function quizTitle(){
   if(S.id.startsWith('mix-')) return 'Test ' + S.id.slice(4).toUpperCase();
+  if(S.id.startsWith('wmix-')) return 'Wortschatz-Test ' + S.id.slice(5).toUpperCase();
   if(S.id === 'retry') return 'ทบทวนข้อที่ผิด · Wiederholung';
   if(S.id === 'daily') return dailyTitle();
   return T(S.id).de;
 }
-function quizBack(){ return S.id === 'daily' ? '' : S.id.startsWith('mix-') ? S.id.slice(4) : S.id === 'retry' ? LEVELS[LEVEL].h : S.id; }
+function quizBack(){ return S.id === 'daily' ? '' : S.id.startsWith('mix-') ? S.id.slice(4) : S.id.startsWith('wmix-') ? S.id.slice(5) : S.id === 'retry' ? LEVELS[LEVEL].h : S.id; }
 
 function renderQuiz(){
   const q = S.qs[S.i], n = S.qs.length, t = q.topic ? T(q.topic) : null;
@@ -2888,8 +3956,13 @@ function renderQuiz(){
   }
   else if(q.kind === 'mc'){
     const long = q.opts.some(o => o.length > 22);
-    body = `<div><div class="prompt">${promptHTML(q)}</div>
-      <div class="prompt-sub"><span class="hint">${esc(q.hint)}</span><span class="tr">${esc(q.tr)}</span></div></div>
+    const showTr = !q.vocab || (q.vocab === 'listen' && S.answered);
+    body = q.vocab === 'listen'
+      ? `<div class="listen-box"><button class="listen-btn" type="button" data-act="say" data-t="${esc(q.say)}" aria-label="ฟังอีกครั้ง">🔊</button>
+          <div class="prompt-sub"><span class="hint">แตะลำโพงเพื่อฟังอีกครั้ง · Hör noch einmal</span>${showTr ? `<span class="tr">${esc(q.tr)}</span>` : ''}</div></div>`
+      : `<div><div class="prompt${q.vocab === 'trans' ? ' prompt-th' : ''}">${promptHTML(q)}</div>
+      <div class="prompt-sub"><span class="hint">${esc(q.hint)}</span>${showTr ? `<span class="tr">${esc(q.tr)}</span>` : ''}</div></div>`;
+    body += `
       <div class="opts" ${long?'style="grid-template-columns:1fr"':''}>${q.opts.map((o,i)=>{
         let c = 'opt';
         if(S.answered){ if(o===q.a) c+=' correct'; else if(o===S.last.given) c+=' wrong'; else c+=' dim'; }
@@ -2941,12 +4014,12 @@ function renderQuiz(){
 
   app.innerHTML = `
   <div class="qhead">
-    <div class="crumb"><button class="btn ghost" type="button" data-act="go" data-h="${quizBack()}">${IC.back} ${S.id==='daily' ? 'หน้าหลัก' : S.id.startsWith('mix-')||S.id==='retry' ? 'หัวข้อ '+LEVEL : 'กลับไปบทเรียน'}</button></div>
+    <div class="crumb"><button class="btn ghost" type="button" data-act="go" data-h="${quizBack()}">${IC.back} ${S.id==='daily' ? 'หน้าหลัก' : S.id.startsWith('mix-')||S.id.startsWith('wmix-')||S.id==='retry' ? 'หัวข้อ '+LEVEL : 'กลับไปบทเรียน'}</button></div>
     <div class="qmeta"><span><b>${esc(quizTitle())}</b>${t && S.id!==q.topic ? ' · '+esc(t.de) : ''}</span><span>ข้อ <b>${S.i+1}</b> / ${n} · ถูก <b>${S.score}</b></span></div>
     <div class="progress" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>
   </div>
   <section class="qcard">
-    <div class="task">${TASK[q.kind]}</div>
+    <div class="task">${q.vocab ? W_TASK[q.vocab] : TASK[q.kind]}</div>
     ${body}
     ${fb}
     ${S.answered ? `<div class="row-actions"><span class="muted" style="font-size:.85rem">กด Enter เพื่อไปต่อ</span><button class="btn primary" id="nextBtn" type="button" data-act="next">${S.i+1<n?'ข้อต่อไป':'ดูผลคะแนน'} ${IC.next}</button></div>` : ''}
@@ -2954,6 +4027,7 @@ function renderQuiz(){
 
   if(S.answered) $('#nextBtn').focus();
   else if(q.kind === 'type') $('#ans').focus();
+  else if(q.vocab === 'listen' && canSpeak) speak(q.say, app.querySelector('.listen-btn'));   /* plays right after the tap on "next" */
 }
 
 function answer(ok, given, note=''){
@@ -2992,12 +4066,12 @@ function renderResult(){
   if(S.id !== 'retry' && S.id !== 'daily'){
     saveProg(S.id, pct, true);
     const info = topicInfo(S.id);
-    if(info) queueRow({type: S.id.startsWith('mix-') ? 'ทดสอบรวม' : 'ฝึก', level:info.level, topic:info.topic, pct, score:S.score, n, t:Date.now(),
+    if(info) queueRow({type: S.id.startsWith('mix-') ? 'ทดสอบรวม' : S.id.startsWith('wmix-') ? 'ทดสอบคำศัพท์' : T(S.id) && T(S.id).wort ? 'คำศัพท์' : 'ฝึก', level:info.level, topic:info.topic, pct, score:S.score, n, t:Date.now(),
       note: S.wrong.length ? 'ผิด: ' + S.wrong.slice(0, 6).map(fullSentence).join(' | ').slice(0, 110) : ''});
   }
   const stars = pct >= 90 ? 3 : pct >= 70 ? 2 : pct >= 40 ? 1 : 0;
   const msg = pct >= 90 ? 'ยอดเยี่ยม! Ausgezeichnet!' : pct >= 70 ? 'ดีมาก! Sehr gut!' : pct >= 40 ? 'พอใช้ · Nicht schlecht! ลองอ่านบทเรียนอีกครั้งแล้วฝึกใหม่' : 'Übung macht den Meister: ฝึกบ่อย ๆ แล้วจะเก่งเอง';
-  const back = S.id.startsWith('mix-') || S.id === 'retry' || S.id === 'daily' ? '' : S.id;
+  const back = S.id.startsWith('mix-') || S.id.startsWith('wmix-') || S.id === 'retry' || S.id === 'daily' ? '' : S.id;
   app.innerHTML = `
   <div class="crumb"><button class="btn ghost" type="button" data-act="go" data-h="${LEVELS[LEVEL].h}">${IC.back} หัวข้อ ${LEVEL}</button></div>
   ${SHEET_URL && S.id !== 'retry' && !(ME && ME.name) ? nameFormHTML(true) : ''}
@@ -3085,7 +4159,7 @@ const GAMES = [
   {id:'memory', icon:'🧠', de:'Memory',          th:'จับคู่การ์ด',         desc:'พลิกการ์ดหาคู่ที่ตรงกัน', lv:true},
   {id:'rennen', icon:'🏁', de:'Satz-Rennen',     th:'แข่งเรียงประโยค',     desc:'เรียงประโยคให้รถวิ่งถึงเส้นชัยใน 90 วินาที', lv:true},
   {id:'regen',  icon:'🌧️', de:'Fallende Wörter', th:'จับคำที่ตกลงมา',      desc:'แตะเฉพาะคำที่ตรงกับกฎ ก่อนตกถึงพื้น', lv:true},
-  {id:'leiter', icon:'🪜', de:'Leiter-Quiz',     th:'ปีนเขา 15 ขั้น',      desc:'คำถามยากขึ้นทีละขั้น มีตัวช่วย 2 อย่าง', lv:true}
+  {id:'leiter', icon:'⛰️', de:'Leiter-Quiz',     th:'ปีนเขา 15 ขั้น',      desc:'คำถามยากขึ้นทีละขั้น มีตัวช่วย 2 อย่าง', lv:true}
 ];
 const GM = id => GAMES.find(g => g.id === id);
 const STAR_T = {blitz:[150,350,600], memory:[300,420,520], rennen:[100,250,400], regen:[80,160,240], leiter:[5,10,15]};
@@ -3377,7 +4451,7 @@ const BADGES = [
   {id:'memory', icon:'🧠', de:'Gedächtnis',     th:'เล่น Memory จบ 3 ครั้ง',  ok:s => s.g('memory').plays >= 3},
   {id:'rennen', icon:'🏁', de:'Satz-Profi',     th:'Satz-Rennen 8 ประโยคในรอบเดียว', ok:s => (s.g('rennen').sent || 0) >= 8},
   {id:'regen',  icon:'🌧️', de:'Wortfänger',     th:'Fallende Wörter 200 คะแนน', ok:s => s.g('regen').best >= 200},
-  {id:'leiter', icon:'🪜', de:'Gipfel',         th:'ปีน Leiter-Quiz ครบ 15 ขั้น', ok:s => s.g('leiter').best >= 15}
+  {id:'leiter', icon:'⛰️', de:'Gipfel',         th:'ปีน Leiter-Quiz ครบ 15 ขั้น', ok:s => s.g('leiter').best >= 15}
 ];
 function badgeStats(){
   const topics = Object.entries(PROG).filter(([id, p]) => T(id) && p && p.plays > 0);
@@ -3863,6 +4937,343 @@ document.addEventListener('keydown', e => {
     else if(G.answered && e.key === 'Enter' && e.target.tagName !== 'BUTTON'){ e.preventDefault(); leiterNext(); }
   }
 });
+/* =====================================================================
+   WORTKARTEN
+   🎮 Karten-Sammler (game): open a pack, answer each card in 8 s,
+      3 hearts, combo + speed points, boss card, cards level up
+      bronze → silver → gold, collected in the album (#album)
+   📖 Lernmodus: calm flip cards, "I know it / not sure yet"
+   Card level per word (gt-wk): 0 = not collected, 1 🥉, 2 🥈, 3 🥇
+   (one level up per word per round, only for a real correct answer)
+   ===================================================================== */
+GAMES.push({id:'wortkarten', icon:'🃏', de:'Wortkarten', th:'สะสมการ์ดคำศัพท์', desc:'เปิดซองการ์ด ตอบให้ทัน 8 วินาที สะสมการ์ดทอง', lv:true});
+STAR_T.wortkarten = [120, 260, 420];
+const MED = ['', '🥉', '🥈', '🥇'];
+const WKG = {cards:10, sec:8, hearts:3};
+let WK_THEME = 'all', WK_DIR = 'de', WK_MODE = 'game';
+const wkKey = c => c.t.level + '|' + wFull(c.w);
+const wkLevels = () => { const s = store.get('gt-wk', {}) || {}; for(const k in s) s[k] = Math.min(3, s[k]); return s; };
+const wkLevel = c => wkLevels()[wkKey(c)] || 0;
+const wkKnownCount = () => Object.values(wkLevels()).filter(l => l >= 2).length;
+const wkGoldTheme = () => { const lv = wkLevels(); return WTOPICS.some(t => t.words.every(w => (lv[t.level + '|' + wFull(w)] || 0) >= 3)); };
+BADGES.push(
+  {id:'wort',  icon:'📚', de:'Wortschatz',       th:'สะสมการ์ดเงินขึ้นไป 100 ใบ',      ok:() => wkKnownCount() >= 100},
+  {id:'album', icon:'🏆', de:'Goldenes Album',   th:'สะสมการ์ดทองครบหนึ่งหัวข้อ (20 ใบ)', ok:() => wkGoldTheme()}
+);
+const wkArt = w => w[0] ? `<b class="g-${w[0]}">${w[0]}</b> ` : '';
+const wkThemes = () => { const all = wByLevel(LEVEL); return WK_THEME === 'all' ? all : all.filter(t => t.id === WK_THEME); };
+
+/* ---------- intro: mode, level, theme, card side ---------- */
+function wkIntro(){
+  const themes = wByLevel(LEVEL), lv = wkLevels();
+  if(WK_THEME !== 'all' && !themes.some(t => t.id === WK_THEME)) WK_THEME = 'all';
+  const got = words => words.filter(w => (lv[LEVEL + '|' + wFull(w)] || 0) > 0).length;
+  const gold = words => words.filter(w => (lv[LEVEL + '|' + wFull(w)] || 0) >= 3).length;
+  const all = themes.flatMap(t => t.words);
+  const rules = WK_MODE === 'game'
+    ? P(`Öffne ein Kartenpaket! Für jede Karte hast du 8 Sekunden. Richtig und schnell = mehr Punkte. Nach 3 Fehlern ist das Spiel vorbei. Jede richtige Karte steigt auf: Bronze → Silber → Gold.`,
+        'เปิดซองการ์ด 10 ใบ ตอบแต่ละใบให้ทันใน 8 วินาที ยิ่งเร็วยิ่งได้คะแนนมาก ผิด 3 ครั้งเกมจบ การ์ดที่ตอบถูกจะเลื่อนขั้น ทองแดง → เงิน → ทอง ใบสุดท้ายคือการ์ดบอส 👑 คะแนน ×2')
+    : P(`Lernmodus ohne Zeit: Schau dir die Karte an, überlege und dreh sie um. Weißt du es? Tippe auf ✓. Sonst kommt die Karte später noch einmal.`,
+        'โหมดฝึกจำ ไม่มีจับเวลา ดูบัตรแล้วนึกความหมาย แตะเพื่อพลิก ถ้ารู้แล้วกด ✓ ถ้ายังไม่แน่ใจ บัตรจะกลับมาให้ทบทวนอีก');
+  introScreen('wortkarten', rules,
+    `<div class="wk-modes" role="group" aria-label="โหมด">
+      <button type="button" class="wk-mode" data-act="wk-mode" data-v="game" aria-pressed="${WK_MODE === 'game'}"><span>🎮</span><b>Karten-Sammler</b><small>เกมสะสมการ์ด</small></button>
+      <button type="button" class="wk-mode" data-act="wk-mode" data-v="lern" aria-pressed="${WK_MODE === 'lern'}"><span>📖</span><b>Lernmodus</b><small>ฝึกจำ ไม่จับเวลา</small></button>
+    </div>
+    <div class="pick"><span>ระดับ:</span>${levelSwitch('wk-lv')}</div>` +
+    (themes.length ? `<div class="pick"><span>เลือกหัวข้อ:</span>
+      <button type="button" class="chip-btn" data-act="wk-theme" data-id="all" aria-pressed="${WK_THEME === 'all'}">ทุกหัวข้อ<small>สะสมแล้ว ${got(all)}/${all.length} · 🥇 ${gold(all)}</small></button>
+      ${themes.map(t => `<button type="button" class="chip-btn" data-act="wk-theme" data-id="${t.id}" aria-pressed="${WK_THEME === t.id}">${t.icon} ${esc(t.name)}<small>${got(t.words)}/${t.words.length} · 🥇 ${gold(t.words)}</small></button>`).join('')}</div>
+    <div class="pick"><span>ด้านหน้าการ์ด:</span>
+      <button type="button" class="chip-btn" data-act="wk-dir" data-v="de" aria-pressed="${WK_DIR === 'de'}">Deutsch<small>เห็นคำเยอรมัน เลือกความหมาย</small></button>
+      <button type="button" class="chip-btn" data-act="wk-dir" data-v="th" aria-pressed="${WK_DIR === 'th'}">ไทย<small>เห็นภาษาไทย เลือกคำเยอรมัน</small></button></div>
+    <button type="button" class="arc-btn ghost wk-albumbtn" data-act="go" data-h="album">📒 อัลบั้มการ์ดของฉัน · Kartenalbum</button>`
+    : `<p class="a-hint" style="color:inherit">ระดับ ${LEVEL} ยังไม่มีคำศัพท์ กรุณาเลือก A1–B2</p>`));
+  if(!themes.length){ const b = document.querySelector('[data-act="gstart"]'); if(b) b.disabled = true; }
+}
+function wkStart(){ return WK_MODE === 'game' ? wkGameStart() : wkLernStart(); }
+
+/* =============================== GAME =============================== */
+function wkGameStart(){
+  stopGame();
+  const themes = wkThemes();
+  if(!themes.length) return wkIntro();
+  const lv = wkLevels(), miss = store.get('gt-wk-miss', {}) || {};
+  const pool = themes.flatMap(t => t.words.map(w => ({w, t})));
+  /* boss = the word missed most often (else the least known one) */
+  let boss = pool.filter(c => (miss[wkKey(c)] || 0) > 0).sort((a, b) => miss[wkKey(b)] - miss[wkKey(a)])[0];
+  const rest = shuffle(pool.filter(c => c !== boss)).sort((a, b) => (lv[wkKey(a)] || 0) - (lv[wkKey(b)] || 0));
+  if(!boss) boss = rest.shift();
+  const deck = [...rest.slice(0, WKG.cards - 1), {...boss, boss:true}];
+  G = {id:'wortkarten', mode:'game', deck, n:deck.length, i:0, score:0, combo:0, maxCombo:0, hearts:WKG.hearts, right:0, tries:0,
+       ups:[], wrongs:[], leveled:new Set(), run:true, answered:false,
+       theme: WK_THEME === 'all' ? 'ทุกหัวข้อ' : themes[0].name};
+  arena('wortkarten', hud(null, hudStat('คะแนน','h-score', 0), hudStat('คอมโบ','h-combo', '×1'), hudLives(G.hearts)),
+    `<div class="wkg-count" id="wk-left">การ์ด 1/${deck.length}</div><div id="wk" class="wkg"></div>`);
+  wkPack(() => countdown(wkShow));
+}
+/* opening the pack */
+function wkPack(then){
+  G.paused = true;
+  showOverlay(`<div class="pack ${RM ? '' : 'anim'}"><div class="pack-box">🎁</div>
+    <div class="pack-cards">${G.deck.slice(0, 5).map((c, i) => `<span style="--i:${i}">${c.t.icon}</span>`).join('')}</div>
+    <div class="pack-label">${G.n} Karten · ${esc(G.theme)}</div></div>`);
+  sfx('combo');
+  later(() => { hideOverlay(); then(); }, RM ? 600 : 1700);
+}
+const multOf = combo => Math.min(3, 1 + Math.floor(combo / 3));
+function wkOptions(c){
+  const w = c.w;
+  if(WK_DIR === 'de') return {a:w[3], o:shuffle([w[3], ...wOthers(c.t, w, 3, x => x[3])])};
+  const a = wFull(w);
+  const o = w[0] ? [a, pick(['der','die','das'].filter(x => x !== w[0])) + ' ' + w[1], ...wOthers(c.t, w, 2)] : [a, ...wOthers(c.t, w, 3)];
+  return {a, o:shuffle([...new Set(o)])};
+}
+function wkShow(){
+  if(!G.run) return;
+  const c = G.deck[G.i], lvl = wkLevel(c), q = wkOptions(c);
+  G.q = q; G.answered = false; G.tLeft = WKG.sec * 1000; G.lastSec = 0;
+  setTxt('wk-left', `การ์ด ${Math.min(G.i + 1, G.deck.length)}/${G.deck.length}`);
+  const front = WK_DIR === 'de'
+    ? `<span class="wk-word" lang="de">${wkArt(c.w)}${esc(c.w[1])}</span>${sayBtn(wFull(c.w))}`
+    : `<span class="wk-th">${esc(c.w[3])}</span>`;
+  setHTML('wk', `
+    <div class="wkg-card lvl-${lvl} ${c.boss ? 'boss' : ''} deal" id="wkc">
+      ${c.boss ? '<span class="boss-tag">👑 Boss-Karte · ×2</span>' : `<span class="wk-tag">${c.t.icon} ${esc(c.t.name)}${c.rep ? ' · อีกครั้ง' : ''}</span>`}
+      <span class="wk-med" title="ระดับการ์ด">${MED[lvl] || '✨ ใหม่'}</span>
+      <div class="wkg-ring" aria-hidden="true"><svg viewBox="0 0 44 44"><circle class="rg-bg" cx="22" cy="22" r="19"/><circle class="rg" id="rg" cx="22" cy="22" r="19"/></svg><b id="rg-s">${WKG.sec}</b></div>
+      <div class="wkg-face" id="wkf">${front}</div>
+    </div>
+    <div class="wkg-opts lt-opts ${q.o.some(o => o.length > 22) ? 'long' : ''}">${q.o.map((o, i) =>
+      `<button class="arc-btn opt-a" type="button" data-act="wkg-pick" data-i="${i}"><small>${i + 1}</small>${esc(o)}</button>`).join('')}</div>
+    <div class="wkg-next" id="wkn" hidden></div>`);
+  clearInterval(G.timer);
+  let last = performance.now();
+  G.timer = setInterval(() => {
+    const now = performance.now(), dt = now - last; last = now;
+    if(G.paused || G.answered || !G.run) return;
+    G.tLeft = Math.max(0, G.tLeft - dt); wkRing();
+    if(G.tLeft <= 0) wkResolve(-1);
+  }, 50);
+  wkRing();
+}
+function wkRing(){
+  const rg = document.getElementById('rg'), s = Math.ceil(G.tLeft / 1000);
+  if(rg){ rg.style.strokeDashoffset = (119.4 * (1 - G.tLeft / (WKG.sec * 1000))).toFixed(1); rg.classList.toggle('low', s <= 3); }
+  setTxt('rg-s', s);
+  if(s <= 3 && s > 0 && s !== G.lastSec){ G.lastSec = s; sfx('tick'); }
+}
+/* i = chosen option, -1 = time is up */
+function wkResolve(i){
+  if(!G.run || G.answered || G.paused) return;
+  G.answered = true; G.tries++;
+  const c = G.deck[G.i], key = wkKey(c), ok = i >= 0 && G.q.o[i] === G.q.a;
+  const btns = [...document.querySelectorAll('.wkg-opts .opt-a')];
+  btns.forEach((b, k) => { b.disabled = true; b.classList.add(G.q.o[k] === G.q.a ? 'right' : k === i ? 'wrong' : 'faded'); });
+  const card = document.getElementById('wkc');
+  if(ok){
+    G.right++; G.combo++; G.maxCombo = Math.max(G.maxCombo, G.combo);
+    const mult = multOf(G.combo), pts = (10 + 2 * Math.ceil(G.tLeft / 1000)) * mult * (c.boss ? 2 : 1);
+    G.score += pts; setScore(G.score); setTxt('h-combo', '×' + mult);
+    floatText('+' + pts, btns[i], 'good down'); burst(card); sfx('ok');
+    if(G.combo % 3 === 0) { comboPop(praise(G.combo / 3 - 1) + ' ×' + mult, '.hud-stats'); pulse(document.getElementById('h-combo')?.parentElement, 'flash'); }
+    let up = null;
+    if(!G.leveled.has(key)){
+      G.leveled.add(key);
+      const lv = store.get('gt-wk', {}) || {}, from = Math.min(3, lv[key] || 0);
+      if(from < 3){ lv[key] = from + 1; store.set('gt-wk', lv); up = from + 1; G.ups.push({c, to:up}); }
+    }
+    wkBack(c, true, up);
+    later(wkNext, up ? 1500 : 1100);
+  } else {
+    G.combo = 0; setTxt('h-combo', '×1');
+    G.hearts--; setHTML('h-lives', hearts(G.hearts)); pulse(document.getElementById('h-lives'), 'miss');
+    sfx('bad'); pulse(card, 'miss');
+    if(i < 0) floatText('⏰ Zeit um!', card, 'bad');
+    const miss = store.get('gt-wk-miss', {}) || {}; miss[key] = (miss[key] || 0) + 1; store.set('gt-wk-miss', miss);
+    if(!c.rep) G.wrongs.push(c);
+    if(!c.rep && G.hearts > 0) G.deck.splice(Math.min(G.deck.length, G.i + 3), 0, {w:c.w, t:c.t, rep:1});
+    wkBack(c, false, null);
+    if(i >= 0 && canSpeak) speak(wFull(c.w));
+    const nx = document.getElementById('wkn');
+    if(nx){ nx.hidden = false; nx.innerHTML = `<button class="arc-btn cta big" type="button" data-act="wkg-next">${G.hearts > 0 ? 'ต่อไป · Weiter →' : 'ดูผล · Ergebnis'}</button>`; nx.querySelector('button').focus(); }
+  }
+}
+/* back of the card: answer + example (flip) */
+function wkBack(c, ok, up){
+  const card = document.getElementById('wkc'); if(!card) return;
+  card.classList.remove('deal'); card.classList.add('flip');
+  later(() => {
+    const f = document.getElementById('wkf'); if(!f) return;
+    if(up){ card.className = card.className.replace(/lvl-\d/, 'lvl-' + up); const med = card.querySelector('.wk-med'); if(med) med.textContent = MED[up]; }
+    f.innerHTML = `<span class="wk-word" lang="de">${wkArt(c.w)}${esc(c.w[1])}</span>${sayBtn(wFull(c.w))}
+      <span class="wk-th small">${esc(c.w[3])}</span>
+      <span class="wk-ex"><span class="de">${esc(c.w[4])}</span><span class="th">${esc(c.w[5])}</span></span>
+      ${up ? `<span class="lvup">Level up! ${MED[up]}</span>` : ''}${ok ? '' : '<span class="wk-again-tag">↻ การ์ดนี้จะกลับมาอีก</span>'}`;
+    const ring = card.querySelector('.wkg-ring'); if(ring) ring.remove();
+    if(up){ sfx('combo'); if(up === 3) confetti(25); }
+  }, RM ? 0 : 170);
+}
+function wkNext(){
+  if(!G.run || G.mode !== 'game') return;
+  if(G.hearts <= 0) return wkGameEnd(false);
+  G.i++;
+  if(G.i >= G.deck.length) return wkGameEnd(true);
+  wkShow();
+}
+function wkGameEnd(done){
+  if(!G.run) return;
+  clearInterval(G.timer);
+  const r = {...G}; G.run = false;
+  const ups = r.ups.map(u => `<div class="ex"><span class="up-med">${MED[u.to]}</span><span class="de">${wkArt(u.c.w)}${esc(u.c.w[1])}</span><span class="th">${esc(u.c.w[3])}</span></div>`).join('');
+  const miss = r.wrongs.map(c => `<div class="ex">${sayBtn(wFull(c.w))}<span class="de">${wkArt(c.w)}${esc(c.w[1])}</span><span class="th">${esc(c.w[3])}</span></div>`).join('');
+  gameEnd('wortkarten', r.score, `ถูก ${r.right}/${r.tries} · คอมโบสูงสุด ${r.maxCombo} · การ์ดเลื่อนขั้น ${r.ups.length} ใบ · ${r.theme}`,
+    (ups ? `<h3>การ์ดเลื่อนขั้น · Neue Karten</h3><div class="mistakes">${ups}</div>` : '') +
+    (miss ? `<h3>คำที่ควรทบทวน · Wiederholen</h3><div class="mistakes">${miss}</div>` : '') +
+    `<button class="arc-btn ghost big" type="button" data-act="go" data-h="album" style="margin-top:12px">📒 ดูอัลบั้มการ์ด · Kartenalbum</button>`,
+    null, done ? 'Geschafft!' : 'Game over');
+}
+
+/* ============================= LERNMODUS ============================= */
+function wkLernStart(){
+  stopGame();
+  const themes = wkThemes();
+  if(!themes.length) return wkIntro();
+  const lv = wkLevels();
+  const deck = shuffle(themes.flatMap(t => t.words.map(w => ({w, t})))).sort((a, b) => (lv[wkKey(a)] || 0) - (lv[wkKey(b)] || 0)).slice(0, 15);
+  G = {id:'wortkarten', mode:'lern', deck, n:deck.length, i:0, flipped:false, known:0, missed:[], run:true,
+       theme: WK_THEME === 'all' ? 'ทุกหัวข้อ' : themes[0].name};
+  arena('wortkarten', hud(null, hudStat('บัตร','h-card', `1/${deck.length}`), hudStat('รู้แล้ว','h-known', 0), hudStat('ทบทวน','h-again', 0)),
+    `<div id="wk" class="wk"></div><p class="a-hint">นึกความหมายก่อน แล้วแตะบัตรเพื่อพลิก</p>`);
+  wkDraw();
+}
+function wkFaceDE(w){
+  const pl = wPlurals(w);
+  return `<span class="wk-word" lang="de">${wkArt(w)}${esc(w[1])}</span>
+    ${w[2] === 'pl' ? '<small class="wk-pl">nur Plural</small>' : pl.length ? `<small class="wk-pl">Pl. die ${esc(pl.join(' / '))}</small>` : ''}`;
+}
+function wkDraw(){
+  const c = G.deck[G.i], w = c.w, lvl = wkLevel(c);
+  const front = WK_DIR === 'de' ? `${wkFaceDE(w)}${sayBtn(wFull(w))}` : `<span class="wk-th">${esc(w[3])}</span>`;
+  const back = (WK_DIR === 'de' ? `<span class="wk-th">${esc(w[3])}</span>` : `${wkFaceDE(w)}${sayBtn(wFull(w))}`) +
+    `<span class="wk-ex">${sayBtn(w[4])}<span class="de">${esc(w[4])}</span><span class="th">${esc(w[5])}</span></span>`;
+  setHTML('wk', `
+    <div class="wk-card ${G.flipped ? 'flipped' : ''}" role="button" tabindex="0" data-act="wk-flip" aria-label="${G.flipped ? 'ด้านหลังบัตร' : 'แตะเพื่อพลิกบัตร'}">
+      <div class="wk-inner">
+        <div class="wk-face wk-front lvl-${lvl}"><span class="wk-tag">${c.t.icon} ${esc(c.t.name)}${c.rep ? ' · ทบทวน' : ''}</span><span class="wk-med">${MED[lvl]}</span>${front}<span class="wk-tap">แตะเพื่อพลิก 👆</span></div>
+        <div class="wk-face wk-back">${back}</div>
+      </div>
+    </div>
+    <div class="wk-btns" ${G.flipped ? '' : 'hidden'}>
+      <button class="arc-btn wk-again" type="button" data-act="wk-again">↻ ยังไม่แน่ใจ</button>
+      <button class="arc-btn wk-know" type="button" data-act="wk-know">✓ รู้แล้ว</button>
+    </div>`);
+}
+function wkFlip(){
+  if(!G.run || G.mode !== 'lern' || G.paused) return;
+  G.flipped = !G.flipped;
+  const card = document.querySelector('.wk-card'), btns = document.querySelector('.wk-btns');
+  if(card){ card.classList.toggle('flipped', G.flipped); card.setAttribute('aria-label', G.flipped ? 'ด้านหลังบัตร' : 'แตะเพื่อพลิกบัตร'); }
+  if(btns) btns.hidden = !G.flipped;
+  sfx('pop');
+}
+function wkAnswer(know, btn){
+  if(!G.run || G.mode !== 'lern' || !G.flipped || G.paused) return;
+  const c = G.deck[G.i];
+  if(know){ if(!c.rep) G.known++; floatText(c.rep ? '✓' : '+1', btn, 'good'); sfx('ok'); }
+  else {
+    sfx('pop');
+    if(!c.rep) G.missed.push(c);
+    if((c.rep || 0) < 2) G.deck.splice(Math.min(G.deck.length, G.i + 4), 0, {...c, rep:(c.rep || 0) + 1});
+  }
+  G.i++; G.flipped = false;
+  if(G.i >= G.deck.length) return wkLernEnd();
+  setTxt('h-card', `${G.i + 1}/${G.deck.length}`); setTxt('h-known', G.known); setTxt('h-again', G.missed.length);
+  wkDraw();
+}
+/* Lernmodus has no score: its own end screen, nothing is recorded as a game score */
+function wkLernEnd(){
+  const r = {...G}; stopGame(); sfx('end');
+  const miss = r.missed.map(c => c.w);
+  arena('wortkarten', '', `<section class="a-card end">
+    <h2 class="end-title">Gut gemacht!</h2>
+    <div class="end-score"><b>${r.known}/${r.n}</b><small>คำที่รู้แล้ว · gewusst</small></div>
+    <p class="end-detail">${esc(r.theme)} · ทบทวน ${miss.length} คำ</p>
+    <div class="end-actions">
+      <button class="arc-btn cta big" type="button" data-act="wk-play">🎮 เล่น Karten-Sammler</button>
+      <button class="arc-btn ghost" type="button" data-act="gstart" data-g="wortkarten">↻ ฝึกอีกครั้ง</button>
+    </div></section>
+    ${miss.length ? `<section class="a-card"><h3>คำที่ควรทบทวน · Wiederholen</h3><div class="mistakes">${miss.map(w => `<div class="ex">${sayBtn(wFull(w))}<span class="de">${wkArt(w)}${esc(w[1])}</span><span class="th">${esc(w[3])}</span></div>`).join('')}</div></section>` : ''}`);
+}
+
+/* =============================== ALBUM =============================== */
+function wkAlbum(){
+  stopGame();
+  const lv = wkLevels(), themes = wByLevel(LEVEL);
+  const all = WTOPICS.flatMap(t => t.words.map(w => lv[t.level + '|' + wFull(w)] || 0));
+  arena('wortkarten', '', `<section class="a-card album">
+    <h2>📒 Kartenalbum <small>อัลบั้มการ์ด</small></h2>
+    <div class="alb-total"><span>🥉 ${all.filter(x => x === 1).length}</span><span>🥈 ${all.filter(x => x === 2).length}</span><span>🥇 ${all.filter(x => x === 3).length}</span><span>ทั้งหมด ${all.filter(x => x > 0).length}/${all.length}</span></div>
+    <div class="pick"><span>ระดับ:</span>${levelSwitch('alb-lv')}</div>
+    <p class="alb-legend">ตอบการ์ดถูกในเกม 1 รอบ = เลื่อน 1 ขั้น · 🥉 ทองแดง → 🥈 เงิน → 🥇 ทอง · แตะการ์ดเพื่อฟังเสียง</p>
+    ${themes.length ? themes.map(t => {
+      const ls = t.words.map(w => lv[t.level + '|' + wFull(w)] || 0), got = ls.filter(x => x > 0).length, gold = ls.filter(x => x >= 3).length, full = gold === t.words.length;
+      return `<div class="alb-theme ${full ? 'complete' : ''}">
+        <div class="alb-head"><h3>${t.icon} ${esc(t.name)}</h3><span>${got}/${t.words.length} · 🥇 ${gold}${full ? ' · 🏆 ครบ!' : ''}</span></div>
+        <div class="alb-bar"><i style="width:${got / t.words.length * 100}%"></i><b style="width:${gold / t.words.length * 100}%"></b></div>
+        <div class="alb-grid">${t.words.map((w, k) => ls[k]
+          ? `<button type="button" class="alb-card lvl-${ls[k]}" data-act="say" data-t="${esc(wFull(w))}"><i>${MED[ls[k]]}</i><span class="alb-de" lang="de">${wkArt(w)}${esc(w[1])}</span><span class="alb-th">${esc(w[3])}</span></button>`
+          : `<div class="alb-card empty" aria-label="ยังไม่ได้สะสม"><span>${t.icon}</span>?</div>`).join('')}</div>
+        <button class="arc-btn" type="button" data-act="alb-play" data-id="${t.id}">▶ สะสมการ์ดหัวข้อนี้</button>
+      </div>`; }).join('') : `<p>ระดับ ${LEVEL} ยังไม่มีคำศัพท์ กรุณาเลือก A1–B2</p>`}
+    <button class="arc-btn ghost big" type="button" data-act="go" data-h="wortkarten">← กลับไป Wortkarten</button>
+  </section>`);
+}
+
+GAME_ROUTES.wortkarten = wkIntro;
+GAME_ROUTES.album = wkAlbum;
+STARTERS.wortkarten = wkStart;
+Object.assign(GACT, {
+  'wk-open': el => { if(el.dataset.id !== 'all'){ const t = T(el.dataset.id); if(t){ LEVEL = t.level; store.set('gt-level', LEVEL); } } WK_THEME = el.dataset.id; go('wortkarten'); },
+  'wk-lv': el => { LEVEL = el.dataset.lv; store.set('gt-level', LEVEL); WK_THEME = 'all'; wkIntro(); },
+  'wk-mode': el => { WK_MODE = el.dataset.v; wkIntro(); },
+  'wk-theme': el => { WK_THEME = el.dataset.id; wkIntro(); },
+  'wk-dir': el => { WK_DIR = el.dataset.v; wkIntro(); },
+  'wk-play': () => { WK_MODE = 'game'; wkStart(); },
+  'wk-flip': (el, e) => { if(e && e.target.closest('.say')) return; wkFlip(); },
+  'wk-know': el => wkAnswer(true, el),
+  'wk-again': el => wkAnswer(false, el),
+  'wkg-pick': el => wkResolve(+el.dataset.i),
+  'wkg-next': () => wkNext(),
+  'alb-lv': el => { LEVEL = el.dataset.lv; store.set('gt-level', LEVEL); wkAlbum(); },
+  'alb-play': el => { WK_THEME = el.dataset.id; WK_MODE = 'game'; go('wortkarten'); }
+});
+document.addEventListener('keydown', e => {
+  if(!G.run || G.id !== 'wortkarten' || e.target.tagName === 'INPUT' || G.paused) return;
+  if(G.mode === 'game'){
+    if(!G.answered && /^[1-4]$/.test(e.key)) wkResolve(+e.key - 1);
+    else if(G.answered && e.key === 'Enter' && document.querySelector('[data-act="wkg-next"]')){ e.preventDefault(); wkNext(); }
+    return;
+  }
+  if(e.key === ' ' || e.key === 'Enter'){ if(e.target.tagName === 'BUTTON' && !e.target.closest('.wk-card')) return; e.preventDefault(); if(!G.flipped) wkFlip(); }
+  else if(G.flipped && e.key === '1') wkAnswer(false, document.querySelector('.wk-again'));
+  else if(G.flipped && e.key === '2') wkAnswer(true, document.querySelector('.wk-know'));
+});
+
+/* ---------- games use the theme nouns too ---------- */
+/* Artikel-Blitz: A1 + A2 theme nouns (single words, not plural-only) join the noun deck */
+(() => {
+  const have = new Set(NOUNS.map(n => n[1]));
+  for(const t of WTOPICS.filter(t => t.level === 'A1' || t.level === 'A2'))
+    for(const w of t.words) if(w[0] && w[2] !== 'pl' && !/\s/.test(w[1]) && !have.has(w[1])){ have.add(w[1]); NOUNS.push([w[0], w[1], w[3]]); }
+})();
+/* Memory: one "Wortschatz" set per level (article + noun ↔ Thai) */
+for(const lv of ['A1','A2','B1','B2']){
+  MEMORY_SETS.push({lv, de:`Wortschatz ${lv}`, th:'คำศัพท์ ↔ ความหมาย', pairs:() => {
+    const seen = new Set();
+    return wByLevel(lv).flatMap(t => t.words).filter(w => w[0] && !seen.has(w[3]) && seen.add(w[3])).map(w => [wFull(w), w[3]]);
+  }});
+}
 window.addEventListener('hashchange', route);
 route();
 </script>
