@@ -11,14 +11,14 @@ const W_TASK = {trans:'เลือกคำภาษาเยอรมันท
 
 /* ---------- questions made from the word list ---------- */
 /* n wrong options of the same type (noun / not a noun): own theme first, then other themes of the level */
-function wOthers(t, w, n){
+function wOthers(t, w, n, map = wFull){
   const fits = x => x !== w && !!x[0] === !!w[0] && wFull(x) !== wFull(w) && x[3] !== w[3];
-  let out = shuffle(t.words.filter(fits)).slice(0, n).map(wFull);
+  let out = shuffle(t.words.filter(fits)).slice(0, n);
   if(out.length < n){
-    const more = shuffle(wByLevel(t.level).filter(o => o !== t).flatMap(o => o.words).filter(x => fits(x) && !out.includes(wFull(x))));
-    out = out.concat(more.slice(0, n - out.length).map(wFull));
+    const more = shuffle(wByLevel(t.level).filter(o => o !== t).flatMap(o => o.words).filter(x => fits(x) && !out.includes(x)));
+    out = out.concat(more.slice(0, n - out.length));
   }
-  return out;
+  return out.map(map);
 }
 /* Thai → German (nouns: one option has the wrong article) */
 function qTrans(t, w){
